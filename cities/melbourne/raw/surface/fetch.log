@@ -1,5 +1,5 @@
-  got https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip 286232937 bytes
-  merge: service ids defined differently in two parts, renamed: 17
+  got https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip 294363511 bytes
+  merge: service ids defined differently in two parts, renamed: 18
   merged 3 feeds into one: ['agency.txt', 'calendar.txt', 'calendar_dates.txt', 'levels.txt', 'pathways.txt', 'routes.txt', 'shapes.txt', 'stop_times.txt', 'stops.txt', 'transfers.txt', 'trips.txt']
   not kept (rail or other): aus:vic:vic-02-ALM-R: 'Replacement Bus' 'Alamein Line' 400
   not kept (rail or other): aus:vic:vic-02-BEG-R: 'Replacement Bus' 'Belgrave Line' 400
@@ -18,13 +18,13 @@
   not kept (rail or other): aus:vic:vic-02-UFD-R: 'Replacement Bus' 'Upfield Line' 400
   not kept (rail or other): aus:vic:vic-02-WER-R: 'Replacement Bus' 'Werribee Line' 400
   not kept (rail or other): aus:vic:vic-02-WIL-R: 'Replacement Bus' 'Williamstown Line' 400
-routes kept: 779
-feed 2026-11-19 - 2027-02-21 · week from 2026-11-23 · days {'wk': '2026-11-25', 'sat': '2026-11-28', 'sun': '2026-11-29'}
-trips in the week: 131131
-rapid lines written: [('Mernda', 'subway', 6), ('Alamein', 'subway', 5), ('Sunbury', 'subway', 8), ('Upfield', 'subway', 6), ('Belgrave', 'subway', 2), ('Lilydale', 'subway', 2), ('Pakenham', 'subway', 8), ('Werribee', 'subway', 6), ('Frankston', 'subway', 5), ('Cranbourne', 'subway', 8), ('Craigieburn', 'subway', 7), ('Hurstbridge', 'subway', 6), ('Sandringham', 'subway', 5), ('Stony Point', 'subway', 4), ('Williamstown', 'subway', 9), ('Glen Waverley', 'subway', 5), ('Flemington Racecourse', 'subway', 8)] · platforms 494
-sched.json: 24539 stops · 51 kinds of day · 69578 span lists · 11111282 bytes
-routes written: 709 · trams 24 · stops 24016
-  tram     1 East Coburg - South Melbourne Beac shapes 12  midday/5h  29  1-5am 1
+routes kept: 780
+feed 2026-11-25 - 2027-02-28 · week from 2026-12-07 · days {'wk': '2026-12-09', 'sat': '2026-12-12', 'sun': '2026-12-13'}
+trips in the week: 131053
+rapid lines written: [('Mernda', 'subway', 6), ('Alamein', 'subway', 5), ('Sunbury', 'subway', 6), ('Upfield', 'subway', 6), ('Belgrave', 'subway', 2), ('Lilydale', 'subway', 2), ('Pakenham', 'subway', 8), ('Werribee', 'subway', 7), ('Frankston', 'subway', 8), ('Cranbourne', 'subway', 8), ('Craigieburn', 'subway', 7), ('Hurstbridge', 'subway', 6), ('Sandringham', 'subway', 5), ('Stony Point', 'subway', 4), ('Williamstown', 'subway', 8), ('Glen Waverley', 'subway', 5), ('Flemington Racecourse', 'subway', 2)] · platforms 494
+sched.json: 24539 stops · 53 kinds of day · 74082 span lists · 11565821 bytes
+routes written: 706 · trams 24 · stops 24015
+  tram     1 East Coburg - South Melbourne Beac shapes 8  midday/5h  29  1-5am 1
   bus      1 North Shore Station - Deakin Unive shapes 3  midday/5h  16  1-5am 1
   bus      1 Moe - Traralgon via Morwell        shapes 2  midday/5h   7  1-5am 0
   bus      1 Moe - Traralgon via Morwell        shapes 2  midday/5h   2  1-5am 0
@@ -33,7 +33,7 @@ routes written: 709 · trams 24 · stops 24016
   bus      2 Morwell - Churchill                shapes 2  midday/5h   7  1-5am 0
   bus      2 Morwell - Churchill                shapes 2  midday/5h   1  1-5am 0
   bus      2 Seymour - Seymour North            shapes 4  midday/5h   3  1-5am 0
-  tram     3 Melbourne University - East Malver shapes 12  midday/5h  26  1-5am 1
+  tram     3 Melbourne University - East Malver shapes 8  midday/5h  26  1-5am 1
   bus      3 Traralgon - Churchill              shapes 2  midday/5h   0  1-5am 0
   bus      3 Traralgon - Churchill              shapes 2  midday/5h   1  1-5am 0
   bus      3 Traralgon - Churchill              shapes 2  midday/5h   3  1-5am 0
@@ -42,14 +42,14 @@ routes written: 709 · trams 24 · stops 24016
   bus      4 Churchill - Boolarra via Yinnar    shapes 2  midday/5h   0  1-5am 0
   bus      4 Churchill - Boolarra via Yinnar    shapes 2  midday/5h   2  1-5am 0
   bus      4 Wimble Street - Seymour            shapes 1  midday/5h   0  1-5am 0
-  tram     5 Melbourne University - Malvern     shapes 14  midday/5h  26  1-5am 0
+  tram     5 Melbourne University - Malvern     shapes 8  midday/5h  26  1-5am 0
   bus      5 Huntly - Kangaroo Flat via Bendigo shapes 6  midday/5h   8  1-5am 0
   bus      5 Huntly - Kangaroo Flat via Bendigo shapes 6  midday/5h   4  1-5am 0
   bus      5 Moe - Traralgon via Yallourn North shapes 4  midday/5h   1  1-5am 0
   bus      5 Moe - Traralgon via Yallourn North shapes 3  midday/5h   1  1-5am 0
   bus      5 Moe - Traralgon via Yallourn North shapes 3  midday/5h   1  1-5am 0
   bus      5 Seymour - Seymour North East       shapes 2  midday/5h   0  1-5am 0
-  tram     6 Moreland - Glen Iris               shapes 12  midday/5h  29  1-5am 2
+  tram     6 Moreland - Glen Iris               shapes 8  midday/5h  29  1-5am 2
   bus      6 Traralgon - Traralgon South        shapes 1  midday/5h   1  1-5am 0
   bus      6 Traralgon - Traralgon South        shapes 1  midday/5h   2  1-5am 0
   bus      7 Traralgon - Churchill (Special) vi shapes 2  midday/5h   0  1-5am 0
@@ -57,12 +57,12 @@ routes written: 709 · trams 24 · stops 24016
   bus      9 Traralgon - Churchill              shapes 2  midday/5h   0  1-5am 0
   bus     10 Lara Station - Corio Village SC vi shapes 4  midday/5h   5  1-5am 0
   bus     10 Ballarat Station - Lucas via Wendo shapes 2  midday/5h   5  1-5am 0
-  tram    11 West Preston - Victoria Harbour Do shapes 12  midday/5h  30  1-5am 0
+  tram    11 West Preston - Victoria Harbour Do shapes 8  midday/5h  30  1-5am 0
   bus     11 Ballarat Station - Wendouree Stati shapes 3  midday/5h  11  1-5am 0
   bus     11 Moe West                           shapes 1  midday/5h   7  1-5am 0
   bus     11 Moe West                           shapes 1  midday/5h   1  1-5am 0
   bus     11 Moe West                           shapes 1  midday/5h   0  1-5am 0
-  tram    12 Victoria Gardens - St Kilda(Fitzro shapes 12  midday/5h  31  1-5am 0
+  tram    12 Victoria Gardens - St Kilda(Fitzro shapes 8  midday/5h  31  1-5am 0
   bus     12 Lara Station - Lara West           shapes 3  midday/5h   6  1-5am 0
   bus     12 Ballarat Station - Wendouree Stati shapes 3  midday/5h  10  1-5am 0
   bus     12 Moe South                          shapes 1  midday/5h   2  1-5am 0
@@ -79,9 +79,9 @@ routes written: 709 · trams 24 · stops 24016
   bus     15 Moe - Newborough via Dinwoodie Dr  shapes 1  midday/5h   7  1-5am 0
   bus     15 Moe - Newborough via Dinwoodie Dr  shapes 1  midday/5h   1  1-5am 0
   bus     15 Moe - Newborough via Dinwoodie Dr  shapes 1  midday/5h   0  1-5am 0
-  tram    16 Melbourne University - Kew         shapes 12  midday/5h  27  1-5am 2
+  tram    16 Melbourne University - Kew         shapes 8  midday/5h  27  1-5am 2
   bus     18 Avalon Airport - Lara Station      shapes 5  midday/5h   4  1-5am 0
-  tram    19 North Coburg - Flinders Street Sta shapes 12  midday/5h  50  1-5am 1
+  tram    19 North Coburg - Flinders Street Sta shapes 8  midday/5h  50  1-5am 1
   bus     19 Geelong - Bannockburn              shapes 2  midday/5h   0  1-5am 0
   bus     20 Geelong Station - Corio SC         shapes 2  midday/5h  16  1-5am 0
   bus     20 Ballarat Station - Canadian        shapes 4  midday/5h   5  1-5am 0
@@ -102,7 +102,7 @@ routes written: 709 · trams 24 · stops 24016
   bus     25 Geelong Station - Bell Post Hill   shapes 2  midday/5h  15  1-5am 0
   bus     25 Ballarat Station - Delacombe       shapes 3  midday/5h  10  1-5am 0
   bus     26 Ballarat Station - Alfredton       shapes 3  midday/5h  10  1-5am 0
-  tram    30 St Vincents Plaza - Central Pier D shapes 12  midday/5h  25  1-5am 0
+  tram    30 St Vincents Plaza - Central Pier D shapes 8  midday/5h  25  1-5am 0
   bus     30 Ballarat Station - Creswick        shapes 3  midday/5h   5  1-5am 0
   bus     30 Churchill town loop                shapes 1  midday/5h   6  1-5am 0
   bus     30 Churchill town loop                shapes 1  midday/5h   1  1-5am 0
@@ -115,7 +115,7 @@ routes written: 709 · trams 24 · stops 24016
   bus     32 Geelong Station - Leopold          shapes 2  midday/5h   3  1-5am 0
   bus     32 Geelong Station - Leopold          shapes 2  midday/5h   1  1-5am 0
   bus     32 Geelong Station - Leopold          shapes 2  midday/5h   1  1-5am 0
-  tram    35 City Circle (Free Tourist Tram)    shapes 7  midday/5h  25  1-5am 0
+  tram    35 City Circle (Free Tourist Tram)    shapes 4  midday/5h  25  1-5am 0
   bus     40 Traralgon via Cross's Road         shapes 1  midday/5h   0  1-5am 0
   bus     40 Traralgon via Cross's Road         shapes 1  midday/5h   0  1-5am 0
   bus     40 Traralgon via Cross's Road         shapes 1  midday/5h   5  1-5am 0
@@ -149,7 +149,7 @@ routes written: 709 · trams 24 · stops 24016
   bus     45 Armstrong Creek - Waurn Ponds SC v shapes 2  midday/5h   0  1-5am 0
   bus     45 Armstrong Creek - Waurn Ponds SC v shapes 2  midday/5h   1  1-5am 0
   bus     45 Armstrong Creek - Waurn Ponds SC v shapes 3  midday/5h   0  1-5am 0
-  tram    48 North Balwyn - Victoria Harbour Do shapes 12  midday/5h  31  1-5am 0
+  tram    48 North Balwyn - Victoria Harbour Do shapes 8  midday/5h  31  1-5am 0
   bus     49 Kalkee Retirement Village - Belmon shapes 2  midday/5h   0  1-5am 0
   bus     50 Bendigo Station - Epsom Station vi shapes 3  midday/5h   4  1-5am 0
   bus     50 Bendigo Station - Epsom Station vi shapes 2  midday/5h   1  1-5am 0
@@ -182,9 +182,9 @@ routes written: 709 · trams 24 · stops 24016
   bus     56 Geelong Station - Queenscliff via  shapes 2  midday/5h   2  1-5am 0
   bus     56 Geelong Station - Queenscliff via  shapes 2  midday/5h   0  1-5am 0
   bus     56 Geelong Station - Queenscliff via  shapes 4  midday/5h   1  1-5am 0
-  tram    57 West Maribyrnong - Flinders Street shapes 12  midday/5h  38  1-5am 0
-  tram    58 West Coburg - Toorak               shapes 12  midday/5h  33  1-5am 3
-  tram    59 Airport West - Flinders Street Sta shapes 12  midday/5h  38  1-5am 2
+  tram    57 West Maribyrnong - Flinders Street shapes 8  midday/5h  38  1-5am 0
+  tram    58 West Coburg - Toorak               shapes 8  midday/5h  33  1-5am 3
+  tram    59 Airport West - Flinders Street Sta shapes 8  midday/5h  38  1-5am 2
   bus     60 Bendigo Station - East Bendigo via shapes 2  midday/5h   0  1-5am 0
   bus     60 Bendigo Station - East Bendigo via shapes 2  midday/5h   5  1-5am 0
   bus     60 Geelong Station - St Leonards via  shapes 4  midday/5h   0  1-5am 0
@@ -206,27 +206,26 @@ routes written: 709 · trams 24 · stops 24016
   bus     64 Bendigo Station - Golden Square vi shapes 2  midday/5h   2  1-5am 0
   bus     65 Bendigo Station - Spring Gully via shapes 2  midday/5h   4  1-5am 0
   bus     65 Bendigo Station - Spring Gully via shapes 2  midday/5h   1  1-5am 0
-  tram    67 Melbourne University - Carnegie    shapes 13  midday/5h  25  1-5am 2
-  tram    70 Waterfront City Docklands -  Wattl shapes 12  midday/5h  31  1-5am 2
+  tram    67 Melbourne University - Carnegie    shapes 8  midday/5h  25  1-5am 2
+  tram    70 Waterfront City Docklands -  Wattl shapes 8  midday/5h  31  1-5am 2
   bus     70 Bendigo Station - Strathfieldsaye  shapes 3  midday/5h   1  1-5am 0
   bus     70 Bendigo Station - Strathfieldsaye  shapes 3  midday/5h   4  1-5am 0
   bus     71 Strathfieldsaye SC Loop via Strath shapes 1  midday/5h   0  1-5am 0
   bus     71 Strathfieldsaye SC Loop via Strath shapes 2  midday/5h   2  1-5am 0
-  tram    72 Melbourne University - Camberwell  shapes 12  midday/5h  26  1-5am 1
-  tram    75 Vermont South - Central Pier Dockl shapes 14  midday/5h  31  1-5am 3
-  tram    78 North Richmond - Balaclava         shapes 12  midday/5h  26  1-5am 0
+  tram    72 Melbourne University - Camberwell  shapes 8  midday/5h  26  1-5am 1
+  tram    75 Vermont South - Central Pier Dockl shapes 8  midday/5h  31  1-5am 3
+  tram    78 North Richmond - Balaclava         shapes 8  midday/5h  26  1-5am 0
   bus     80 Warragul Station - Warragul South  shapes 2  midday/5h   8  1-5am 0
   bus     81 Warragul Station - Warragul North  shapes 2  midday/5h   8  1-5am 0
-  tram    82 Moonee Ponds - Footscray           shapes 14  midday/5h  21  1-5am 1
+  tram    82 Moonee Ponds - Footscray           shapes 8  midday/5h  21  1-5am 1
   bus     82 Warragul Station - Warragul North  shapes 2  midday/5h   8  1-5am 0
   bus     83 Warragul Station - Warragul East v shapes 2  midday/5h   8  1-5am 0
   bus     85 Warragul Station - Drouin Station  shapes 3  midday/5h  15  1-5am 0
-  tram    86 Bundoora RMIT - Waterfront City Do shapes 12  midday/5h  38  1-5am 6
+  tram    86 Bundoora RMIT - Waterfront City Do shapes 8  midday/5h  38  1-5am 6
   bus     86 Drouin Station - Drouin North via  shapes 2  midday/5h   8  1-5am 0
-  tram    96 East Brunswick - St Kilda Beach    shapes 12  midday/5h  39  1-5am 2
-  tram   109 Box Hill - Port Melbourne          shapes 12  midday/5h  31  1-5am 4
-  bus    140 Tarneit Station - Rockbank Station shapes 2  midday/5h  15  1-5am 0
-  bus    140 Tarneit Station - Rockbank Station shapes 2  midday/5h   1  1-5am 1
+  tram    96 East Brunswick - St Kilda Beach    shapes 8  midday/5h  39  1-5am 2
+  tram   109 Box Hill - Port Melbourne          shapes 8  midday/5h  31  1-5am 4
+  bus    140 Tarneit Station - Rockbank Station shapes 2  midday/5h  15  1-5am 1
   bus    150 Williams Landing Station - Tarneit shapes 2  midday/5h   8  1-5am 0
   bus    151 Williams Landing Station - Tarneit shapes 2  midday/5h   8  1-5am 0
   bus    152 Tarneit Station - Williams Landing shapes 2  midday/5h   8  1-5am 0
@@ -347,24 +346,22 @@ routes written: 709 · trams 24 · stops 24016
   bus    443 Werribee Station - Werribee Statio shapes 2  midday/5h   5  1-5am 0
   bus    444 Rockbank Station - Aintree         shapes 2  midday/5h   8  1-5am 0
   bus    451 Thornhill Park - Cobblebank Statio shapes 2  midday/5h  15  1-5am 0
-  bus    452 Eynesbury - Melton Station         shapes 2  midday/5h   8  1-5am 0
+  bus    452 Eynesbury - Melton Station (from 6 shapes 2  midday/5h   8  1-5am 0
   bus    453 Melton - Melton Station via Brookf shapes 2  midday/5h   5  1-5am 0
-  bus    454 Melton Station - Cobblebank Statio shapes 2  midday/5h   7  1-5am 0
-  bus    454 Melton Station - Cobblebank Statio shapes 2  midday/5h   1  1-5am 0
+  bus    454 Melton Station - Cobblebank Statio shapes 2  midday/5h   8  1-5am 0
   bus    455 Micasa Rise/Roslyn Park - Melton S shapes 2  midday/5h   5  1-5am 0
-  bus    455 Micasa Rise/Roslyn Park - Melton S shapes 2  midday/5h   0  1-5am 0
-  bus    456 Sunshine Station - Melton via Caro shapes 2  midday/5h   4  1-5am 0
+  bus    455 Melton Station - Micasa Rise       shapes 2  midday/5h   0  1-5am 0
+  bus    456 Sunshine Station - Melton via Caro shapes 2  midday/5h   5  1-5am 0
   bus    456 Sunshine Station - Melton via Caro shapes 2  midday/5h   5  1-5am 0
   bus    457 Melton - Melton Station via Melton shapes 2  midday/5h  10  1-5am 0
-  bus    457 Melton - Melton Station via Melton shapes 2  midday/5h   0  1-5am 0
+  bus    457 Melton Station - Melton via Woodgr shapes 2  midday/5h   0  1-5am 0
   bus    458 Kurunjang - Melton Station         shapes 2  midday/5h  10  1-5am 0
-  bus    458 Kurunjang - Melton Station         shapes 2  midday/5h   0  1-5am 0
-  bus    459 Arnolds Creek to Melton Station vi shapes 2  midday/5h  10  1-5am 0
+  bus    458 Melton Station - Kurunjang via Woo shapes 2  midday/5h   0  1-5am 0
+  bus    459 Arnolds Creek to Melton Station vi shapes 4  midday/5h  10  1-5am 0
   bus    460 Watergardens Station - Caroline Sp shapes 2  midday/5h  15  1-5am 0
   bus    462 Watergardens Station - Caroline Sp shapes 2  midday/5h   8  1-5am 0
   bus    463 Watergardens Station - Caroline Sp shapes 2  midday/5h  15  1-5am 0
   bus    464 Watergardens Station - Rockbank St shapes 2  midday/5h  16  1-5am 1
-  bus    464 Watergardens Station - Rockbank St shapes 2  midday/5h   0  1-5am 0
   bus    465 Essendon Station - Keilor Park via shapes 3  midday/5h  17  1-5am 0
   bus    467 Moonee Ponds Station - Aberfeldie  shapes 2  midday/5h  16  1-5am 0
   bus    468 Essendon Station - Highpoint Shopp shapes 2  midday/5h   8  1-5am 0
@@ -644,7 +641,7 @@ routes written: 709 · trams 24 · stops 24016
   bus    832 Frankston - Carrum Downs via Kanan shapes 2  midday/5h  11  1-5am 1
   bus    833 Frankston Station - Carrum Station shapes 2  midday/5h  10  1-5am 0
   bus    834 Berwick Station - Fountain Gate SC shapes 2  midday/5h   8  1-5am 0
-  bus    835 Berwick Station - Fountain Gate SC shapes 2  midday/5h   8  1-5am 0
+  bus    835 Fountain Gate Shopping Centre - Be shapes 2  midday/5h   8  1-5am 0
   bus    836 Berwick Station - Eden Rise SC via shapes 3  midday/5h   5  1-5am 0
   bus    837 Berwick Station - Beaconsfield Eas shapes 2  midday/5h   5  1-5am 0
   bus    838 Emerald - Fountain Gate SC via Bea shapes 2  midday/5h   2  1-5am 0
@@ -678,8 +675,8 @@ routes written: 709 · trams 24 · stops 24016
   bus    885 Glen Waverley - Springvale via Wan shapes 2  midday/5h  11  1-5am 0
   bus    886 Hastings – Mornington              shapes 2  midday/5h   5  1-5am 0
   bus    887 Frankston - Rosebud via Monash Uni shapes 2  midday/5h   5  1-5am 0
-  bus    888 Clyde - Berwick Station            shapes 2  midday/5h   5  1-5am 0
-  bus    889 Clyde North - Berwick Station via  shapes 2  midday/5h   8  1-5am 0
+  bus    888 Berwick Station - Clyde (until 14  shapes 2  midday/5h   5  1-5am 0
+  bus    889 Berwick Station - Clyde North via  shapes 2  midday/5h   8  1-5am 0
   bus    890 Dandenong Station - Lynbrook Stati shapes 2  midday/5h   8  1-5am 1
   bus    891 Fountain Gate SC - Lynbrook Statio shapes 2  midday/5h   8  1-5am 0
   bus    892 Casey Central SC - Dandenong Stati shapes 2  midday/5h  10  1-5am 0
@@ -688,7 +685,7 @@ routes written: 709 · trams 24 · stops 24016
   bus    895 Narre Warren South - Fountain Gate shapes 2  midday/5h   8  1-5am 0
   bus    897 Clyde North - Lynbrook Station via shapes 2  midday/5h  15  1-5am 0
   bus    898 Clyde North - Cranbourne Station v shapes 2  midday/5h  15  1-5am 0
-  bus    899 The Avenue Village SC - Berwick St shapes 2  midday/5h   7  1-5am 0
+  bus    899 Berwick Station - The Avenue Villa shapes 2  midday/5h   7  1-5am 0
   bus    900 Stud Park SC (Rowville) - Caulfiel shapes 2  midday/5h   0  1-5am 0
   bus    900 Stud Park SC (Rowville) - Caulfiel shapes 2  midday/5h  10  1-5am 0
   bus    900 Stud Park SC (Rowville) - Caulfiel shapes 2  midday/5h  11  1-5am 0
