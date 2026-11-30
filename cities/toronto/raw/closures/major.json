@@ -1,5 +1,5 @@
 {
-"fetched": "2026-11-29T08:15",
+"fetched": "2026-11-30T10:15",
 "source": "https://secure.toronto.ca/opendata/cart/road_restrictions/v3?format=json",
 "permits": [
 {
@@ -231,42 +231,6 @@
 ]
 },
 {
-"id": "Tor-RD52026-6079-10-2",
-"street": "Richmond St E",
-"extent": "Richmond St E at St Lawrence St to 87 m East of Cherry St",
-"kind": "closed",
-"both": true,
-"start": "2026-12-03T21:00",
-"end": "2026-12-04T05:30",
-"hours": "21:00\u201305:30",
-"days": "daily",
-"who": "PCL",
-"desc": "Closures are for Storm structure installations on Eastern Ave",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.35585,
-43.65536
-],
-[
--79.35668,
-43.65513
-],
-[
--79.35697,
-43.65506
-],
-[
--79.3573,
-43.655
-],
-[
--79.35732,
-43.655
-]
-]
-},
-{
 "id": "Tor-RD52026-6079-10-1",
 "street": "Eastern Ave Diversion",
 "extent": "Eastern Ave Diversion 16 m Northeast of Dvp S Eastern Av W Ramp to Richmond St E",
@@ -303,6 +267,42 @@
 [
 -79.35585,
 43.65536
+]
+]
+},
+{
+"id": "Tor-RD52026-6079-10-2",
+"street": "Richmond St E",
+"extent": "Richmond St E at St Lawrence St to 87 m East of Cherry St",
+"kind": "closed",
+"both": true,
+"start": "2026-12-03T21:00",
+"end": "2026-12-04T05:30",
+"hours": "21:00\u201305:30",
+"days": "daily",
+"who": "PCL",
+"desc": "Closures are for Storm structure installations on Eastern Ave",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.35585,
+43.65536
+],
+[
+-79.35668,
+43.65513
+],
+[
+-79.35697,
+43.65506
+],
+[
+-79.3573,
+43.655
+],
+[
+-79.35732,
+43.655
 ]
 ]
 },
@@ -623,34 +623,6 @@
 [
 -79.52578,
 43.61848
-]
-]
-},
-{
-"id": "Tor-RD1S2026-1342",
-"street": "Richmond St E",
-"extent": "Richmond St E from George St to Stonecutters Lane",
-"kind": "closed",
-"both": false,
-"start": "2026-11-29T22:00",
-"end": "2026-11-30T05:00",
-"hours": "22:00\u201305:00",
-"days": "daily",
-"who": "ROC Corp",
-"desc": "hoisting a unit onto 255 Richmond Street East using a 350 TON crane",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.37157,
-43.65283
-],
-[
--79.37114,
-43.65292
-],
-[
--79.36963,
-43.65327
 ]
 ]
 },
