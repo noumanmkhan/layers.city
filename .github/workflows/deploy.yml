@@ -5,7 +5,7 @@ name: Deploy
 # (Until December 1, 2026 this also published a Cloudflare Pages project; the project's claude/pages-to-workers.md.)
 #
 # Runs on:
-# - a push to main that changes docs/, functions/ or this file;
+# - a push to main that changes docs/, worker/, wrangler.jsonc or this file;
 # - the end of each fetch job that commits to docs/. Commits those jobs push with
 #   GITHUB_TOKEN don't trigger push workflows, so this listens for the jobs finishing;
 # - by hand, for main or for a preview of another branch (e.g. dev →
@@ -22,7 +22,8 @@ on:
     branches: [main]
     paths:
       - 'docs/**'
-      - 'functions/**'
+      - 'worker/**'
+      - 'wrangler.jsonc'
       - '.github/workflows/deploy.yml'
   workflow_run:
     workflows:

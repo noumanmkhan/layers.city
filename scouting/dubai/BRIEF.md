@@ -130,7 +130,7 @@ Build in this order, committing as each layer works, and keep the city unlisted 
 1. `cities/dubai/` skeleton from Melbourne's (city.json, region.json, run.sh, SOURCES.md, PARKED.md), units,
    known-as names, landmarks, highways and streets, regional municipalities.
 2. Metro, tram, buses, marine, intercity, Etihad Rail, Blue Line under construction, Transit nearby, Routes page
-   (live times if a public GTFS-RT exists; add it to `functions/api/arrivals.js` FEEDS like Melbourne).
+   (live times if a public GTFS-RT exists; add it to `worker/arrivals.js` FEEDS like Melbourne).
 3. Parks and beaches, sports & rec, libraries, hospitals/ER, campuses, schools, worship, heritage, skyscrapers.
 4. Card rows (Makani address, nearby, ER), lens, Guide pages, fact sheets.
 5. Venues, Events, Fun maps (suggest Dubai pairings in FINDINGS.md; don't build fun maps without the user).

@@ -30,7 +30,7 @@ the landing page, stop and say so; don't change this repo.
   card, the sitemap (places.py) and the map's Getting around group (city.json `pageLinks`, rows that open a page).
   Built from `raw/surface/` and the map's published layers; the engine names no city.
   `refresh-fact-sheets.yml` rebuilds it with the fact sheets. By hand: `python3 engine/routes/build.py <city>`.
-  Live next-bus times come from `functions/api/arrivals.js`, a Cloudflare Pages Function deployed with the site
+  Live next-bus times come from `worker/arrivals.js`, a Cloudflare Pages Function deployed with the site
   (the repo's only server code; Pages serves it at /api/arrivals and nothing else). It reads the agency's
   GTFS-realtime trip updates through a 20 s edge cache with a hand-written protobuf scan (keep it lean: the free
   plan allows about 10 ms of CPU a request). A city turns it on with `"live": {"api": ...}` in routes.json and

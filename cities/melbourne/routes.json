@@ -11,7 +11,7 @@
    "coach": "V/Line doesn’t share live times with this page: timetable times"
   }
  },
- "_live": "Live next departures (November 14, 2026) from Transport Victoria's trip updates for metropolitan trains, trams and buses (functions/api/arrivals.js, key PTV_GTFSR_KEY, CC BY 4.0). 'numbers': the bus feed's route ids aren't the schedule's, so build.py writes data/route_numbers.json (route ids by number) for the arrivals function. V/Line has no live times here.",
+ "_live": "Live next departures (November 14, 2026) from Transport Victoria's trip updates for metropolitan trains, trams and buses (worker/arrivals.js, key PTV_GTFSR_KEY, CC BY 4.0). 'numbers': the bus feed's route ids aren't the schedule's, so build.py writes data/route_numbers.json (route ids by number) for the arrivals function. V/Line has no live times here.",
  "modes": [
   "bus",
   "tram",
