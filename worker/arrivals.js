@@ -1,6 +1,6 @@
 /* Live arrivals for the Routes page: GET /api/arrivals?city=toronto&stops=8344,2977[&rapid=1]
  *
- * A Cloudflare Pages Function (deployed with the site by deploy.yml; it serves only /api/*). It reads the city's
+ * Called by the layers.city Worker (worker/index.js, deployed by deploy.yml) for /api/arrivals. It reads the city's
  * GTFS-realtime trip updates, which browsers can't fetch themselves (the agency's server sends no CORS header),
  * and returns the next arrivals at the stops asked for:
  *   {now, asof, stops: {"8344": [[route, direction, epoch seconds, live, next stop], ...]}}
@@ -20,7 +20,7 @@
  * No logging, no cookies, nothing about the visitor is kept: the request carries only stop ids.
  *
  * San Francisco: Muni's trip updates from 511.org (about 1 MB, every Muni bus, train, streetcar and cable car),
- * which needs a key (the FIVE11_KEY secret, which deploy.yml copies to the Pages project; it stays here, never in
+ * which needs a key (the FIVE11_KEY Worker secret, which deploy.yml sets; it stays here, never in
  * an answer) and allows 60 requests an hour per key. So its feed is cached for 60 s, and the last good copy is
  * kept for 15 minutes: when 511 says no (too many requests, or down), the answer is built from that copy, whose
  * times are still clock times, and says how old it is in asof. 511 writes stop ids as the rider-facing stop code
@@ -49,8 +49,8 @@
 const FEEDS = {
   toronto: { main: 'https://gtfsrt.ttc.ca/trips/update?format=binary', rapid: 'https://gtfsrt.ttc.ca/trips/subway?format=binary' },
   nyc: {
-    // Buses: MTA Bus Time's trip updates (about 2.8 MB, every bus), with the MTA_BUSTIME_KEY secret (copied to the
-    // Pages project by deploy.yml), read sparsely. Not fetched for a question about platforms only (&onlyRapid=1).
+    // Buses: MTA Bus Time's trip updates (about 2.8 MB, every bus), with the MTA_BUSTIME_KEY Worker secret (set by
+    // deploy.yml), read sparsely. Not fetched for a question about platforms only (&onlyRapid=1).
     main: env => env.MTA_BUSTIME_KEY && `https://gtfsrt.prod.obanyc.com/tripUpdates?key=${encodeURIComponent(env.MTA_BUSTIME_KEY)}`,
     ttl: 30, keep: 300, skipMainForRapid: true,
     rapid: Object.fromEntries(['ace', 'bdfm', 'g', 'jz', 'nqrw', 'l', 'si', ''].map(k => [k || '1234567',

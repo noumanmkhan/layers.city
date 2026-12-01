@@ -1,25 +1,37 @@
 {
- "fetched": "2026-11-20T07:47",
+ "fetched": "2026-11-30T10:17",
  "source": "https://gtfsrt.ttc.ca/alerts/subway?format=binary",
  "licence": "Open Government Licence – Toronto",
  "closures": [
   {
-   "id": "80511",
+   "id": "81228",
    "line": "1",
    "name": "Line 1 Yonge-University",
-   "from": "Finch West",
-   "to": "Wilson",
+   "from": "Bloor-Yonge",
+   "to": "Osgoode",
    "windows": [
     [
-     "2026-11-20T23:59",
-     "2026-11-21T03:30"
+     "2026-11-30T23:59",
+     "2026-12-01T03:30"
+    ],
+    [
+     "2026-12-01T23:59",
+     "2026-12-02T03:30"
+    ],
+    [
+     "2026-12-02T23:59",
+     "2026-12-03T03:30"
+    ],
+    [
+     "2026-12-03T23:59",
+     "2026-12-04T03:30"
     ]
    ],
-   "text": "There is no subway service between Finch West and Wilson stations due to planned track work. Shuttle buses are running.",
+   "text": "There is no subway service between Bloor-Yonge and Osgoode stations due to planned track work. Shuttle buses are running.",
    "shuttle": true,
-   "start": "2026-11-20T23:59",
-   "end": "2026-11-21T03:30",
-   "effect": "Full closure"
+   "start": "2026-11-30T23:59",
+   "end": "2026-12-04T03:30",
+   "effect": "Early closure"
   }
  ]
 }

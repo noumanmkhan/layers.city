@@ -2,6 +2,15 @@
 
 ## Since 1.1
 
+### Hosting moves to Cloudflare Workers (November 14 – December 1)
+- The site is now served by a Cloudflare Worker with static assets instead of Cloudflare Pages: same address, same
+  pages and data files, same live-times API. Switched over on November 14 (a route), made layers.city the Worker's
+  own domain on December 1, and retired the Pages project.
+- Live times run on the Workers Paid plan: 30 seconds of CPU a request instead of 10 ms, and no daily request cap,
+  for the app's widgets and the vehicle tracker to come.
+- Deploys publish only the Worker, with a token that can deploy nothing else. Branch previews are at
+  `<branch>-layers-city.nouman-m-khan.workers.dev`.
+
 ### Dubai, unlisted (November 17)
 - A new map at layers.city/dubai/, not on the hub yet: Deira, Bur Dubai and New Dubai, 122 communities, known-as
   names, landmarks, streets and the E-routes, with Sharjah and Ajman next door.

@@ -244,7 +244,7 @@ main.doc{padding-top:56px;gap:32px}
         <li><span class="step">1 · SOURCES</span><b>Open data</b>City portals, transit schedules (GTFS), election offices, the census, OpenStreetMap, Wikipedia.</li>
         <li><span class="step">2 · FETCH</span><b>Scheduled jobs</b>GitHub Actions pull each source on its own rhythm, from nightly to quarterly, with one job per kind of data across every city.</li>
         <li><span class="step">3 · BUILD</span><b>Geometry pipeline</b>Python (Shapely) and mapshaper clean, join, clip and simplify everything into small GeoJSON files.</li>
-        <li><span class="step">4 · PUBLISH</span><b>Static site</b>Changed files deploy to Cloudflare Pages automatically, about a minute after the data changes.</li>
+        <li><span class="step">4 · PUBLISH</span><b>Static site</b>Changed files deploy to Cloudflare automatically, about a minute after the data changes.</li>
         <li><span class="step">5 · USE</span><b>Web and iPhone</b>The map runs in the browser with MapLibre GL, drawn on the device's graphics chip; a native iOS app reads the same files.</li>
       </ol>
       <h3>One engine, a folder per city</h3>

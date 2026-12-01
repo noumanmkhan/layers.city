@@ -1,11 +1,12 @@
-/* The layers.city Worker (Cloudflare Workers with static assets; replaces the Pages project, November 2026).
+/* The layers.city Worker (Cloudflare Workers with static assets; it replaced the Cloudflare Pages project in
+ * November 2026 and has served layers.city as its custom domain since December 1).
  *
  * docs/ is served as static assets (wrangler.jsonc): those requests never reach this code and cost nothing. Only
- * /api/* runs it (run_worker_first), and the one API is /api/arrivals, the live next-arrival times the Routes pages
- * and the iOS app read. Its handler stays in functions/api/arrivals.js, written as a Pages Function, so the Pages
- * project keeps serving it unchanged until the cutover.
+ * /api/* and /tiles/* run it (run_worker_first). The one API is /api/arrivals, the live next-arrival times the
+ * Routes pages and the iOS app read; its handler is worker/arrivals.js (still written as a Pages Function,
+ * onRequestGet({request, env}), from when it was one).
  */
-import { onRequestGet as arrivals } from '../functions/api/arrivals.js';
+import { onRequestGet as arrivals } from './arrivals.js';
 
 export default {
   async fetch(request, env, ctx) {

@@ -704,7 +704,7 @@ if sc:
     print(f'sched: {sum(len(p[0]) for p in parts)} stops in {SCHED_N} files, {sizes[0]}-{sizes[-1]} bytes each')
 
 # An agency whose live trip updates name trips, not routes (BART): its trip -> route table, for the arrivals function
-# (functions/api/arrivals.js "tripRoutes"), at data/<feed>_trips.json.
+# (worker/arrivals.js "tripRoutes"), at data/<feed>_trips.json.
 for fd in CFG.get('rapidFeeds', []):
     tp = os.path.join(RAW, 'surface', fd, 'trip_routes.json')
     if os.path.exists(tp):
@@ -736,7 +736,7 @@ cfg_out = {k: v for k, v in page.items()}
 cfg_out['known'] = CFG.get('known')
 cfg_out.setdefault('units', CFG.get('units'))
 cfg_out['platformWords'] = bool(PNAMES)   # page.html heads a platform with the agency's words   # the place file the page outlines (community_areas, ntas); page.html falls back to neighbourhoods
-cfg_out['live'] = CFG.get('live')   # live arrivals: {api}, served by functions/api/arrivals.js
+cfg_out['live'] = CFG.get('live')   # live arrivals: {api}, served by worker/arrivals.js
 cfg_out['sched'] = SCHED   # scheduled times, when there are no live ones: {url, n}
 cfg_out['the'] = CFG.get('regionsWithThe', [])
 cfg_out['theKnown'] = CFG.get('knownWithThe')   # a pattern: known-as names that take "the"

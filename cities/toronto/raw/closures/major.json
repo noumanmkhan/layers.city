@@ -1,571 +1,323 @@
 {
-"fetched": "2026-11-20T07:46",
+"fetched": "2026-11-30T10:15",
 "source": "https://secure.toronto.ca/opendata/cart/road_restrictions/v3?format=json",
 "permits": [
 {
-"id": "Tor-RD52026-7636-3",
-"street": "Woodbine Ave",
-"extent": "Woodbine Ave 13 m North of C N R to 36 m North of C N R",
+"id": "Tor-RD1H2026-2518-5",
+"street": "Yonge St",
+"extent": "Yonge St 25 m South of Scrivener Sq to 23 m South of Marlborough Ave",
 "kind": "closed",
 "both": true,
-"start": "2026-11-19T09:00",
-"end": "2026-11-27T16:00",
-"hours": "09:00\u201316:00",
+"start": "2026-11-25T07:00",
+"end": "2026-12-23T16:30",
+"hours": "07:00\u201316:30",
 "days": "weekdays",
-"who": "Aqua Tech Solutions Inc",
-"desc": "City Contract -- City Contract 26TW-CPI-15PCU Chamber Adjustments South-East Wards",
+"who": "Powerline Plus Ltd",
+"desc": "Installation of duct banks through open cut excavation.",
 "roadClass": "Major Arterial Road",
 "coords": [
 [
--79.31135,
-43.68225
+-79.39088,
+43.68029
 ],
 [
--79.31144,
-43.68245
+-79.39073,
+43.6799
+],
+[
+-79.39073,
+43.6799
+],
+[
+-79.39065,
+43.6797
 ]
 ]
 },
 {
-"id": "Tor-RD1M2026-12-1",
-"street": "Dvp 401",
-"extent": "Dvp 401 19 m North of Don Valley Parkway N to Don Valley Parkway N",
+"id": "Tor-RD1S2026-1435",
+"street": "Birchmount Rd",
+"extent": "Birchmount Rd 15 m North of Florina Blvd to 20 m South of Rolark Dr",
 "kind": "closed",
 "both": true,
-"start": "2026-11-04T10:00",
-"end": "2026-11-25T14:00",
-"hours": "10:00\u201314:00",
-"days": "weekdays",
-"who": "WSP Canada",
-"desc": "Verifying existing ITS infrastructure along the DVP. From Highway 401 to Eastern Ave. Will stop on the shoulder for very short duration (under 30 mins). No actual lane or shoulder will be closed. Vehicle will be 100% within the shoulder.",
-"roadClass": "Expressway",
+"start": "2026-12-03T08:00",
+"end": "2026-12-11T17:00",
+"hours": "24h",
+"days": "daily",
+"who": "Sora Group Inc.",
+"desc": "We are doing a bus pad relocation and developer sidewalk. Thank you",
+"roadClass": "Major Arterial Road",
 "coords": [
 [
--79.33668,
-43.76285
+-79.29196,
+43.76697
 ],
 [
--79.33667,
-43.76268
+-79.29202,
+43.76713
+],
+[
+-79.29218,
+43.76746
 ]
 ]
 },
 {
-"id": "Tor-RD1M2026-12-8",
-"street": "Highway 404 S",
-"extent": "Highway 404 S at Don Valley Parkway S to 58 m North of Don Valley Parkway S",
+"id": "Tor-RD52026-6079-12",
+"street": "Adelaide St E",
+"extent": "Adelaide St E 15 m Southwest of Lower River St to 23 m Northeast of Power St",
 "kind": "closed",
 "both": true,
-"start": "2026-11-04T10:00",
-"end": "2026-11-25T14:00",
-"hours": "10:00\u201314:00",
-"days": "weekdays",
-"who": "WSP Canada",
-"desc": "Verifying existing ITS infrastructure along the DVP. From Highway 401 to Eastern Ave. Will stop on the shoulder for very short duration (under 30 mins). No actual lane or shoulder will be closed. Vehicle will be 100% within the shoulder.",
-"roadClass": "Expressway",
-"coords": [
-[
--79.33685,
-43.76223
-],
-[
--79.33696,
-43.76274
-]
-]
-},
-{
-"id": "Tor-RD1M2026-12-2",
-"street": "Don Valley Parkway N",
-"extent": "Don Valley Parkway N from Highway 404 N to Lawrence Ave E",
-"kind": "closed",
-"both": true,
-"start": "2026-11-04T10:00",
-"end": "2026-11-25T14:00",
-"hours": "10:00\u201314:00",
-"days": "weekdays",
-"who": "WSP Canada",
-"desc": "Verifying existing ITS infrastructure along the DVP. From Highway 401 to Eastern Ave. Will stop on the shoulder for very short duration (under 30 mins). No actual lane or shoulder will be closed. Vehicle will be 100% within the shoulder.",
-"roadClass": "Expressway",
-"coords": [
-[
--79.33667,
-43.76268
-],
-[
--79.3366,
-43.76229
-],
-[
--79.3366,
-43.76229
-],
-[
--79.33621,
-43.76076
-],
-[
--79.3356,
-43.75832
-],
-[
--79.3356,
-43.75832
-],
-[
--79.33555,
-43.75809
-],
-[
--79.33555,
-43.75809
-],
-[
--79.33544,
-43.75762
-],
-[
--79.33528,
-43.75705
-],
-[
--79.33506,
-43.75646
-],
-[
--79.33461,
-43.75531
-],
-[
--79.33461,
-43.75531
-],
-[
--79.33461,
-43.7553
-],
-[
--79.33457,
-43.7552
-],
-[
--79.33453,
-43.75508
-],
-[
--79.33449,
-43.75497
-],
-[
--79.33445,
-43.75485
-],
-[
--79.33442,
-43.75474
-],
-[
--79.33438,
-43.75463
-],
-[
--79.33434,
-43.75451
-],
-[
--79.33431,
-43.7544
-],
-[
--79.33428,
-43.75428
-],
-[
--79.33424,
-43.75417
-],
-[
--79.33421,
-43.75405
-],
-[
--79.33418,
-43.75394
-],
-[
--79.33415,
-43.75382
-],
-[
--79.33412,
-43.75371
-],
-[
--79.33409,
-43.75359
-],
-[
--79.33406,
-43.7535
-],
-[
--79.33403,
-43.75342
-],
-[
--79.33401,
-43.75333
-],
-[
--79.33398,
-43.75325
-],
-[
--79.33396,
-43.75316
-],
-[
--79.33393,
-43.75308
-],
-[
--79.33391,
-43.75299
-],
-[
--79.33389,
-43.7529
-],
-[
--79.33387,
-43.75282
-],
-[
--79.33385,
-43.75273
-],
-[
--79.33383,
-43.75265
-],
-[
--79.33381,
-43.75256
-],
-[
--79.33379,
-43.75247
-],
-[
--79.33377,
-43.75239
-],
-[
--79.33376,
-43.7523
-],
-[
--79.33374,
-43.75221
-],
-[
--79.33373,
-43.75213
-],
-[
--79.33371,
-43.75204
-],
-[
--79.3337,
-43.75198
-],
-[
--79.3337,
-43.75198
-],
-[
--79.3337,
-43.75195
-],
-[
--79.33369,
-43.75186
-],
-[
--79.33368,
-43.75178
-],
-[
--79.33366,
-43.75166
-],
-[
--79.33364,
-43.75154
-],
-[
--79.33362,
-43.75143
-],
-[
--79.3336,
-43.75131
-],
-[
--79.33358,
-43.75119
-],
-[
--79.33357,
-43.75107
-],
-[
--79.33355,
-43.75096
-],
-[
--79.33354,
-43.75084
-],
-[
--79.33352,
-43.75072
-],
-[
--79.33351,
-43.7506
-],
-[
--79.3335,
-43.75049
-],
-[
--79.33349,
-43.75037
-],
-[
--79.33348,
-43.75025
-],
-[
--79.33347,
-43.75013
-],
-[
--79.33346,
-43.75001
-],
-[
--79.33344,
-43.74984
-],
-[
--79.33343,
-43.74966
-],
-[
--79.33343,
-43.74956
-],
-[
--79.33343,
-43.74956
-],
-[
--79.33327,
-43.74786
-],
-[
--79.33317,
-43.74704
-],
-[
--79.33309,
-43.74659
-],
-[
--79.33295,
-43.74596
-],
-[
--79.33275,
-43.74511
-],
-[
--79.33249,
-43.74403
-],
-[
--79.33224,
-43.74284
-],
-[
--79.33224,
-43.74284
-],
-[
--79.33223,
-43.74281
-],
-[
--79.33222,
-43.74272
-],
-[
--79.3322,
-43.74262
-],
-[
--79.33219,
-43.74253
-],
-[
--79.33218,
-43.74243
-],
-[
--79.33216,
-43.74234
-],
-[
--79.33215,
-43.74224
-],
-[
--79.33214,
-43.74215
-],
-[
--79.33213,
-43.74205
-],
-[
--79.33212,
-43.74196
-],
-[
--79.33212,
-43.74186
-],
-[
--79.33211,
-43.74177
-],
-[
--79.3321,
-43.74167
-],
-[
--79.3321,
-43.74154
-],
-[
--79.3321,
-43.74154
-],
-[
--79.3321,
-43.7415
-],
-[
--79.3321,
-43.74145
-],
-[
--79.3321,
-43.74141
-],
-[
--79.3321,
-43.74136
-],
-[
--79.3321,
-43.74131
-],
-[
--79.3321,
-43.74127
-],
-[
--79.3321,
-43.74122
-],
-[
--79.33211,
-43.74117
-],
-[
--79.3321,
-43.74102
-],
-[
--79.3321,
-43.74087
-],
-[
--79.33209,
-43.74081
-],
-[
--79.33209,
-43.74081
-],
-[
--79.33209,
-43.74072
-],
-[
--79.33209,
-43.74057
-],
-[
--79.33209,
-43.74042
-],
-[
--79.33208,
-43.74027
-],
-[
--79.33208,
-43.74012
-],
-[
--79.33208,
-43.73997
-],
-[
--79.33208,
-43.73981
-],
-[
--79.33209,
-43.73966
-],
-[
--79.33209,
-43.73951
-],
-[
--79.33209,
-43.7395
-]
-]
-},
-{
-"id": "Tor-RD52026-6470-3",
-"street": "Eastern Ave Diversion",
-"extent": "Eastern Ave Diversion at Eastern Ave to 34 m East of Broadview S Eastern W Ramp",
-"kind": "closed",
-"both": true,
-"start": "2026-11-23T21:00",
-"end": "2026-11-24T05:30",
+"start": "2026-12-03T21:00",
+"end": "2026-12-04T05:30",
 "hours": "21:00\u201305:30",
 "days": "daily",
-"who": "Soncin Construction",
-"desc": "Project No. 24ECS-BE-09SB - Rehabilitation of the Eastern bridge. Project requires closures to facilitate the rehabilitation of the numerous bridge structures in the area. Work includes, concrete removal and reinstatement, electrical rehab, asphalt, waterproofing, structural coating, etc.",
+"who": "PCL",
+"desc": "Closures are for Storm structure installations on Eastern Ave",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.35495,
+43.65548
+],
+[
+-79.35552,
+43.65508
+],
+[
+-79.35552,
+43.65508
+],
+[
+-79.35562,
+43.65502
+],
+[
+-79.35572,
+43.65497
+],
+[
+-79.35587,
+43.6549
+],
+[
+-79.35596,
+43.65488
+],
+[
+-79.35607,
+43.65484
+],
+[
+-79.35617,
+43.65482
+],
+[
+-79.35629,
+43.65479
+],
+[
+-79.3564,
+43.65477
+],
+[
+-79.35653,
+43.65475
+],
+[
+-79.3567,
+43.65474
+],
+[
+-79.35682,
+43.65474
+],
+[
+-79.35697,
+43.65474
+],
+[
+-79.35697,
+43.65474
+],
+[
+-79.35847,
+43.65487
+],
+[
+-79.35847,
+43.65487
+],
+[
+-79.35941,
+43.65495
+],
+[
+-79.35941,
+43.65495
+],
+[
+-79.35982,
+43.65499
+],
+[
+-79.36007,
+43.655
+],
+[
+-79.36028,
+43.655
+],
+[
+-79.36049,
+43.65499
+],
+[
+-79.36072,
+43.65496
+],
+[
+-79.36072,
+43.65496
+],
+[
+-79.36086,
+43.65494
+],
+[
+-79.36086,
+43.65494
+],
+[
+-79.36105,
+43.6549
+],
+[
+-79.36105,
+43.6549
+],
+[
+-79.36116,
+43.65487
+],
+[
+-79.36134,
+43.65482
+],
+[
+-79.36156,
+43.65475
+],
+[
+-79.36177,
+43.65466
+],
+[
+-79.36195,
+43.65458
+],
+[
+-79.36216,
+43.65446
+],
+[
+-79.36238,
+43.65431
+],
+[
+-79.36253,
+43.65422
+]
+]
+},
+{
+"id": "Tor-RD52026-6079-10-1",
+"street": "Eastern Ave Diversion",
+"extent": "Eastern Ave Diversion 16 m Northeast of Dvp S Eastern Av W Ramp to Richmond St E",
+"kind": "closed",
+"both": true,
+"start": "2026-12-03T21:00",
+"end": "2026-12-04T05:30",
+"hours": "21:00\u201305:30",
+"days": "daily",
+"who": "PCL",
+"desc": "Closures are for Storm structure installations on Eastern Ave",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.35405,
+43.65613
+],
+[
+-79.35422,
+43.65606
+],
+[
+-79.35422,
+43.65606
+],
+[
+-79.35497,
+43.65572
+],
+[
+-79.35497,
+43.65572
+],
+[
+-79.35585,
+43.65536
+]
+]
+},
+{
+"id": "Tor-RD52026-6079-10-2",
+"street": "Richmond St E",
+"extent": "Richmond St E at St Lawrence St to 87 m East of Cherry St",
+"kind": "closed",
+"both": true,
+"start": "2026-12-03T21:00",
+"end": "2026-12-04T05:30",
+"hours": "21:00\u201305:30",
+"days": "daily",
+"who": "PCL",
+"desc": "Closures are for Storm structure installations on Eastern Ave",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.35585,
+43.65536
+],
+[
+-79.35668,
+43.65513
+],
+[
+-79.35697,
+43.65506
+],
+[
+-79.3573,
+43.655
+],
+[
+-79.35732,
+43.655
+]
+]
+},
+{
+"id": "Tor-RD52026-6079-9-2",
+"street": "Eastern Ave Diversion",
+"extent": "Eastern Ave Diversion from Eastern Ave to Broadview Ave",
+"kind": "closed",
+"both": true,
+"start": "2026-12-03T21:00",
+"end": "2026-12-04T05:30",
+"hours": "21:00\u201305:30",
+"days": "daily",
+"who": "PCL",
+"desc": "Closures are for Storm structure installations on Eastern Ave",
 "roadClass": "Major Arterial Road",
 "coords": [
 [
@@ -717,268 +469,160 @@
 43.65691
 ],
 [
--79.34947,
-43.65681
+-79.34889,
+43.65666
 ]
 ]
 },
 {
-"id": "Tor-RD52026-6470-1",
-"street": "Adelaide St E",
-"extent": "Adelaide St E 6 m Northeast of Parliament St to 47 m Southwest of Bayview Ave",
+"id": "Tor-RD52026-7882-3",
+"street": "Kipling N Gardiner C W Ramp",
+"extent": "Kipling N Gardiner C W Ramp 56 m East of Kipling Ave to 33 m North of Kipling Ave",
 "kind": "closed",
-"both": false,
-"start": "2026-11-23T21:00",
-"end": "2026-11-24T05:30",
-"hours": "21:00\u201305:30",
-"days": "daily",
-"who": "Soncin Construction",
-"desc": "Project No. 24ECS-BE-09SB - Rehabilitation of the Eastern bridge. Project requires closures to facilitate the rehabilitation of the numerous bridge structures in the area. Work includes, concrete removal and reinstatement, electrical rehab, asphalt, waterproofing, structural coating, etc.",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.36353,
-43.65361
-],
-[
--79.36274,
-43.65408
-],
-[
--79.36274,
-43.65408
-],
-[
--79.36238,
-43.65431
-],
-[
--79.36216,
-43.65446
-],
-[
--79.36195,
-43.65458
-],
-[
--79.36177,
-43.65466
-],
-[
--79.36156,
-43.65475
-],
-[
--79.36134,
-43.65482
-],
-[
--79.36116,
-43.65487
-],
-[
--79.36105,
-43.6549
-],
-[
--79.36105,
-43.6549
-],
-[
--79.36086,
-43.65494
-],
-[
--79.36086,
-43.65494
-],
-[
--79.36072,
-43.65496
-],
-[
--79.36072,
-43.65496
-],
-[
--79.36049,
-43.65499
-],
-[
--79.36028,
-43.655
-],
-[
--79.36007,
-43.655
-],
-[
--79.35982,
-43.65499
-],
-[
--79.35941,
-43.65495
-],
-[
--79.35941,
-43.65495
-],
-[
--79.35847,
-43.65487
-],
-[
--79.35847,
-43.65487
-],
-[
--79.35697,
-43.65474
-],
-[
--79.35697,
-43.65474
-],
-[
--79.35682,
-43.65474
-],
-[
--79.3567,
-43.65474
-],
-[
--79.35653,
-43.65475
-],
-[
--79.3564,
-43.65477
-],
-[
--79.35629,
-43.65479
-],
-[
--79.35617,
-43.65482
-],
-[
--79.35607,
-43.65484
-],
-[
--79.35596,
-43.65488
-],
-[
--79.35587,
-43.6549
-],
-[
--79.35572,
-43.65497
-],
-[
--79.35562,
-43.65502
-],
-[
--79.35552,
-43.65508
-],
-[
--79.35552,
-43.65508
-],
-[
--79.35482,
-43.65557
-],
-[
--79.35482,
-43.65557
-],
-[
--79.35389,
-43.65611
-]
-]
-},
-{
-"id": "Tor-RD52026-6468-1",
-"street": "Dvp S Eastern Av W Ramp",
-"extent": "Dvp S Eastern Av W Ramp 45 m North of Queen St E to 4 m South of Don River",
-"kind": "closed",
-"both": false,
-"start": "2026-11-23T22:30",
-"end": "2026-11-24T05:30",
-"hours": "22:30\u201305:30",
-"days": "daily",
-"who": "Soncin Construction",
-"desc": "Project No. 24ECS-BE-09SB - Rehabilitation of the Eastern bridge. Project requires closures to facilitate the rehabilitation of the numerous bridge structures in the area. Work includes, concrete removal and reinstatement, electrical rehab, asphalt, waterproofing, structural coating, bearing replacement etc.",
+"both": true,
+"start": "2026-12-01T23:00",
+"end": "2026-12-03T05:00",
+"hours": "23:00\u201305:00",
+"days": "weekdays",
+"who": "GHD Limited",
+"desc": "Lane closure for geotechnical investigation",
 "roadClass": "Expressway Ramp",
 "coords": [
 [
--79.35412,
-43.65834
+-79.52517,
+43.61836
 ],
 [
--79.35407,
-43.65823
+-79.52509,
+43.61838
 ],
 [
--79.35392,
-43.65796
+-79.52501,
+43.61841
 ],
 [
--79.35392,
-43.65796
+-79.52495,
+43.61844
 ],
 [
--79.35378,
-43.65776
+-79.52489,
+43.61847
 ],
 [
--79.35358,
-43.65753
+-79.52483,
+43.61853
 ],
 [
--79.35346,
-43.65738
+-79.5248,
+43.61857
 ],
 [
--79.35343,
-43.65734
+-79.52477,
+43.61861
 ],
 [
--79.35339,
-43.65727
+-79.52475,
+43.61868
 ],
 [
--79.35336,
-43.65721
+-79.52474,
+43.61876
 ],
 [
--79.35335,
-43.65715
+-79.52475,
+43.61883
 ],
 [
--79.35334,
-43.65704
+-79.52478,
+43.61889
 ],
 [
--79.35338,
-43.65693
+-79.52481,
+43.61894
 ],
 [
--79.35338,
-43.65693
+-79.52484,
+43.61897
 ],
 [
--79.35339,
-43.65689
+-79.52489,
+43.61902
+],
+[
+-79.52495,
+43.61905
+],
+[
+-79.525,
+43.61908
+],
+[
+-79.52508,
+43.61911
+],
+[
+-79.52514,
+43.61912
+],
+[
+-79.52519,
+43.61913
+],
+[
+-79.52526,
+43.61913
+],
+[
+-79.52532,
+43.61913
+],
+[
+-79.52538,
+43.61912
+],
+[
+-79.52548,
+43.6191
+],
+[
+-79.52553,
+43.61907
+],
+[
+-79.5256,
+43.61904
+],
+[
+-79.52565,
+43.61901
+],
+[
+-79.52569,
+43.61897
+],
+[
+-79.52573,
+43.61892
+],
+[
+-79.52575,
+43.61888
+],
+[
+-79.52577,
+43.61885
+],
+[
+-79.52578,
+43.61879
+],
+[
+-79.52577,
+43.61854
+],
+[
+-79.52578,
+43.61848
 ]
 ]
 },
@@ -1143,6 +787,38 @@
 ]
 },
 {
+"id": "Tor-RD52026-4345-2",
+"street": "College St",
+"extent": "College St 18 m East of Bay St to Carlton St",
+"kind": "closed",
+"both": true,
+"start": "2026-07-28T00:00",
+"end": "2026-12-31T19:00",
+"hours": "24h",
+"days": "daily",
+"who": "Sanscon Construction Ltd.",
+"desc": "TTC Track and sewer work on College Street from Bay Street to Church Street including Yonge/College intersection",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.38564,
+43.66086
+],
+[
+-79.38371,
+43.66125
+],
+[
+-79.38371,
+43.66125
+],
+[
+-79.38311,
+43.66137
+]
+]
+},
+{
 "id": "Tor-RD52026-4345-3",
 "street": "Carlton St",
 "extent": "Carlton St from Church St to Yonge St",
@@ -1187,38 +863,6 @@
 [
 -79.38258,
 43.66138
-],
-[
--79.38311,
-43.66137
-]
-]
-},
-{
-"id": "Tor-RD52026-4345-2",
-"street": "College St",
-"extent": "College St 18 m East of Bay St to Carlton St",
-"kind": "closed",
-"both": true,
-"start": "2026-07-28T00:00",
-"end": "2026-12-31T19:00",
-"hours": "24h",
-"days": "daily",
-"who": "Sanscon Construction Ltd.",
-"desc": "TTC Track and sewer work on College Street from Bay Street to Church Street including Yonge/College intersection",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.38564,
-43.66086
-],
-[
--79.38371,
-43.66125
-],
-[
--79.38371,
-43.66125
 ],
 [
 -79.38311,
