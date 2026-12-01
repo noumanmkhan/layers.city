@@ -75,7 +75,7 @@ const qs = new URLSearchParams(location.search);
 const PRESETS = [
   {n: 'Union', title: 'Union Station / Financial District', c: [-79.3812, 43.6462], z: 16.4, b: -17, p: 55},
   {n: 'Kensington', title: 'Kensington Market', c: [-79.4006, 43.6548], z: 16.6, b: -17, p: 0},
-  {n: 'Islands', title: 'Toronto Islands and the waterfront', c: [-79.3770, 43.6295], z: 13.6, b: 0, p: 0},
+  {n: 'Islands', title: 'Toronto Islands and the waterfront', c: [-79.3800, 43.6290], z: 13.1, b: 0, p: 0},
   {n: 'Scarborough', title: 'Wexford, Scarborough: a residential street', c: [-79.2995, 43.7470], z: 16.4, b: -17, p: 45},
   {n: 'GTA', title: 'The GTA', c: [-79.42, 43.74], z: 9.2, b: 0, p: 0},
 ];
@@ -249,7 +249,9 @@ async function makeLayers(host){
   d.head.appendChild(st);
   while (!w.cityMap || !w.cityMap.gl) await new Promise(r => setTimeout(r, 50));
   const gl = w.cityMap.gl;
-  await new Promise(r => gl.loaded() ? r() : gl.once('load', r));
+  // has 'load' fired? gl.loaded() and isStyleLoaded() both go false again while the map adds sources and tiles, and an
+  // event that already fired never comes back, so poll MapLibre's own flag (set once, at 'load')
+  while (!gl._loaded) await new Promise(r => setTimeout(r, 50));
   gl.resize();
   gl.setMaxPitch(70);
   d.querySelectorAll('.maplibregl-compact-show').forEach(e => e.classList.remove('maplibregl-compact-show'));
@@ -310,6 +312,7 @@ async function makeMapKit(host){
     map.center = new mapkit.Coordinate(c.c[1], c.c[0]);
     map.cameraDistance = K * mpp(c.z, c.c[1]) * H();
     map.rotation = (-c.b + 360) % 360;
+    try { nameZoom(); } catch (e) {}   // not defined yet on the first call
   };
   set(cam);
   // overlay
@@ -325,8 +328,11 @@ async function makeMapKit(host){
     el.style.cssText = 'font:600 12.5px Inter,system-ui,sans-serif;color:' + INK + ';text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff;white-space:nowrap;transform:translateY(50%)';
     return el;
   }, {anchorOffset: new DOMPoint(0, 0), displayPriority: 750, collisionMode: mapkit.Annotation.CollisionMode.Rectangle}));
-  let shown = false;
-  const setOverlay = on => { if (on === shown) return; shown = on; if (on){ items && map.addItems(items); map.addAnnotations(notes); } else { items && map.removeItems(items); map.removeAnnotations(notes); } };
+  // names from zoom 10, as on the MapLibre panes
+  let shown = false, named = false, want = true;
+  const nameZoom = () => { const n = want && get().z >= 10; if (n !== named){ named = n; n ? map.addAnnotations(notes) : map.removeAnnotations(notes); } };
+  const setOverlay = on => { want = on; if (on !== shown){ shown = on; items && (on ? map.addItems(items) : map.removeItems(items)); } nameZoom(); };
+  map.addEventListener('region-change-end', nameZoom);
   const get = () => {
     const c = map.center, z = Math.log2(2 * Math.PI * R * Math.cos(c.latitude * Math.PI / 180) * K * H() / (512 * map.cameraDistance));
     return {c: [c.longitude, c.latitude], z, b: (360 - map.rotation) % 360 > 180 ? (360 - map.rotation) % 360 - 360 : (360 - map.rotation) % 360, p: 0};
