@@ -30,10 +30,11 @@ the landing page, stop and say so; don't change this repo.
   card, the sitemap (places.py) and the map's Getting around group (city.json `pageLinks`, rows that open a page).
   Built from `raw/surface/` and the map's published layers; the engine names no city.
   `refresh-fact-sheets.yml` rebuilds it with the fact sheets. By hand: `python3 engine/routes/build.py <city>`.
-  Live next-bus times come from `worker/arrivals.js`, a Cloudflare Pages Function deployed with the site
-  (the repo's only server code; Pages serves it at /api/arrivals and nothing else). It reads the agency's
-  GTFS-realtime trip updates through a 20 s edge cache with a hand-written protobuf scan (keep it lean: the free
-  plan allows about 10 ms of CPU a request). A city turns it on with `"live": {"api": ...}` in routes.json and
+  Live next-bus times come from `worker/arrivals.js`, which the site's Worker (`worker/index.js`) runs for
+  /api/arrivals (it was a Cloudflare Pages Function until December 2026 and keeps that `onRequestGet({request, env})`
+  shape). It reads the agency's GTFS-realtime trip updates through a 20 s edge cache with a hand-written protobuf scan
+  (keep it lean for speed; since November 14, 2026 the Workers Paid plan allows 30 s of CPU a request, not the free
+  plan's 10 ms). A city turns it on with `"live": {"api": ...}` in routes.json and
   a feed URL in the function's FEEDS (Melbourne, November 14: bus, tram and metro feeds with the PTV_GTFSR_KEY secret
   in a KeyID header; its bus route ids come from the trip id via `data/route_numbers.json`, routes.json `live.numbers`).
   Chicago has no GTFS-realtime feed: FEEDS.chicago.provider asks the CTA's Bus Tracker and Train Tracker for the stops
@@ -125,8 +126,9 @@ the landing page, stop and say so; don't change this repo.
   download the newer yearly files, edit START/END and SUPPLY_MONTHS in rideshare.py, run it, then `python3 engine/rideshare/build.py toronto`.
   Wording rules (no "surge", no "demand", drivers never placed in a ward, no Uber vs Lyft) are in rideshare.json's _about.
   Notes: the project's claude/rideshare-scouting.md and claude/reel-rideshare-day.md.
-- To let the user try an experiment on dev on a phone: run the "Deploy to Cloudflare Pages" workflow by
-  hand with branch `dev`; it publishes a preview at https://dev.layers-city.pages.dev. The branch is the
+- To let the user try an experiment on dev on a phone: run the "Deploy" workflow by
+  hand with branch `dev`; it publishes a preview version of the Worker at
+  https://dev-layers-city.nouman-m-khan.workers.dev (live times work there too, but without the edge cache). The branch is the
   workflow's `branch` input, not the ref it runs from: `gh workflow run deploy.yml --ref dev -f branch=dev`.
   Without `-f branch=dev` it publishes main to the live site.
 
@@ -139,10 +141,15 @@ the landing page, stop and say so; don't change this repo.
   earlier copy.
 
 ## How the site is built
-- `docs/` is the published site, served by Cloudflare Pages (project `layers-city`, custom domain layers.city;
-  www.layers.city and maps.noumankhan.ca redirect to it). `.github/workflows/deploy.yml` uploads it with Wrangler on
-  pushes to main that touch docs/, and after each fetch job that commits to docs/ (listed in its `workflow_run`):
-  a new fetch job that writes to docs/ must be added to that list, or its data won't go live until the next push.
+- `docs/` is the published site, served as the static assets of the Cloudflare Worker `layers-city` (`wrangler.jsonc`,
+  `worker/`; custom domain layers.city; www.layers.city and maps.noumankhan.ca redirect to it). The Worker's code runs
+  only for /api/* (live arrivals) and /tiles/* (map tiles from the R2 bucket `layers-city-tiles`); everything else is a
+  plain file. It moved from Cloudflare Pages in November 2026 (cutover November 14, Pages deleted December 1; the
+  project's claude/pages-to-workers.md). `.github/workflows/deploy.yml` (the "Deploy" workflow) publishes it with
+  `wrangler deploy` on pushes to main that touch docs/, worker/ or wrangler.jsonc, and after each fetch job that commits
+  to docs/ (listed in its `workflow_run`): a new fetch job that writes to docs/ must be added to that list, or its data
+  won't go live until the next push. Its CLOUDFLARE_API_TOKEN can deploy only this Worker (plus Workers Routes on the
+  layers.city zone).
   - `docs/index.html`, `docs/fonts/` and the icons are the **maps hub**, hand-written and
     laid out like the noumankhan.ca landing page, in the Layers.City brand (red #C8102E, pin logo).
     The plain pin is the default everywhere; the maple-leaf version (the `-ca` logo, touch icon and
