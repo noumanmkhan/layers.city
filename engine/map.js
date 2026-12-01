@@ -4398,6 +4398,71 @@ function stampTitle(canvas, name, sub){
   ctx.fillStyle = ink2; ctx.font = '500 ' + small + 'px ' + font; ctx.fillText(sub, x + pad, y + pad + big + 14 * s + small * .82, maxW);
 }
 
+/* ---------- Street-level basemap (city.json "basemap"; dev experiment) ----------
+   A Protomaps vector basemap (a PMTiles extract the Worker serves from R2 at /tiles/) drawn in its own pane ("bm"),
+   just above the city's own land and below every curated layer, fading in toward street zoom so the city and regional
+   views keep the curated look. Its street names sit at the bottom of the "sym" pane, so every name of ours wins.
+   Its land (earth), place names and points of interest are never drawn. basemap: {url, from, full} (Leaflet zooms:
+   the detail starts to show at "from" and is fully in at "full"). Colours come from the Protomaps flavour, recoloured
+   toward the city's palette; a theme switch rebuilds the paint. */
+const BASEMAP = CITY.basemap;
+const BM_LIB = 'https://cdn.jsdelivr.net/npm/@protomaps/basemaps@5.7.2/dist/esm/index.js';
+const BM_FONT = {'Noto Sans Regular': 'Inter Regular', 'Noto Sans Medium': 'Inter Medium', 'Noto Sans Italic': 'Inter Medium Italic', 'Noto Sans Bold': 'Inter SemiBold'};
+let bmReady = Promise.resolve();
+const bmDark = () => { const c = colour(getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()) || '#fff';
+  const m = String(c).match(/\d+(\.\d+)?/g); return m ? (+m[0] * 299 + +m[1] * 587 + +m[2] * 114) / 1000 < 100 : false; };
+function bmFlavour(pm){
+  const css = n => colour(getComputedStyle(document.documentElement).getPropertyValue(n).trim());
+  if (bmDark()) return Object.assign({}, pm.namedFlavor('dark'), {water: css('--water')});
+  return Object.assign({}, pm.namedFlavor('light'), {
+    water: css('--water'),
+    park_a: '#D9ECCB', park_b: '#CDE6BC', wood_a: '#D3E8C3', wood_b: '#C6E1B3', scrub_a: '#DDECCF', scrub_b: '#D3E7C3',
+    zoo: '#D9ECCB', hospital: '#F6E4E4', school: '#F3EBDA', industrial: '#EFEBE3', pedestrian: '#F4F1EA', beach: '#F5EBCB', sand: '#F2E8CC',
+    aerodrome: '#ECE9E2', runway: '#E1DDD4', pier: '#FFFFFF', military: '#ECE8E0', glacier: '#FFFFFF', buildings: '#E7E0D4',
+    other: '#FFFFFF', minor_service: '#FFFFFF', minor_a: '#FFFFFF', minor_b: '#FFFFFF', link: '#FFFFFF', major: '#FFFFFF', highway: '#FFF6DC',
+    minor_service_casing: '#E6E0D4', minor_casing: '#E3DDD0', link_casing: '#DDD5C6', major_casing_early: '#DAD2C3', major_casing_late: '#DAD2C3',
+    highway_casing_early: '#E9CF8E', highway_casing_late: '#E9CF8E',
+    bridges_other: '#FFFFFF', bridges_minor: '#FFFFFF', bridges_link: '#FFFFFF', bridges_major: '#FFFFFF', bridges_highway: '#FFF6DC',
+    bridges_other_casing: '#E0D9CC', bridges_minor_casing: '#E0D9CC', bridges_link_casing: '#DAD2C3', bridges_major_casing: '#D5CCBC', bridges_highway_casing: '#E2C47C',
+    tunnel_other: '#F3F0EA', tunnel_minor: '#F3F0EA', tunnel_link: '#F3F0EA', tunnel_major: '#F3F0EA', tunnel_highway: '#F7EFD9',
+    railway: '#C9C3B8', boundaries: '#B9B3A8', roads_label_minor: '#7A7E85', roads_label_minor_halo: '#FFFFFF', roads_label_major: '#5D6168', roads_label_major_halo: '#FFFFFF'});
+}
+// Fade a layer in between two MapLibre zooms, keeping its own opacity where that is a plain number.
+function bmFade(def, z0, z1){
+  const key = {fill: 'fill-opacity', line: 'line-opacity', symbol: 'text-opacity', 'fill-extrusion': 'fill-extrusion-opacity'}[def.type];
+  if (!key) return;
+  let own = def.paint && def.paint[key];
+  // A zoom ramp of its own (parks fade in at low zoom): by street zoom it has reached its last value, so ramp to that.
+  if (Array.isArray(own) && own[0] === 'interpolate' && JSON.stringify(own[2]) === '["zoom"]' && typeof own[own.length - 1] === 'number') own = own[own.length - 1];
+  if (own != null && typeof own !== 'number'){ def.minzoom = Math.max(def.minzoom || 0, z1); return; }
+  def.paint = Object.assign({}, def.paint, {[key]: ['interpolate', ['linear'], ['zoom'], z0, 0, z1, own == null ? 1 : own]});
+}
+function buildBasemap(){
+  if (!BASEMAP || typeof pmtiles === 'undefined') return;
+  if (!window._pmt){ window._pmt = new pmtiles.Protocol(); maplibregl.addProtocol('pmtiles', window._pmt.tile); }
+  const z0 = LZ(BASEMAP.from || 14), z1 = LZ(BASEMAP.full || 15);
+  bmReady = import(BM_LIB).then(pm => {
+    gl.addSource('bm', {type: 'vector', url: 'pmtiles://' + location.origin + BASEMAP.url, attribution: BASEMAP.credit || ''});
+    const make = () => pm.layers('bm', bmFlavour(pm), {lang: (CITY.locale || 'en').slice(0, 2)});
+    // Never drawn: its land (ours is the land), places, points of interest (no businesses on the website), shields,
+    // addresses, and every name but minor streets' (the curated layers name main streets, water and places).
+    const skip = l => l.type === 'background' || l.id === 'earth' || (l.type === 'symbol' && l.id !== 'roads_labels_minor') || (l.layout && l.layout['icon-image']);
+    const defs = make().filter(l => !skip(l));
+    defs.filter(l => l.id === 'roads_labels_minor').forEach(l => { l.filter = ['all', ['in', ['get', 'kind'], ['literal', ['minor_road', 'other', 'path']]], ['!', ['has', 'is_tunnel']]]; });
+    defs.forEach(l => {
+      l.id = 'bm:' + l.id;
+      if (l.type === 'symbol' && l.layout && l.layout['text-font']) l.layout['text-font'] = l.layout['text-font'].map(f => BM_FONT[f] || 'Inter Regular');
+      bmFade(l, z0, z1);
+      if (l.type === 'symbol') addL(l, 'sym', 9999); else addL(l, 'bm');
+    });
+    // A theme switch: the same layers in the other flavour's colours (opacity, set above, stays).
+    let was = bmDark();
+    BAKERS.add(() => { if (bmDark() === was) return; was = bmDark();
+      make().forEach(l => { const id = 'bm:' + l.id; if (!gl.getLayer(id)) return;
+        Object.entries(l.paint || {}).forEach(([k, v]) => { if (!/opacity$/.test(k)) gl.setPaintProperty(id, k, v); }); }); });
+  }).catch(e => console.warn('basemap', e));
+}
+
 /* ---------- load ---------- */
 renderEmpty('Loading map data…');
 const files = ['base', 'regions'].concat(CITY.maskWater ? [CITY.maskWater] : []);
@@ -4430,6 +4495,7 @@ Promise.all(files.map(f => get(f).catch(e => { if (OPTIONAL.has(f)) return {type
   const annex = base.features.filter(f => f.properties.kind === 'annex');
   if (annex.length && data.footprint) data.footprint = {type: 'FeatureCollection', features: data.footprint.features.concat(annex)};
   buildBase(base, loaded.regions);
+  buildBasemap();
   indexPlaces(base);
   buildFocusUI();
   // City-only mode: cover every other municipality and the land beyond the region (water stays visible).

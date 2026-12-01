@@ -21,7 +21,7 @@
     {"name": "Lake Ontario", "at": [43.585, -79.40], "cls": "lake-near"},
     {"name": "Lake Ontario", "at": [43.45, -78.75], "cls": "lake-far"}
   ],
-  "attribution": "Boundaries & streets: City of Toronto Open Data · Ridings: Elections Canada / Elections Ontario via Open North · Transit: TTC GTFS · GO Transit: Metrolinx Open Data · Ferry routes: City of Toronto (Toronto Centreline) · Neighbouring municipalities, address search, and roads, parks and land use beyond Toronto: © OpenStreetMap contributors · Skyscrapers: Wikipedia (CC BY-SA) · Tree cover: ESA WorldCover 2021 (CC BY 4.0) · Voting places: City of Toronto Elections · Heritage buildings: City of Toronto Heritage Register · Changes: City of Toronto development applications and building permits · Collection days: City of Toronto Solid Waste Management Services · Schools: Ontario Ministry of Education (Open Government Licence – Ontario) · Bike lanes: City of Toronto Cycling Network · Bike Share stations: Bike Share Toronto (Toronto Parking Authority) · Parking: City of Toronto (Green P, permit areas, City EV chargers) · EV chargers: AFDC / Natural Resources Canada · Waterfront Marathon course: Canada Running Series · Road cameras: City of Toronto Transportation Services",
+  "attribution": "Boundaries & streets: City of Toronto Open Data · Ridings: Elections Canada / Elections Ontario via Open North · Transit: TTC GTFS · GO Transit: Metrolinx Open Data · Ferry routes: City of Toronto (Toronto Centreline) · Neighbouring municipalities, address search, and roads, parks and land use beyond Toronto: © OpenStreetMap contributors · Street-level basemap: Protomaps, © OpenStreetMap contributors (ODbL) · Skyscrapers: Wikipedia (CC BY-SA) · Tree cover: ESA WorldCover 2021 (CC BY 4.0) · Voting places: City of Toronto Elections · Heritage buildings: City of Toronto Heritage Register · Changes: City of Toronto development applications and building permits · Collection days: City of Toronto Solid Waste Management Services · Schools: Ontario Ministry of Education (Open Government Licence – Ontario) · Bike lanes: City of Toronto Cycling Network · Bike Share stations: Bike Share Toronto (Toronto Parking Authority) · Parking: City of Toronto (Green P, permit areas, City EV chargers) · EV chargers: AFDC / Natural Resources Canada · Waterfront Marathon course: Canada Running Series · Road cameras: City of Toronto Transportation Services",
   "example": {"at": [43.67194, -79.38667], "name": "Toronto Reference Library (example)"},
 
   "search": {
@@ -404,6 +404,7 @@
       }
     }
   },
+ "basemap": {"url": "/tiles/toronto/basemap-protomaps.pmtiles", "from": 14, "full": 15, "credit": "Basemap: <a href=\"https://protomaps.com\">Protomaps</a> © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors"},
  "models3d": [
    {"name": "CN Tower", "at": [43.6426, -79.3871], "h": 553, "_src": "CN Tower: main pod 330 to 362 m, SkyPod 447 m, roof 457 m, antenna to 553 m", "parts": [
      {"shape": "tripod", "r": 33, "base": 0, "top": 60},

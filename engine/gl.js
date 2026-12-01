@@ -196,7 +196,7 @@ function zoomRange(p){
 const steps = (pairs, k = 1) => typeof pairs === 'number' ? pairs * k : ['step', ['zoom'], pairs[0][1] * k, ...pairs.slice(1).flatMap(([z, w]) => [LZ(z), w * k])];
 
 /* ---------- panes and layers ---------- */
-const PANES = ['base', 'fill', 'streets', 'badges', 'lines', 'civic', 'hwy', 'pfdim', 'rail', 'mask', 'focus', 'hwytop', 'transit', 'evcourse', 'pfdim2', 'pfline', 'stlbl', 'pts', 'sym', 'pin'];
+const PANES = ['base', 'bm', 'fill', 'streets', 'badges', 'lines', 'civic', 'hwy', 'pfdim', 'rail', 'mask', 'focus', 'hwytop', 'transit', 'evcourse', 'pfdim2', 'pfline', 'stlbl', 'pts', 'sym', 'pin'];
 const symRank = new Map();   // sym layer id -> rank (0 = placed first)
 const layerPane = new Map();
 let nextId = 0;
