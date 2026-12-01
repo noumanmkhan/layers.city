@@ -1,0 +1,38 @@
+name: Basemap bake-off tiles (dev prototype)
+# A Protomaps basemap extract of the GTA for the basemap comparison page on dev (docs/toronto/basemaps/, variant D;
+# notes/basemap-bakeoff.md). Cuts the region in cities/toronto/region.json out of the latest Protomaps daily planet
+# build with the pmtiles CLI (max zoom 15, ~150 MB) and puts it in the R2 bucket layers-city-tiles at
+# toronto/basemap-protomaps.pmtiles, which the Worker already serves at /tiles/. Prototype only: lives on dev, not main.
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev]
+    paths: ['.github/workflows/basemap-tiles.yml']
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: pmtiles CLI
+        run: |
+          curl -sSL https://github.com/protomaps/go-pmtiles/releases/download/v1.31.2/go-pmtiles_1.31.2_Linux_x86_64.tar.gz | tar xz -C /tmp
+          /tmp/pmtiles version
+      - name: Extract the GTA from the latest daily build
+        run: |
+          for i in 0 1 2 3 4 5 6; do
+            d=$(date -u -d "-$i day" +%Y%m%d)
+            if curl -sfI "https://build.protomaps.com/$d.pmtiles" >/dev/null; then break; fi
+          done
+          echo "build $d"
+          bb=$(python3 -c "import json; s,w,n,e=json.load(open('cities/toronto/region.json'))['bbox']; print(f'{w},{s},{e},{n}')")
+          /tmp/pmtiles extract "https://build.protomaps.com/$d.pmtiles" /tmp/basemap.pmtiles --bbox=$bb --maxzoom=15
+          /tmp/pmtiles show /tmp/basemap.pmtiles | head -20
+          du -h /tmp/basemap.pmtiles
+      - name: Upload to R2
+        run: |
+          npx --yes wrangler@4 r2 object put "layers-city-tiles/toronto/basemap-protomaps.pmtiles" --file /tmp/basemap.pmtiles \
+            --content-type application/octet-stream --remote
