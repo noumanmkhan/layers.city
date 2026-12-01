@@ -224,6 +224,8 @@ async function makeGL(host, styleFn, font){
   const gl = new maplibregl.Map({container: div, style, center: cam.c, zoom: cam.z, bearing: cam.b, pitch: cam.p,
     maxPitch: 70, maxZoom: 19, attributionControl: {compact: true}, fadeDuration: 120});
   const ready = new Promise(r => gl.once('load', r)).then(() => settled(gl, 20000));
+  // credits start folded (one tap on the i opens them): open, they cover half a small pane
+  gl.once('load', () => div.querySelectorAll('.maplibregl-compact-show').forEach(e => e.classList.remove('maplibregl-compact-show')));
   addOverlay(gl, font);
   return {gl, ready, el: div,
     get: () => ({c: gl.getCenter().toArray(), z: gl.getZoom(), b: gl.getBearing(), p: gl.getPitch()}),
