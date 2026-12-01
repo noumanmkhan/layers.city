@@ -213,20 +213,24 @@ async function protomapsStyle(){
     light: LIGHT, layers};
 }
 
+// resolves when the map has nothing left to draw: at once if it is already idle (an 'idle' that fired before we
+// listened never comes again), else on the next 'idle', or after `ms` whatever happens
+const settled = (gl, ms = 6000) => new Promise(r => { if (gl.loaded() && gl.areTilesLoaded()) return r();
+  const t = setTimeout(r, ms); gl.once('idle', () => { clearTimeout(t); r(); }); });
 /* ---------- pane makers. Each returns {get(), set(cam), el, setOverlay(on), ready: Promise, attach(onUserMove)} ---------- */
 async function makeGL(host, styleFn, font){
   const div = Object.assign(document.createElement('div'), {className: 'm'}); host.appendChild(div);
   const style = await styleFn();
   const gl = new maplibregl.Map({container: div, style, center: cam.c, zoom: cam.z, bearing: cam.b, pitch: cam.p,
     maxPitch: 70, maxZoom: 19, attributionControl: {compact: true}, fadeDuration: 120});
-  const ready = new Promise(r => gl.once('idle', r));
+  const ready = new Promise(r => gl.once('load', r)).then(() => settled(gl, 20000));
   addOverlay(gl, font);
   return {gl, ready, el: div,
     get: () => ({c: gl.getCenter().toArray(), z: gl.getZoom(), b: gl.getBearing(), p: gl.getPitch()}),
     set: c => gl.jumpTo({center: c.c, zoom: c.z, bearing: c.b, pitch: c.p}),
     onMove: fn => gl.on('move', fn),
     setOverlay: on => ['bk-nbhd-case', 'bk-nbhd', 'bk-lbl'].forEach(id => gl.getLayer(id) && gl.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none')),
-    idle: () => new Promise(r => gl.loaded() && gl.areTilesLoaded() ? r() : gl.once('idle', r)),
+    idle: () => settled(gl),
   };
 }
 
@@ -250,17 +254,17 @@ async function makeLayers(host){
   gl.setMaxPitch(70);
   d.querySelectorAll('.maplibregl-compact-show').forEach(e => e.classList.remove('maplibregl-compact-show'));
   // the map runs its own opening view after load: let it settle, then take the shared camera
-  await new Promise(r => gl.once('idle', r));
+  await settled(gl);
   await new Promise(r => setTimeout(r, 300));
   gl.stop();
   gl.jumpTo({center: cam.c, zoom: cam.z, bearing: cam.b, pitch: cam.p});
   addOverlay(gl, 'Inter SemiBold');
-  return {gl, el: f, ready: new Promise(r => gl.once('idle', r)), frame: f,
+  return {gl, el: f, ready: new Promise(r => setTimeout(r, 50)).then(() => settled(gl, 20000)), frame: f,
     get: () => ({c: gl.getCenter().toArray(), z: gl.getZoom(), b: gl.getBearing(), p: gl.getPitch()}),
     set: c => gl.jumpTo({center: c.c, zoom: c.z, bearing: c.b, pitch: c.p}),
     onMove: fn => gl.on('move', fn),
     setOverlay: on => ['bk-nbhd-case', 'bk-nbhd', 'bk-lbl'].forEach(id => gl.getLayer(id) && gl.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none')),
-    idle: () => new Promise(r => gl.loaded() && gl.areTilesLoaded() ? r() : gl.once('idle', r)),
+    idle: () => settled(gl),
   };
 }
 
