@@ -1,7 +1,31 @@
 {
-"fetched": "2026-11-30T10:15",
+"fetched": "2026-12-01T17:31",
 "source": "https://secure.toronto.ca/opendata/cart/road_restrictions/v3?format=json",
 "permits": [
+{
+"id": "Tor-RD1H2026-2551-1",
+"street": "Dupont St",
+"extent": "Dupont St from Spadina Rd to Madison Ave",
+"kind": "closed",
+"both": true,
+"start": "2026-12-02T07:00",
+"end": "2027-01-31T17:00",
+"hours": "24h",
+"days": "daily",
+"who": "Entera Utility Contractors",
+"desc": "chamber rebuild",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.40709,
+43.67486
+],
+[
+-79.40591,
+43.6751
+]
+]
+},
 {
 "id": "Tor-RD1H2026-2518-5",
 "street": "Yonge St",
@@ -35,274 +59,70 @@
 ]
 },
 {
-"id": "Tor-RD1S2026-1435",
-"street": "Birchmount Rd",
-"extent": "Birchmount Rd 15 m North of Florina Blvd to 20 m South of Rolark Dr",
+"id": "Tor-RD52026-7869-6",
+"street": "Morningside Ave",
+"extent": "Morningside Ave 57 m South of Morningside Ave S 401 C E Ramp to 14 m North of Tams Rd",
 "kind": "closed",
 "both": true,
-"start": "2026-12-03T08:00",
-"end": "2026-12-11T17:00",
-"hours": "24h",
+"start": "2026-12-02T03:00",
+"end": "2026-12-03T23:59",
+"hours": "03:00\u201323:59",
 "days": "daily",
-"who": "Sora Group Inc.",
-"desc": "We are doing a bus pad relocation and developer sidewalk. Thank you",
+"who": "CRCE Construction",
+"desc": "Road Rehab, Cycle track and sidewalk installation. These TCP are specific to the installation of the road top asphalt.",
 "roadClass": "Major Arterial Road",
 "coords": [
 [
--79.29196,
-43.76697
+-79.19664,
+43.79548
 ],
 [
--79.29202,
-43.76713
+-79.19663,
+43.79543
 ],
 [
--79.29218,
-43.76746
-]
-]
-},
-{
-"id": "Tor-RD52026-6079-12",
-"street": "Adelaide St E",
-"extent": "Adelaide St E 15 m Southwest of Lower River St to 23 m Northeast of Power St",
-"kind": "closed",
-"both": true,
-"start": "2026-12-03T21:00",
-"end": "2026-12-04T05:30",
-"hours": "21:00\u201305:30",
-"days": "daily",
-"who": "PCL",
-"desc": "Closures are for Storm structure installations on Eastern Ave",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.35495,
-43.65548
+-79.19657,
+43.79506
 ],
 [
--79.35552,
-43.65508
+-79.19651,
+43.79487
 ],
 [
--79.35552,
-43.65508
+-79.19651,
+43.79487
 ],
 [
--79.35562,
-43.65502
+-79.19637,
+43.79439
 ],
 [
--79.35572,
-43.65497
+-79.19637,
+43.79439
 ],
 [
--79.35587,
-43.6549
+-79.19628,
+43.7939
 ],
 [
--79.35596,
-43.65488
+-79.19606,
+43.79331
 ],
 [
--79.35607,
-43.65484
+-79.19606,
+43.79331
 ],
 [
--79.35617,
-43.65482
+-79.19588,
+43.79281
 ],
 [
--79.35629,
-43.65479
+-79.19588,
+43.79281
 ],
 [
--79.3564,
-43.65477
-],
-[
--79.35653,
-43.65475
-],
-[
--79.3567,
-43.65474
-],
-[
--79.35682,
-43.65474
-],
-[
--79.35697,
-43.65474
-],
-[
--79.35697,
-43.65474
-],
-[
--79.35847,
-43.65487
-],
-[
--79.35847,
-43.65487
-],
-[
--79.35941,
-43.65495
-],
-[
--79.35941,
-43.65495
-],
-[
--79.35982,
-43.65499
-],
-[
--79.36007,
-43.655
-],
-[
--79.36028,
-43.655
-],
-[
--79.36049,
-43.65499
-],
-[
--79.36072,
-43.65496
-],
-[
--79.36072,
-43.65496
-],
-[
--79.36086,
-43.65494
-],
-[
--79.36086,
-43.65494
-],
-[
--79.36105,
-43.6549
-],
-[
--79.36105,
-43.6549
-],
-[
--79.36116,
-43.65487
-],
-[
--79.36134,
-43.65482
-],
-[
--79.36156,
-43.65475
-],
-[
--79.36177,
-43.65466
-],
-[
--79.36195,
-43.65458
-],
-[
--79.36216,
-43.65446
-],
-[
--79.36238,
-43.65431
-],
-[
--79.36253,
-43.65422
-]
-]
-},
-{
-"id": "Tor-RD52026-6079-10-1",
-"street": "Eastern Ave Diversion",
-"extent": "Eastern Ave Diversion 16 m Northeast of Dvp S Eastern Av W Ramp to Richmond St E",
-"kind": "closed",
-"both": true,
-"start": "2026-12-03T21:00",
-"end": "2026-12-04T05:30",
-"hours": "21:00\u201305:30",
-"days": "daily",
-"who": "PCL",
-"desc": "Closures are for Storm structure installations on Eastern Ave",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.35405,
-43.65613
-],
-[
--79.35422,
-43.65606
-],
-[
--79.35422,
-43.65606
-],
-[
--79.35497,
-43.65572
-],
-[
--79.35497,
-43.65572
-],
-[
--79.35585,
-43.65536
-]
-]
-},
-{
-"id": "Tor-RD52026-6079-10-2",
-"street": "Richmond St E",
-"extent": "Richmond St E at St Lawrence St to 87 m East of Cherry St",
-"kind": "closed",
-"both": true,
-"start": "2026-12-03T21:00",
-"end": "2026-12-04T05:30",
-"hours": "21:00\u201305:30",
-"days": "daily",
-"who": "PCL",
-"desc": "Closures are for Storm structure installations on Eastern Ave",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.35585,
-43.65536
-],
-[
--79.35668,
-43.65513
-],
-[
--79.35697,
-43.65506
-],
-[
--79.3573,
-43.655
-],
-[
--79.35732,
-43.655
+-79.1956,
+43.79216
 ]
 ]
 },
@@ -312,9 +132,9 @@
 "extent": "Eastern Ave Diversion from Eastern Ave to Broadview Ave",
 "kind": "closed",
 "both": true,
-"start": "2026-12-03T21:00",
+"start": "2026-12-03T23:00",
 "end": "2026-12-04T05:30",
-"hours": "21:00\u201305:30",
+"hours": "23:00\u201305:30",
 "days": "daily",
 "who": "PCL",
 "desc": "Closures are for Storm structure installations on Eastern Ave",
@@ -471,6 +291,198 @@
 [
 -79.34889,
 43.65666
+]
+]
+},
+{
+"id": "Tor-RD52026-6079-11",
+"street": "Adelaide St E",
+"extent": "Adelaide St E at Parliament St to 11 m Southwest of St Lawrence St",
+"kind": "closed",
+"both": false,
+"start": "2026-12-03T23:00",
+"end": "2026-12-04T05:30",
+"hours": "23:00\u201305:30",
+"days": "daily",
+"who": "PCL",
+"desc": "Closures are for Storm structure installations on Eastern Ave",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.36358,
+43.65357
+],
+[
+-79.36274,
+43.65408
+],
+[
+-79.36274,
+43.65408
+],
+[
+-79.36238,
+43.65431
+],
+[
+-79.36216,
+43.65446
+],
+[
+-79.36195,
+43.65458
+],
+[
+-79.36177,
+43.65466
+],
+[
+-79.36156,
+43.65475
+],
+[
+-79.36134,
+43.65482
+],
+[
+-79.36116,
+43.65487
+],
+[
+-79.36105,
+43.6549
+],
+[
+-79.36105,
+43.6549
+],
+[
+-79.36086,
+43.65494
+],
+[
+-79.36086,
+43.65494
+],
+[
+-79.36072,
+43.65496
+],
+[
+-79.36072,
+43.65496
+],
+[
+-79.36049,
+43.65499
+],
+[
+-79.36028,
+43.655
+],
+[
+-79.36007,
+43.655
+],
+[
+-79.35982,
+43.65499
+],
+[
+-79.35941,
+43.65495
+],
+[
+-79.35941,
+43.65495
+],
+[
+-79.35847,
+43.65487
+],
+[
+-79.35847,
+43.65487
+],
+[
+-79.35697,
+43.65474
+],
+[
+-79.35697,
+43.65474
+],
+[
+-79.35682,
+43.65474
+],
+[
+-79.3567,
+43.65474
+],
+[
+-79.35653,
+43.65475
+],
+[
+-79.3564,
+43.65477
+],
+[
+-79.35629,
+43.65479
+],
+[
+-79.35617,
+43.65482
+],
+[
+-79.35607,
+43.65484
+],
+[
+-79.35596,
+43.65488
+],
+[
+-79.35587,
+43.6549
+],
+[
+-79.35572,
+43.65497
+],
+[
+-79.35563,
+43.65501
+]
+]
+},
+{
+"id": "Tor-RD1S2026-1435",
+"street": "Birchmount Rd",
+"extent": "Birchmount Rd 15 m North of Florina Blvd to 20 m South of Rolark Dr",
+"kind": "closed",
+"both": true,
+"start": "2026-12-03T08:00",
+"end": "2026-12-11T17:00",
+"hours": "24h",
+"days": "daily",
+"who": "Sora Group Inc.",
+"desc": "We are doing a bus pad relocation and developer sidewalk. Thank you",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.29196,
+43.76697
+],
+[
+-79.29202,
+43.76713
+],
+[
+-79.29218,
+43.76746
 ]
 ]
 },
@@ -787,38 +799,6 @@
 ]
 },
 {
-"id": "Tor-RD52026-4345-2",
-"street": "College St",
-"extent": "College St 18 m East of Bay St to Carlton St",
-"kind": "closed",
-"both": true,
-"start": "2026-07-28T00:00",
-"end": "2026-12-31T19:00",
-"hours": "24h",
-"days": "daily",
-"who": "Sanscon Construction Ltd.",
-"desc": "TTC Track and sewer work on College Street from Bay Street to Church Street including Yonge/College intersection",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.38564,
-43.66086
-],
-[
--79.38371,
-43.66125
-],
-[
--79.38371,
-43.66125
-],
-[
--79.38311,
-43.66137
-]
-]
-},
-{
 "id": "Tor-RD52026-4345-3",
 "street": "Carlton St",
 "extent": "Carlton St from Church St to Yonge St",
@@ -863,6 +843,38 @@
 [
 -79.38258,
 43.66138
+],
+[
+-79.38311,
+43.66137
+]
+]
+},
+{
+"id": "Tor-RD52026-4345-2",
+"street": "College St",
+"extent": "College St 18 m East of Bay St to Carlton St",
+"kind": "closed",
+"both": true,
+"start": "2026-07-28T00:00",
+"end": "2026-12-31T19:00",
+"hours": "24h",
+"days": "daily",
+"who": "Sanscon Construction Ltd.",
+"desc": "TTC Track and sewer work on College Street from Bay Street to Church Street including Yonge/College intersection",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.38564,
+43.66086
+],
+[
+-79.38371,
+43.66125
+],
+[
+-79.38371,
+43.66125
 ],
 [
 -79.38311,
