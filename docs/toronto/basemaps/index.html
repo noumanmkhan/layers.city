@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Basemap bake-off · Toronto</title>
+<!-- Prototype on dev only (notes/basemap-bakeoff.md): not linked from the hub or the map, not in the sitemap.
+     A = the live map in a frame; B, C, D = MapLibre GL JS 6 with outside basemaps; E = Apple MapKit JS.
+     MapKit tokens never live in this file: mapkit-config.js (gitignored) on localhost, or pasted once per browser. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@6.18.0/dist/maplibre-gl.css">
+<script src="https://cdn.jsdelivr.net/npm/pmtiles@4.5.0/dist/pmtiles.js"></script>
+<script src="mapkit-config.js" onerror="void 0"></script>
+<style>
+:root{--bg:#F4F3EE;--panel:#fff;--ink:#23262B;--ink-2:#5D6168;--rule:#E2E0D8;--accent:#C8102E;--font:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17191C;--panel:#22252A;--ink:#ECEDEF;--ink-2:#A3A7AE;--rule:#363A41}}
+:root[data-theme="dark"]{--bg:#17191C;--panel:#22252A;--ink:#ECEDEF;--ink-2:#A3A7AE;--rule:#363A41}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.35 var(--font);-webkit-text-size-adjust:100%}
+body{display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));background:var(--panel);border-bottom:1px solid var(--rule);z-index:5}
+header h1{margin:0 6px 0 0;font-size:15px;font-weight:700;white-space:nowrap}
+header h1 i{font-style:normal;color:var(--accent)}
+.btns{display:flex;flex-wrap:wrap;gap:4px}
+button,.btn{font:inherit;font-size:13px;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:5px 9px;cursor:pointer;white-space:nowrap;text-decoration:none}
+button:hover{border-color:var(--ink-2)}
+button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+#stat{font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums;margin-left:auto}
+main{flex:1;min-height:0;display:grid;gap:4px;padding:4px;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr}
+@media (max-width:900px){main{grid-template-columns:repeat(2,1fr)}}
+.pane{position:relative;min-height:0;min-width:0;border-radius:6px;overflow:hidden;background:#CFE7F7}
+.pane>.m,.pane>iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tag{position:absolute;z-index:3;top:6px;left:6px;display:flex;gap:4px;align-items:center;max-width:calc(100% - 12px)}
+.tag b{background:rgba(255,255,255,.92);color:#23262B;border-radius:7px;padding:3px 7px;font-size:12px;box-shadow:0 1px 3px rgba(0,0,0,.15);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag b em{font-style:normal;color:#C8102E;margin-right:4px}
+.tag button{background:rgba(255,255,255,.92);color:#23262B;border:0;box-shadow:0 1px 3px rgba(0,0,0,.15);padding:3px 8px;font-size:12px}
+.msg{position:absolute;inset:auto 8px 8px 8px;z-index:3;background:rgba(255,255,255,.94);color:#23262B;border-radius:8px;padding:8px 10px;font-size:12.5px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.msg input{width:100%;font:inherit;font-size:12px;margin:6px 0;padding:5px;border:1px solid #ccc;border-radius:6px}
+.legend{background:var(--panel);border-radius:6px;padding:10px 12px;font-size:12.5px;color:var(--ink-2);overflow:auto}
+.legend b{color:var(--ink)}
+.legend p{margin:0 0 6px}
+body.only main{grid-template-columns:1fr;grid-auto-rows:1fr;padding:0;gap:0}
+body.only .legend{display:none}
+body.only .pane{border-radius:0}
+#bench{position:fixed;z-index:9;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--panel);color:var(--ink);border-radius:12px;padding:14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.25);font-size:13px;max-width:92vw;min-width:260px}
+#bench table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+#bench td,#bench th{padding:2px 8px;text-align:right}#bench td:first-child,#bench th:first-child{text-align:left}
+.maplibregl-ctrl-attrib{font-size:10px}
+@media (max-width:640px){
+  header{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:6px 8px;padding-top:max(6px,env(safe-area-inset-top))}
+  header::-webkit-scrollbar{display:none}
+  header h1{display:none}
+  .btns{flex-wrap:nowrap}
+  #stat{position:fixed;z-index:6;left:8px;bottom:max(8px,env(safe-area-inset-bottom));background:rgba(255,255,255,.9);color:#23262B;border-radius:6px;padding:2px 6px;margin:0}
+  main{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1><i>Layers</i> basemap bake-off</h1>
+  <div class="btns" id="presets" role="group" aria-label="Views"></div>
+  <div class="btns" id="modes"></div>
+  <span id="stat"></span>
+</header>
+<main id="grid"></main>
+<div id="bench" hidden></div>
+
+<script type="module">
+import * as maplibregl from 'https://cdn.jsdelivr.net/npm/maplibre-gl@6.18.0/dist/maplibre-gl.mjs';
+import {layers as pmLayers, namedFlavor} from 'https://cdn.jsdelivr.net/npm/@protomaps/basemaps@5.7.2/dist/esm/index.js';
+
+const qs = new URLSearchParams(location.search);
+/* ---------- views (MapLibre zoom: 512 px tiles; the site's own zoom numbers are one more) ---------- */
+const PRESETS = [
+  {n: 'Union', title: 'Union Station / Financial District', c: [-79.3812, 43.6462], z: 16.4, b: -17, p: 55},
+  {n: 'Kensington', title: 'Kensington Market', c: [-79.4006, 43.6548], z: 16.6, b: -17, p: 0},
+  {n: 'Islands', title: 'Toronto Islands and the waterfront', c: [-79.3770, 43.6295], z: 13.6, b: 0, p: 0},
+  {n: 'Scarborough', title: 'Wexford, Scarborough: a residential street', c: [-79.2995, 43.7470], z: 16.4, b: -17, p: 45},
+  {n: 'GTA', title: 'The GTA', c: [-79.42, 43.74], z: 9.2, b: 0, p: 0},
+];
+const LABELS = ['Yonge-Bay Corridor', 'Kensington-Chinatown', 'Harbourfront-CityPlace', 'St Lawrence-East Bayfront-The Islands',
+  'Wellington Place', 'Annex', 'Trinity-Bellwoods', 'University', 'Moss Park', 'Church-Wellesley', 'Fort York-Liberty Village',
+  'Wexford/Maryvale', 'Dorset Park', 'Clairlea-Birchmount', 'Agincourt South-Malvern West', 'York University Heights'];
+const INK = '#23262B', LINE = '#3D4148';
+// Served by the Worker's /tiles/ route (R2); locally a range server stands in for it. ?tiles= points elsewhere.
+const PROTOMAPS = qs.get('tiles') || '/tiles/toronto/basemap-protomaps.pmtiles';
+
+const VARIANTS = [
+  {id: 'A', name: 'Current Layers', make: makeLayers},
+  {id: 'B', name: 'OpenFreeMap Liberty', make: g => makeGL(g, libertyStyle, 'Noto Sans Bold')},
+  {id: 'C', name: 'VersaTiles Colorful', make: g => makeGL(g, colorfulStyle, 'noto_sans_bold')},
+  {id: 'D', name: 'Protomaps, Layers colours', make: g => makeGL(g, protomapsStyle, 'Noto Sans Medium')},
+  {id: 'E', name: 'Apple MapKit JS', make: makeMapKit},
+];
+
+/* ---------- state: the shared camera, in the URL so Solo and reloads keep the view ---------- */
+const ONLY = (qs.get('only') || '').toUpperCase();
+let cam = readCam() || camOf(PRESETS[+(qs.get('preset') || 1) - 1] || PRESETS[0]);
+function camOf(p){ return {c: [...p.c], z: p.z, b: p.b, p: p.p}; }
+function readCam(){
+  const m = /c=([-\d.]+),([-\d.]+),([-\d.]+),([-\d.]+),([-\d.]+)/.exec(location.hash);
+  return m && !qs.get('preset') ? {c: [+m[1], +m[2]], z: +m[3], b: +m[4], p: +m[5]} : null;
+}
+let hashT;
+function writeCam(){ clearTimeout(hashT); hashT = setTimeout(() => {
+  const h = '#c=' + cam.c.map(v => v.toFixed(5)).join(',') + ',' + cam.z.toFixed(2) + ',' + cam.b.toFixed(1) + ',' + cam.p.toFixed(0);
+  try { history.replaceState(null, '', location.pathname + location.search.replace(/([?&])preset=\d/, '$1').replace(/[?&]$/, '') + h); } catch (e) {}
+}, 250); }
+
+/* ---------- the shared overlay: neighbourhood lines and a handful of names ---------- */
+const nbhd = fetch('../data/neighbourhoods.geojson').then(r => r.json());
+const labelsOf = g => ({type: 'FeatureCollection', features: g.features.filter(f => LABELS.includes(f.properties.name))
+  .map(f => ({type: 'Feature', properties: {name: f.properties.name.replace(/-/g, ' – ').replace(' – East Bayfront – The Islands', ' – East Bayfront')}, geometry: {type: 'Point', coordinates: f.properties.lp}}))});
+function overlayLayers(font){
+  return [
+    {id: 'bk-nbhd-case', type: 'line', source: 'bk-nbhd', paint: {'line-color': '#fff', 'line-opacity': .55, 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 1.6, 15, 3.6]}},
+    {id: 'bk-nbhd', type: 'line', source: 'bk-nbhd', paint: {'line-color': LINE, 'line-opacity': .7, 'line-width': ['interpolate', ['linear'], ['zoom'], 9, .6, 15, 1.6]}},
+    {id: 'bk-lbl', type: 'symbol', source: 'bk-lbl', minzoom: 10,
+      layout: {'text-field': ['get', 'name'], 'text-font': [font], 'text-size': ['interpolate', ['linear'], ['zoom'], 10, 11, 16, 14],
+        'text-max-width': 8, 'text-allow-overlap': false, 'text-padding': 4, 'symbol-sort-key': 0},
+      paint: {'text-color': INK, 'text-halo-color': 'rgba(255,255,255,.95)', 'text-halo-width': 1.6}},
+  ];
+}
+async function addOverlay(gl, font){
+  const g = await nbhd;
+  const go = () => {
+    if (gl.getSource('bk-nbhd')) return;
+    gl.addSource('bk-nbhd', {type: 'geojson', data: g});
+    gl.addSource('bk-lbl', {type: 'geojson', data: labelsOf(g)});
+    overlayLayers(font).forEach(l => gl.addLayer(l));
+    applyOverlay();
+  };
+  gl.isStyleLoaded() ? go() : gl.once('load', go);
+}
+let overlayOn = qs.get('overlay') !== '0';
+function applyOverlay(){
+  panes.forEach(p => p.setOverlay && p.setOverlay(overlayOn));
+}
+
+/* ---------- B: OpenFreeMap Liberty, its 3D buildings from z15, tinted by height ---------- */
+const HEIGHT_TINT = ['interpolate', ['linear'], ['get', 'H'], 0, '#FBF6EE', 20, '#F6F0E7', 60, '#EFEBE6', 150, '#E6E6EA', 300, '#DCE0E8'];
+// a soft light for every extrusion, so the buildings stay pale instead of going grey on their shaded sides
+const LIGHT = {anchor: 'viewport', color: '#ffffff', intensity: .22, position: [1.3, 210, 35]};
+const tintBy = h => JSON.parse(JSON.stringify(HEIGHT_TINT).replace('["get","H"]', JSON.stringify(h)));
+async function libertyStyle(){
+  const s = await (await fetch('https://tiles.openfreemap.org/styles/liberty')).json();
+  for (const l of s.layers){
+    if (l.id === 'building') l.maxzoom = 15;
+    if (l.id === 'building-3d'){
+      l.minzoom = 15;
+      l.filter = ['!', ['has', 'hide_3d']];
+      l.paint = {'fill-extrusion-base': ['get', 'render_min_height'], 'fill-extrusion-height': ['get', 'render_height'],
+        'fill-extrusion-color': tintBy(['get', 'render_height']), 'fill-extrusion-opacity': .85};
+    }
+  }
+  s.light = LIGHT;
+  return s;
+}
+/* ---------- C: VersaTiles Colorful (Shortbread schema: buildings carry height, min_height, hide_3d) ---------- */
+async function colorfulStyle(){
+  const s = await (await fetch('https://tiles.versatiles.org/assets/styles/colorful/style.json')).json();
+  const i = s.layers.findIndex(l => l.id === 'building');
+  for (const l of s.layers) if (l.id === 'building' || l.id === 'building:outline') l.maxzoom = 15;
+  const h = ['coalesce', ['get', 'height'], 6];
+  s.layers.splice(i + 1, 0, {id: 'building-3d', type: 'fill-extrusion', source: 'versatiles-shortbread', 'source-layer': 'buildings', minzoom: 15,
+    filter: ['!=', ['get', 'hide_3d'], true],
+    paint: {'fill-extrusion-base': ['coalesce', ['get', 'min_height'], 0], 'fill-extrusion-height': h, 'fill-extrusion-color': tintBy(h), 'fill-extrusion-opacity': .85}});
+  s.light = LIGHT;
+  return s;
+}
+/* ---------- D: Protomaps light, recoloured toward the Layers palette, rounded soft extrusions ---------- */
+const pmProto = new pmtiles.Protocol();
+maplibregl.addProtocol('pmtiles', pmProto.tile);
+async function protomapsStyle(){
+  const head = await fetch(PROTOMAPS, {headers: {Range: 'bytes=0-6'}}).catch(() => null);
+  if (!head || !head.ok || (await head.text()) !== 'PMTiles')
+    throw new Error('the Protomaps extract is not on the tile server yet (R2 upload pending; see notes/basemap-bakeoff.md).');
+  const f = Object.assign({}, namedFlavor('light'), {
+    background: '#F6F3EC', earth: '#F7F4EC', water: '#CFE7F7',
+    park_a: '#D9ECCB', park_b: '#CDE6BC', wood_a: '#D3E8C3', wood_b: '#C6E1B3', scrub_a: '#DDECCF', scrub_b: '#D3E7C3',
+    zoo: '#D9ECCB', hospital: '#F6E4E4', school: '#F3EBDA', industrial: '#EFEBE3', pedestrian: '#F4F1EA', beach: '#F5EBCB', sand: '#F2E8CC',
+    aerodrome: '#ECE9E2', runway: '#E1DDD4', pier: '#FFFFFF', military: '#ECE8E0', glacier: '#FFFFFF',
+    buildings: '#E7E0D4',
+    other: '#FFFFFF', minor_service: '#FFFFFF', minor_a: '#FFFFFF', minor_b: '#FFFFFF', link: '#FFFFFF', major: '#FFFFFF', highway: '#FFF6DC',
+    minor_service_casing: '#E6E0D4', minor_casing: '#E3DDD0', link_casing: '#DDD5C6', major_casing_early: '#DAD2C3', major_casing_late: '#DAD2C3',
+    highway_casing_early: '#E9CF8E', highway_casing_late: '#E9CF8E',
+    bridges_other: '#FFFFFF', bridges_minor: '#FFFFFF', bridges_link: '#FFFFFF', bridges_major: '#FFFFFF', bridges_highway: '#FFF6DC',
+    bridges_other_casing: '#E0D9CC', bridges_minor_casing: '#E0D9CC', bridges_link_casing: '#DAD2C3', bridges_major_casing: '#D5CCBC', bridges_highway_casing: '#E2C47C',
+    tunnel_other: '#F3F0EA', tunnel_minor: '#F3F0EA', tunnel_link: '#F3F0EA', tunnel_major: '#F3F0EA', tunnel_highway: '#F7EFD9',
+    railway: '#C9C3B8', boundaries: '#B9B3A8',
+    roads_label_minor: '#7A7E85', roads_label_minor_halo: '#FFFFFF', roads_label_major: '#5D6168', roads_label_major_halo: '#FFFFFF',
+    ocean_label: '#5B8FB4', subplace_label: '#8A8E95', subplace_label_halo: '#FFFFFF', city_label: '#3D4148', city_label_halo: '#FFFFFF',
+    state_label: '#A3A7AE', state_label_halo: '#FFFFFF', country_label: '#8A8E95', address_label: '#A3A7AE', address_label_halo: '#FFFFFF',
+  });
+  const layers = pmLayers('protomaps', f, {lang: 'en'});
+  // No businesses on the website (the user, November 17, 2026): keep only civic and outdoor places
+  const pois = layers.find(l => l.id === 'pois');
+  pois.filter = ['all', ['in', ['get', 'kind'], ['literal', ['beach', 'marina', 'park', 'zoo', 'garden', 'aerodrome', 'station', 'ferry_terminal',
+    'stadium', 'university', 'library', 'school', 'townhall', 'attraction', 'museum', 'theatre']]], ['>=', ['zoom'], ['get', 'min_zoom']]];
+  const i = layers.findIndex(l => l.id === 'buildings');
+  layers[i].maxzoom = 15;
+  const h = ['coalesce', ['get', 'height'], 6];
+  layers.splice(i + 1, 0, {id: 'buildings-3d', type: 'fill-extrusion', source: 'protomaps', 'source-layer': 'buildings', minzoom: 15,
+    filter: ['in', ['get', 'kind'], ['literal', ['building', 'building_part']]],
+    layout: {'fill-extrusion-rounded-corner-distance': 1.5},
+    paint: {'fill-extrusion-base': ['coalesce', ['get', 'min_height'], 0], 'fill-extrusion-height': h,
+      'fill-extrusion-color': tintBy(h), 'fill-extrusion-opacity': .9}});
+  return {version: 8, glyphs: 'https://protomaps.github.io/basemaps-assets/fonts/{fontstack}/{range}.pbf',
+    sprite: 'https://protomaps.github.io/basemaps-assets/sprites/v4/light',
+    sources: {protomaps: {type: 'vector', url: 'pmtiles://' + PROTOMAPS,
+      attribution: '<a href="https://protomaps.com">Protomaps</a> © <a href="https://openstreetmap.org/copyright">OpenStreetMap</a>'}},
+    light: LIGHT, layers};
+}
+
+/* ---------- pane makers. Each returns {get(), set(cam), el, setOverlay(on), ready: Promise, attach(onUserMove)} ---------- */
+async function makeGL(host, styleFn, font){
+  const div = Object.assign(document.createElement('div'), {className: 'm'}); host.appendChild(div);
+  const style = await styleFn();
+  const gl = new maplibregl.Map({container: div, style, center: cam.c, zoom: cam.z, bearing: cam.b, pitch: cam.p,
+    maxPitch: 70, maxZoom: 19, attributionControl: {compact: true}, fadeDuration: 120});
+  const ready = new Promise(r => gl.once('idle', r));
+  addOverlay(gl, font);
+  return {gl, ready, el: div,
+    get: () => ({c: gl.getCenter().toArray(), z: gl.getZoom(), b: gl.getBearing(), p: gl.getPitch()}),
+    set: c => gl.jumpTo({center: c.c, zoom: c.z, bearing: c.b, pitch: c.p}),
+    onMove: fn => gl.on('move', fn),
+    setOverlay: on => ['bk-nbhd-case', 'bk-nbhd', 'bk-lbl'].forEach(id => gl.getLayer(id) && gl.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none')),
+    idle: () => new Promise(r => gl.loaded() && gl.areTilesLoaded() ? r() : gl.once('idle', r)),
+  };
+}
+
+// A: the live Toronto map in a frame, its panels hidden, its own neighbourhood layer swapped for the shared overlay.
+const DEFAULT_ON = ['badges', 'cultural', 'landmarks', 'bldg', 'landuse', 'parks', 'subway', 'go', 'hwy', 'streets', 'coll'];
+async function makeLayers(host){
+  const f = document.createElement('iframe');
+  f.title = 'The current Layers map';
+  f.src = '../#layers=' + DEFAULT_ON.join(',');
+  host.appendChild(f);
+  await new Promise(r => f.addEventListener('load', r, {once: true}));
+  const w = f.contentWindow, d = f.contentDocument;
+  d.documentElement.setAttribute('data-theme', 'light');
+  const st = d.createElement('style');
+  st.textContent = '#bar,#tools,#mFab,#panel,#unfold,#side,#tourInv,#evBanner,#tour,#busy,#moreMenu,.maplibregl-ctrl-top-right,.maplibregl-ctrl-top-left,.maplibregl-ctrl-bottom-right .maplibregl-ctrl-group{display:none!important}#map{position:fixed!important;inset:0!important;width:100%!important;height:100%!important}';
+  d.head.appendChild(st);
+  while (!w.cityMap || !w.cityMap.gl) await new Promise(r => setTimeout(r, 50));
+  const gl = w.cityMap.gl;
+  await new Promise(r => gl.loaded() ? r() : gl.once('load', r));
+  gl.resize();
+  gl.setMaxPitch(70);
+  d.querySelectorAll('.maplibregl-compact-show').forEach(e => e.classList.remove('maplibregl-compact-show'));
+  // the map runs its own opening view after load: let it settle, then take the shared camera
+  await new Promise(r => gl.once('idle', r));
+  await new Promise(r => setTimeout(r, 300));
+  gl.stop();
+  gl.jumpTo({center: cam.c, zoom: cam.z, bearing: cam.b, pitch: cam.p});
+  addOverlay(gl, 'Inter SemiBold');
+  return {gl, el: f, ready: new Promise(r => gl.once('idle', r)), frame: f,
+    get: () => ({c: gl.getCenter().toArray(), z: gl.getZoom(), b: gl.getBearing(), p: gl.getPitch()}),
+    set: c => gl.jumpTo({center: c.c, zoom: c.z, bearing: c.b, pitch: c.p}),
+    onMove: fn => gl.on('move', fn),
+    setOverlay: on => ['bk-nbhd-case', 'bk-nbhd', 'bk-lbl'].forEach(id => gl.getLayer(id) && gl.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none')),
+    idle: () => new Promise(r => gl.loaded() && gl.areTilesLoaded() ? r() : gl.once('idle', r)),
+  };
+}
+
+// E: Apple MapKit JS. No pitch in its web API, so it stays flat; zoom maps to cameraDistance through a factor
+// measured once (setting a region of known size and reading back the distance MapKit picked).
+const R = 6378137, mpp = (z, lat) => 2 * Math.PI * R * Math.cos(lat * Math.PI / 180) / (512 * 2 ** z);
+function mkToken(){
+  const m = /mk=([\w.-]+)/.exec(location.hash);
+  if (m){ try { localStorage.setItem('bk-mapkit', m[1]); } catch (e) {} history.replaceState(null, '', location.href.replace(/[#&]?mk=[\w.-]+/, '')); return m[1]; }
+  let t = null; try { t = localStorage.getItem('bk-mapkit'); } catch (e) {}
+  return t || window.MAPKIT_TOKEN || null;
+}
+async function makeMapKit(host){
+  const token = mkToken();
+  if (!token){
+    const m = Object.assign(document.createElement('div'), {className: 'msg'});
+    m.innerHTML = 'MapKit JS needs a token for this site. Paste it once; it stays in this browser only.<input placeholder="eyJ…" aria-label="MapKit JS token"><button type="button">Use token</button>';
+    m.querySelector('button').onclick = () => { try { localStorage.setItem('bk-mapkit', m.querySelector('input').value.trim()); } catch (e) {} location.reload(); };
+    host.appendChild(m);
+    return null;
+  }
+  await new Promise((res, rej) => {
+    window.__mkInit = res;
+    const s = document.createElement('script');
+    s.src = 'https://cdn.apple-mapkit.com/mk/5.x.x/mapkit.core.js';
+    s.crossOrigin = 'anonymous'; s.dataset.callback = '__mkInit'; s.dataset.libraries = 'map,overlays,annotations,geojson';
+    s.dataset.token = token; s.onerror = rej;
+    document.head.appendChild(s);
+  });
+  const div = Object.assign(document.createElement('div'), {className: 'm'}); host.appendChild(div);
+  const map = new mapkit.Map(div, {colorScheme: mapkit.Map.ColorSchemes.Light, showsCompass: mapkit.FeatureVisibility.Hidden,
+    showsScale: mapkit.FeatureVisibility.Hidden, showsZoomControl: false, showsMapTypeControl: false, isRotationEnabled: true});
+  let err = null;
+  mapkit.addEventListener('error', e => { err = e.status; const m = Object.assign(document.createElement('div'), {className: 'msg'});
+    m.textContent = 'MapKit error: ' + e.status + (e.status === 'Unauthorized' ? ' (token not valid for this address)' : ''); host.appendChild(m); });
+  // calibrate: a region exactly as tall as the pane at zoom 14
+  const H = () => div.clientHeight || 400, W = () => div.clientWidth || 400;
+  const lat0 = 43.65, z0 = 14, m0 = mpp(z0, lat0);
+  map.region = new mapkit.CoordinateRegion(new mapkit.Coordinate(lat0, -79.38), new mapkit.CoordinateSpan(H() * m0 / 111320, W() * m0 / (111320 * Math.cos(lat0 * Math.PI / 180))));
+  await new Promise(r => setTimeout(r, 60));
+  const K = map.cameraDistance / (m0 * H());
+  const set = c => {
+    map.center = new mapkit.Coordinate(c.c[1], c.c[0]);
+    map.cameraDistance = K * mpp(c.z, c.c[1]) * H();
+    map.rotation = (-c.b + 360) % 360;
+  };
+  set(cam);
+  // overlay
+  const g = await nbhd;
+  let items = [], notes = [];
+  await new Promise(r => mapkit.importGeoJSON(g, {
+    styleForOverlay: () => new mapkit.Style({strokeColor: LINE, strokeOpacity: .7, lineWidth: 1.2, fillOpacity: 0}),
+    geoJSONDidComplete: c => { items = c; r(); }, geoJSONDidError: () => r(),
+  }));
+  notes = labelsOf(g).features.map(f => new mapkit.Annotation(new mapkit.Coordinate(f.geometry.coordinates[1], f.geometry.coordinates[0]), () => {
+    const el = document.createElement('div');
+    el.textContent = f.properties.name;
+    el.style.cssText = 'font:600 12.5px Inter,system-ui,sans-serif;color:' + INK + ';text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff;white-space:nowrap;transform:translateY(50%)';
+    return el;
+  }, {anchorOffset: new DOMPoint(0, 0), displayPriority: 750, collisionMode: mapkit.Annotation.CollisionMode.Rectangle}));
+  let shown = false;
+  const setOverlay = on => { if (on === shown) return; shown = on; if (on){ items && map.addItems(items); map.addAnnotations(notes); } else { items && map.removeItems(items); map.removeAnnotations(notes); } };
+  const get = () => {
+    const c = map.center, z = Math.log2(2 * Math.PI * R * Math.cos(c.latitude * Math.PI / 180) * K * H() / (512 * map.cameraDistance));
+    return {c: [c.longitude, c.latitude], z, b: (360 - map.rotation) % 360 > 180 ? (360 - map.rotation) % 360 - 360 : (360 - map.rotation) % 360, p: 0};
+  };
+  // MapKit only reports the start and end of a change; poll in between so the others follow during the gesture
+  const movers = [];
+  let polling = false;
+  const poll = () => { if (!polling) return; movers.forEach(fn => fn()); requestAnimationFrame(poll); };
+  map.addEventListener('region-change-start', () => { if (!polling){ polling = true; requestAnimationFrame(poll); } });
+  map.addEventListener('region-change-end', () => { polling = false; movers.forEach(fn => fn()); });
+  return {mk: map, el: div, K, get, set, setOverlay, ready: new Promise(r => setTimeout(r, 1500)),
+    onMove: fn => movers.push(fn), idle: () => new Promise(r => setTimeout(r, 1500)), flat: true};
+}
+
+/* ---------- the grid, sync, solo ---------- */
+const grid = document.getElementById('grid');
+const panes = [];
+let active = null, applying = false;
+const shown = ONLY ? VARIANTS.filter(v => v.id === ONLY) : VARIANTS;
+if (ONLY) document.body.classList.add('only');
+for (const v of shown){
+  const host = Object.assign(document.createElement('section'), {className: 'pane'});
+  host.setAttribute('aria-label', v.id + ': ' + v.name);
+  const tag = Object.assign(document.createElement('div'), {className: 'tag'});
+  tag.innerHTML = '<b><em>' + v.id + '</em>' + v.name + '</b>';
+  const solo = document.createElement('button');
+  solo.type = 'button';
+  solo.textContent = ONLY ? 'Grid' : 'Solo';
+  solo.onclick = () => { location.href = location.pathname + (ONLY ? '' : '?only=' + v.id) + location.hash; };
+  tag.appendChild(solo);
+  host.appendChild(tag);
+  grid.appendChild(host);
+  ['pointerdown', 'wheel', 'touchstart'].forEach(t => host.addEventListener(t, () => { active = v.id; }, {capture: true, passive: true}));
+  const entry = {id: v.id, host};
+  panes.push(entry);
+  v.make(host).then(p => {
+    if (!p) return;
+    Object.assign(entry, p);
+    if (p.frame) ['pointerdown', 'wheel', 'touchstart'].forEach(t => p.frame.contentWindow.addEventListener(t, () => { active = v.id; }, {capture: true, passive: true}));
+    p.onMove(() => {
+      if (applying || active !== v.id) return;
+      const c = p.get();
+      cam = p.flat ? Object.assign(c, {p: cam.p}) : c;
+      broadcast(v.id);
+    });
+    p.setOverlay(overlayOn);
+    entry.ready.then(() => { entry.loaded = true; markReady(); });
+  }).catch(e => { console.error(v.id, e); const m = Object.assign(document.createElement('div'), {className: 'msg'}); m.textContent = 'Could not load: ' + e.message; host.appendChild(m); });
+}
+if (!ONLY){
+  const lg = Object.assign(document.createElement('section'), {className: 'legend'});
+  lg.innerHTML = '<p><b>Which basemap makes Layers nicer at street level?</b> Every pane shows the same view and the same Layers overlay (neighbourhood lines and a few names). Drag any pane; the rest follow. <b>Solo</b> opens one variant full screen (best on a phone), with A–E buttons to flip between them at the same view.</p>' +
+    '<p>A is the live map as it draws today (max zoom 16, its own layers on, neighbourhoods swapped for the shared overlay). B–D run MapLibre GL JS 6.18 with 3D buildings from zoom 15. E (Apple) has no tilt in MapKit JS, so it stays flat.</p>' +
+    '<p><b>Bench</b> flies every loaded pane from the GTA to Union Station for 8 s and reports frame times.</p>';
+  grid.appendChild(lg);
+}
+function broadcast(from){
+  applying = true;
+  for (const p of panes) if (p.id !== from && p.set) try { p.set(cam); } catch (e) {}
+  applying = false;
+  writeCam();
+}
+function goTo(c){ cam = c; applying = true; for (const p of panes) if (p.set) try { p.set(cam); } catch (e) {} applying = false; writeCam(); }
+
+/* ---------- header: views, overlay, bench, variant switcher in solo ---------- */
+const pre = document.getElementById('presets');
+PRESETS.forEach((p, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = (i + 1) + ' ' + p.n; b.title = p.title; b.onclick = () => goTo(camOf(p)); pre.appendChild(b); });
+const modes = document.getElementById('modes');
+const ob = document.createElement('button'); ob.type = 'button'; ob.textContent = 'Overlay'; ob.setAttribute('aria-pressed', overlayOn);
+ob.onclick = () => { overlayOn = !overlayOn; ob.setAttribute('aria-pressed', overlayOn); applyOverlay(); };
+const bb = document.createElement('button'); bb.type = 'button'; bb.textContent = 'Bench'; bb.onclick = () => bench().then(showBench);
+modes.append(ob, bb);
+if (ONLY) VARIANTS.forEach(v => { const b = document.createElement('button'); b.type = 'button'; b.textContent = v.id; b.title = v.name;
+  b.setAttribute('aria-pressed', v.id === ONLY); b.onclick = () => { location.href = location.pathname + '?only=' + v.id + location.hash; }; modes.appendChild(b); });
+
+/* ---------- frame-time counter (always on) and the scripted zoom ---------- */
+const stat = document.getElementById('stat');
+let last = performance.now(), frames = [], rec = null;
+function tick(t){
+  const dt = t - last; last = t;
+  frames.push(dt); if (frames.length > 60) frames.shift();
+  if (rec) rec.push(dt);
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+setInterval(() => { const avg = frames.reduce((a, b) => a + b, 0) / frames.length; stat.textContent = (1000 / avg).toFixed(0) + ' fps · worst ' + Math.max(...frames).toFixed(0) + ' ms'; }, 500);
+
+const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+async function bench(ms = 8000){
+  const from = camOf(PRESETS[4]), to = camOf(PRESETS[0]);
+  goTo(from);
+  await Promise.all(panes.filter(p => p.idle).map(p => p.idle()));
+  await new Promise(r => setTimeout(r, 400));
+  rec = [];
+  const t0 = performance.now();
+  await new Promise(done => {
+    const step = () => {
+      const k = Math.min(1, (performance.now() - t0) / ms), e = ease(k);
+      // zoom in on a straight line in zoom space, centre in mercator-ish steps so the target stays in frame
+      const z = from.z + (to.z - from.z) * e, f = (2 ** (z - from.z) - 1) / (2 ** (to.z - from.z) - 1);
+      goTo({c: [from.c[0] + (to.c[0] - from.c[0]) * f, from.c[1] + (to.c[1] - from.c[1]) * f], z, b: to.b * e, p: to.p * Math.max(0, (e - .5) * 2)});
+      k < 1 ? requestAnimationFrame(step) : done();
+    };
+    requestAnimationFrame(step);
+  });
+  const r = rec; rec = null;
+  r.shift();
+  const s = [...r].sort((a, b) => a - b), q = x => s[Math.min(s.length - 1, Math.floor(s.length * x))];
+  return {panes: panes.filter(p => p.set).map(p => p.id).join(''), frames: r.length, fps: +(1000 * r.length / r.reduce((a, b) => a + b, 0)).toFixed(1),
+    median: +q(.5).toFixed(1), p95: +q(.95).toFixed(1), worst: +s[s.length - 1].toFixed(1), over50: r.filter(x => x > 50).length};
+}
+function showBench(o){
+  const el = document.getElementById('bench');
+  el.hidden = false;
+  el.innerHTML = '<b>Scripted zoom, GTA → Union (8 s), panes ' + o.panes + '</b><table><tr><th></th><th></th></tr>' +
+    [['Frames', o.frames], ['Average fps', o.fps], ['Median frame', o.median + ' ms'], ['95th percentile', o.p95 + ' ms'], ['Worst frame', o.worst + ' ms'], ['Frames over 50 ms', o.over50]]
+      .map(([a, b]) => '<tr><td>' + a + '</td><td>' + b + '</td></tr>').join('') + '</table><p><button type="button">Close</button></p>';
+  el.querySelector('button').onclick = () => { el.hidden = true; };
+}
+let readyN = 0;
+function markReady(){ if (++readyN >= panes.filter(p => p.set).length) window.__bkReady = true; }
+window.bk = {bench, goTo, panes, PRESETS, camOf, get cam(){ return cam; }};
+</script>
+</body>
+</html>
