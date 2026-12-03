@@ -136,17 +136,37 @@ both hold 60 fps. Worth an iPhone run once the decisions below cut the layer cou
    - Zoom 15 is where our building outlines already start and blocks become readable, so local streets and their
      names arrive with them.
 
+## Signed off (December 3, 2026) and what was done
+
+1. **Who draws what:** as proposed. The basemap adds only local, service and other streets and paths (with their
+   casings and bridges), local-street names (none in tunnels), water detail, piers, runways and taxiways. Its
+   background, earth, highways, major roads, links, rail, boundaries, buildings and every other name are never drawn
+   (`BM_KEEP` in map.js lists what is).
+2. **Tied to our toggles:** parks, urban green and zoo grounds join the Parks layer's group; hospital, school,
+   industrial, beach, pedestrian, aerodrome, runway and taxiway join Land use. Turning either off (or a view or lens
+   preset that does) hides them. The civic view is now clean.
+3. **Buildings:** ours only. Toronto's Buildings layer has `"extrude": true`: in 3D the Overture outlines rise to their
+   height (`h`, else floors × 3.2 m, else 6 m) from site zoom 15, pale, cooler as they get taller (`--bldg` →
+   `--bldg-tall`), square corners (MapLibre 5). Flat again whenever a lens, the suburban lens, the election view or a
+   focus dim is on, and hidden with the Buildings toggle. Other cities' 3D is unchanged (no `extrude`).
+4. **Dark theme:** a hand-made flavour from our dark palette (`--bm-*` variables in template.html, re-read on the
+   theme switch). Three options were drawn for the user (`Claude outputs/protomaps-audit/dark-options/`); option 1,
+   "Lifted streets", is in until one is chosen.
+5. **Coverage:** `basemap-tiles.yml` now cuts `view.max` from city.json (-80.6,43.05,-78.2,44.75).
+6. **Crossover:** unchanged, 14 → 15.
+
+Checked locally after the fixes: zoom 10, 12 and 14 are 0.00% different from today's dev map.
+
 ## Refreshing the extract (by hand, about quarterly)
 
 On the Mac, with the `pmtiles` CLI (`brew install pmtiles`) and a Wrangler login (`npx wrangler login`), one command.
 It takes yesterday's daily build, since today's may not be published yet:
 
 ```bash
-D=$(date -v-1d +%Y%m%d) && pmtiles extract https://build.protomaps.com/$D.pmtiles /tmp/basemap.pmtiles --bbox=-80.2,43.25,-78.4,44.55 --maxzoom=15 && npx wrangler@4 r2 object put layers-city-tiles/toronto/basemap-protomaps.pmtiles --file /tmp/basemap.pmtiles --content-type application/octet-stream --remote
+D=$(date -v-1d +%Y%m%d) && pmtiles extract https://build.protomaps.com/$D.pmtiles /tmp/basemap.pmtiles --bbox=-80.6,43.05,-78.2,44.75 --maxzoom=15 && npx wrangler@4 r2 object put layers-city-tiles/toronto/basemap-protomaps.pmtiles --file /tmp/basemap.pmtiles --content-type application/octet-stream --remote
 ```
 
-- The bbox is `cities/toronto/region.json`'s box (west, south, east, north). Decision 5 would widen it to
-  `-80.6,43.05,-78.2,44.75`.
+- The bbox is Toronto's `view.max` in city.json (west, south, east, north), the farthest the map can pan.
 - The Worker edge-caches tiles for a day, so a new file shows within 24 hours.
 - The dev-only workflow `.github/workflows/basemap-tiles.yml` does the same in Actions with the deploy token. It stays
   manual: nothing schedules it.

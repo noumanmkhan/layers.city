@@ -1,6 +1,6 @@
 name: Basemap bake-off tiles (dev prototype)
 # A Protomaps basemap extract of the GTA for the basemap comparison page on dev (docs/toronto/basemaps/, variant D;
-# notes/basemap-bakeoff.md). Cuts the region in cities/toronto/region.json out of the latest Protomaps daily planet
+# notes/basemap-bakeoff.md). Cuts the box the Toronto map can pan to (city.json view.max) out of the latest Protomaps daily planet
 # build with the pmtiles CLI (max zoom 15, ~150 MB) and puts it in the R2 bucket layers-city-tiles at
 # toronto/basemap-protomaps.pmtiles, which the Worker already serves at /tiles/. Prototype only: lives on dev, not main.
 on:
@@ -28,7 +28,7 @@ jobs:
             if curl -sfI "https://build.protomaps.com/$d.pmtiles" >/dev/null; then break; fi
           done
           echo "build $d"
-          bb=$(python3 -c "import json; s,w,n,e=json.load(open('cities/toronto/region.json'))['bbox']; print(f'{w},{s},{e},{n}')")
+          bb=$(python3 -c "import json; (s,w),(n,e)=json.load(open('cities/toronto/city.json'))['view']['max']; print(f'{w},{s},{e},{n}')")
           /tmp/pmtiles extract "https://build.protomaps.com/$d.pmtiles" /tmp/basemap.pmtiles --bbox=$bb --maxzoom=15
           /tmp/pmtiles show /tmp/basemap.pmtiles | head -20
           du -h /tmp/basemap.pmtiles

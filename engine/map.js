@@ -122,6 +122,7 @@ map.fitBounds(CITY_BOUNDS, Object.assign({animate: false}, wide() ? {paddingTopL
 map.setMaxBounds(L.latLngBounds(CITY.view.max));  // the region plus a margin
 
 const layers = {}; const data = {layers: {}};
+const LAYER_HOOKS = [];   // run after any layer is turned on or off
 const get = f => fetch(DATA + (f.includes('.') ? f : f + '.geojson')).then(r => { if (!r.ok) throw new Error(f); return r.json(); });
 
 // The zoom classes (z9 … z16) stay on #map for the HTML around it; the GPU layers sampled them already.
@@ -751,6 +752,19 @@ const KINDS = {
     styled(id, () => ({paint: {'fill-color': byZoom(P, v => v.fill, 'rgba(0,0,0,0)'), 'fill-opacity': byZoom(P, v => v.fill ? (v.disp ? 1 : 0) * v.op * v.fo : 0, 0),
       'fill-outline-color': byZoom(P, v => v.stroke || v.fill, 'rgba(0,0,0,0)')}}));
     g.ids.push(id);
+    // it.extrude: in 3D (the 3D button) the same outlines rise to their height (Overture's h in metres, or floors × 3.2 m, else 6 m),
+    // pale and cooler the taller they are (--bldg to --bldg-tall). Drawn in the base pane, so every curated line, fill
+    // and name still draws over them; flat again whenever a shaded view is on (a lens, the election view, a focus).
+    if (!it.extrude) return g;
+    const id3 = uid('bld3'), H = ['coalesce', ['get', 'h'], ['case', ['has', 'f'], ['*', ['to-number', ['get', 'f'], 2], 3.2], 6]];
+    addL({id: id3, type: 'fill-extrusion', source: src, 'source-layer': it.layer || 'buildings', minzoom: LZ(it.minZoom || 15), layout: {visibility: 'none'},
+      paint: {'fill-extrusion-base': 0, 'fill-extrusion-height': H, 'fill-extrusion-opacity': .9, 'fill-extrusion-vertical-gradient': true}}, 'base');
+    styled(id3, () => { const v = n => colour(getComputedStyle(document.documentElement).getPropertyValue(n).trim());
+      return {paint: {'fill-extrusion-color': ['interpolate', ['linear'], H, 0, v('--bldg') || '#D3CCBE', 150, v('--bldg-tall') || v('--bldg') || '#DCE0E8']}}; });
+    const sync3 = () => { const c = map.getContainer().classList, shaded = c.contains('elect') || c.contains('pfocus') || c.contains('focused') ||
+      LAYERS.some(x => (x.kind === 'lens' || x.kind === 'suburbs') && state[x.id]);
+      if (gl.getLayer(id3)) gl.setLayoutProperty(id3, 'visibility', g.live() && c.contains('is3d') && !shaded ? 'visible' : 'none'); };
+    g.on('add remove', sync3); BAKERS.add(sync3); LAYER_HOOKS.push(sync3);
     return g;
   },
   // Land use (OpenStreetMap): what the land is used for, a faint tint per class under everything else, so the region
@@ -1915,6 +1929,7 @@ function setLayer(id, on){
   const lyr = layers[id]; if (!lyr) return;
   if (on) { lyr.addTo(map); } else { map.removeLayer(lyr); }
   if (METRO && id === METRO.id) syncStnNames();
+  LAYER_HOOKS.forEach(f => f());
   if (kindOf(id) === 'towers'){ const box = document.getElementById('twkey-' + id); if (box) box.hidden = !on; }
   if (kindOf(id) === 'landuse'){ const box = document.getElementById('lukey-' + id); if (box) box.hidden = !on; }
   if (kindOf(id) === 'buses'){ document.getElementById('busbox').hidden = !on; drawBusBox(); }
@@ -4399,37 +4414,45 @@ function stampTitle(canvas, name, sub){
 }
 
 /* ---------- Street-level basemap (city.json "basemap"; dev experiment) ----------
-   A Protomaps vector basemap (a PMTiles extract the Worker serves from R2 at /tiles/) drawn in its own pane ("bm"),
-   just above the city's own land and below every curated layer, fading in toward street zoom so the city and regional
-   views keep the curated look. Its street names sit at the bottom of the "sym" pane, so every name of ours wins.
-   Its land (earth), place names and points of interest are never drawn. basemap: {url, from, full} (Leaflet zooms:
-   the detail starts to show at "from" and is fully in at "full"). Colours come from the Protomaps flavour, recoloured
-   toward the city's palette; a theme switch rebuilds the paint. */
+   A Protomaps vector basemap (a PMTiles extract the Worker serves from R2 at /tiles/) adds what the curated layers
+   leave out at street zoom: local and service streets, paths and their names, ponds, streams and slips, runway and pier
+   shapes, and the green and land-use detail under the Parks and Land use layers. Everything the curated map draws
+   itself (land and shoreline, highways, main and collector streets, rail, boundaries, buildings, every place name)
+   stays ours alone. It sits in its own pane ("bm"), just above the city's land and below every curated layer, and its
+   street names at the bottom of "sym", so every name of ours wins. It fades in between basemap.from and basemap.full
+   (site zooms, 14 and 15), so the city and regional views keep the curated look. Its greens follow the Parks layer and
+   its land-use tints the Land use layer: off, they go too. Colours come from the CSS (--bm-* and --water), so a theme
+   switch repaints it like everything else. basemap: {url, from, full, credit}. */
 const BASEMAP = CITY.basemap;
 const BM_LIB = 'https://cdn.jsdelivr.net/npm/@protomaps/basemaps@5.7.2/dist/esm/index.js';
 const BM_FONT = {'Noto Sans Regular': 'Inter Regular', 'Noto Sans Medium': 'Inter Medium', 'Noto Sans Italic': 'Inter Medium Italic', 'Noto Sans Bold': 'Inter SemiBold'};
+// The Protomaps layers drawn, and the kind of curated layer each one follows (null: always shown with the basemap).
+const BM_KEEP = {
+  water: null, water_stream: null, water_river: null, landuse_pier: null, roads_pier: null,
+  landuse_park: 'parks', landuse_urban_green: 'parks', landuse_zoo: 'parks',
+  landuse_hospital: 'landuse', landuse_industrial: 'landuse', landuse_school: 'landuse', landuse_beach: 'landuse', landuse_pedestrian: 'landuse',
+  landuse_aerodrome: 'landuse', landuse_runway: 'landuse', roads_runway: 'landuse', roads_taxiway: 'landuse',
+  roads_minor_service_casing: null, roads_minor_casing: null, roads_other: null, roads_minor_service: null, roads_minor: null,
+  roads_bridges_other_casing: null, roads_bridges_minor_casing: null, roads_bridges_other: null, roads_bridges_minor: null,
+  roads_labels_minor: null,
+};
 let bmReady = Promise.resolve();
-const bmDark = () => { const c = colour(getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()) || '#fff';
-  const m = String(c).match(/\d+(\.\d+)?/g); return m ? (+m[0] * 299 + +m[1] * 587 + +m[2] * 114) / 1000 < 100 : false; };
 function bmFlavour(pm){
-  const css = n => colour(getComputedStyle(document.documentElement).getPropertyValue(n).trim());
-  if (bmDark()) return Object.assign({}, pm.namedFlavor('dark'), {water: css('--water')});
+  const cs = getComputedStyle(document.documentElement), v = (n, d) => colour(cs.getPropertyValue(n).trim()) || d;
+  const green = v('--bm-green', '#D9ECCB'), road = v('--bm-road', '#FFFFFF'), cas = v('--bm-road-case', '#E3DDD0');
   return Object.assign({}, pm.namedFlavor('light'), {
-    water: css('--water'),
-    park_a: '#D9ECCB', park_b: '#CDE6BC', wood_a: '#D3E8C3', wood_b: '#C6E1B3', scrub_a: '#DDECCF', scrub_b: '#D3E7C3',
-    zoo: '#D9ECCB', hospital: '#F6E4E4', school: '#F3EBDA', industrial: '#EFEBE3', pedestrian: '#F4F1EA', beach: '#F5EBCB', sand: '#F2E8CC',
-    aerodrome: '#ECE9E2', runway: '#E1DDD4', pier: '#FFFFFF', military: '#ECE8E0', glacier: '#FFFFFF', buildings: '#E7E0D4',
-    other: '#FFFFFF', minor_service: '#FFFFFF', minor_a: '#FFFFFF', minor_b: '#FFFFFF', link: '#FFFFFF', major: '#FFFFFF', highway: '#FFF6DC',
-    minor_service_casing: '#E6E0D4', minor_casing: '#E3DDD0', link_casing: '#DDD5C6', major_casing_early: '#DAD2C3', major_casing_late: '#DAD2C3',
-    highway_casing_early: '#E9CF8E', highway_casing_late: '#E9CF8E',
-    bridges_other: '#FFFFFF', bridges_minor: '#FFFFFF', bridges_link: '#FFFFFF', bridges_major: '#FFFFFF', bridges_highway: '#FFF6DC',
-    bridges_other_casing: '#E0D9CC', bridges_minor_casing: '#E0D9CC', bridges_link_casing: '#DAD2C3', bridges_major_casing: '#D5CCBC', bridges_highway_casing: '#E2C47C',
-    tunnel_other: '#F3F0EA', tunnel_minor: '#F3F0EA', tunnel_link: '#F3F0EA', tunnel_major: '#F3F0EA', tunnel_highway: '#F7EFD9',
-    railway: '#C9C3B8', boundaries: '#B9B3A8', roads_label_minor: '#7A7E85', roads_label_minor_halo: '#FFFFFF', roads_label_major: '#5D6168', roads_label_major_halo: '#FFFFFF'});
+    water: v('--water', '#CFE7F7'),
+    park_a: green, park_b: green, wood_a: green, wood_b: green, scrub_a: green, scrub_b: green, zoo: green,
+    hospital: v('--bm-hospital', '#F6E4E4'), school: v('--bm-school', '#F3EBDA'), industrial: v('--bm-industrial', '#EFEBE3'),
+    pedestrian: v('--bm-pedestrian', '#F4F1EA'), beach: v('--bm-beach', '#F5EBCB'), sand: v('--bm-beach', '#F5EBCB'),
+    aerodrome: v('--bm-air', '#ECE9E2'), runway: v('--bm-runway', '#E1DDD4'), pier: v('--bm-pier', '#FFFFFF'),
+    other: road, minor_service: road, minor_a: road, minor_b: road, bridges_other: road, bridges_minor: road,
+    minor_service_casing: cas, minor_casing: cas, bridges_other_casing: cas, bridges_minor_casing: cas,
+    roads_label_minor: v('--bm-label', '#7A7E85'), roads_label_minor_halo: v('--bm-label-halo', '#FFFFFF')});
 }
 // Fade a layer in between two MapLibre zooms, keeping its own opacity where that is a plain number.
 function bmFade(def, z0, z1){
-  const key = {fill: 'fill-opacity', line: 'line-opacity', symbol: 'text-opacity', 'fill-extrusion': 'fill-extrusion-opacity'}[def.type];
+  const key = {fill: 'fill-opacity', line: 'line-opacity', symbol: 'text-opacity'}[def.type];
   if (!key) return;
   let own = def.paint && def.paint[key];
   // A zoom ramp of its own (parks fade in at low zoom): by street zoom it has reached its last value, so ramp to that.
@@ -4443,23 +4466,26 @@ function buildBasemap(){
   const z0 = LZ(BASEMAP.from || 14), z1 = LZ(BASEMAP.full || 15);
   bmReady = import(BM_LIB).then(pm => {
     gl.addSource('bm', {type: 'vector', url: 'pmtiles://' + location.origin + BASEMAP.url, attribution: BASEMAP.credit || ''});
-    const make = () => pm.layers('bm', bmFlavour(pm), {lang: (CITY.locale || 'en').slice(0, 2)});
-    // Never drawn: its land (ours is the land), places, points of interest (no businesses on the website), shields,
-    // addresses, and every name but minor streets' (the curated layers name main streets, water and places).
-    const skip = l => l.type === 'background' || l.id === 'earth' || (l.type === 'symbol' && l.id !== 'roads_labels_minor') || (l.layout && l.layout['icon-image']);
-    const defs = make().filter(l => !skip(l));
-    defs.filter(l => l.id === 'roads_labels_minor').forEach(l => { l.filter = ['all', ['in', ['get', 'kind'], ['literal', ['minor_road', 'other', 'path']]], ['!', ['has', 'is_tunnel']]]; });
-    defs.forEach(l => {
+    const make = () => pm.layers('bm', bmFlavour(pm), {lang: (CITY.locale || 'en').slice(0, 2)}).filter(l => l.id in BM_KEEP);
+    const follow = {};   // kind -> layer ids that go with that curated layer
+    make().forEach(l => {
+      const kind = BM_KEEP[l.id], owner = kind && byKind(kind);
+      if (kind && !owner) return;   // a city without that layer: leave the class out
       l.id = 'bm:' + l.id;
+      if (l.id === 'bm:roads_labels_minor') l.filter = ['all', ['in', ['get', 'kind'], ['literal', ['minor_road', 'other', 'path']]], ['!', ['has', 'is_tunnel']]];
       if (l.type === 'symbol' && l.layout && l.layout['text-font']) l.layout['text-font'] = l.layout['text-font'].map(f => BM_FONT[f] || 'Inter Regular');
       bmFade(l, z0, z1);
+      if (kind){ hidden(l); (follow[kind] = follow[kind] || []).push(l.id); }
       if (l.type === 'symbol') addL(l, 'sym', 9999); else addL(l, 'bm');
     });
-    // A theme switch: the same layers in the other flavour's colours (opacity, set above, stays).
-    let was = bmDark();
-    BAKERS.add(() => { if (bmDark() === was) return; was = bmDark();
-      make().forEach(l => { const id = 'bm:' + l.id; if (!gl.getLayer(id)) return;
-        Object.entries(l.paint || {}).forEach(([k, v]) => { if (!/opacity$/.test(k)) gl.setPaintProperty(id, k, v); }); }); });
+    // Each tied class joins its curated layer's group, so the layer's toggle (and every view or preset that sets it)
+    // shows and hides it too.
+    Object.entries(follow).forEach(([kind, ids]) => { const g = layers[byKind(kind).id]; if (g && g.addLayer) g.addLayer(grp(ids)); });
+    // Colours from the CSS: repainted whenever they change (a theme switch).
+    let was = '';
+    BAKERS.add(() => { const ls = make(), key = JSON.stringify(ls.map(l => l.paint)); if (key === was) return; was = key;
+      ls.forEach(l => { const id = 'bm:' + l.id; if (!gl.getLayer(id)) return;
+        Object.entries(l.paint || {}).forEach(([k, val]) => { if (!/opacity$/.test(k)) gl.setPaintProperty(id, k, val); }); }); });
   }).catch(e => console.warn('basemap', e));
 }
 
