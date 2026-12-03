@@ -6504,7 +6504,9 @@ function buildBasemap(){
       if (l.type === 'symbol' && l.layout && l.layout['text-font']) l.layout['text-font'] = l.layout['text-font'].map(f => BM_FONT[f] || 'Inter Regular');
       bmFade(l, z0, z1);
       if (kind){ hidden(l); (follow[kind] = follow[kind] || []).push(l.id); }
-      if (l.type === 'symbol') addL(l, 'sym', 9999); else addL(l, 'bm');
+      // Street names go at the top of the hwy pane, not in sym: under the region mask and the focus dims (which wash
+      // them out with the streets they name) and placed after every name of ours (MapLibre places top layers first).
+      if (l.type === 'symbol') addL(l, 'hwy'); else addL(l, 'bm');
     });
     // Each tied class joins its curated layer's group, so the layer's toggle (and every view or preset that sets it)
     // shows and hides it too.

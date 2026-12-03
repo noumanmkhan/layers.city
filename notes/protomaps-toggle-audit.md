@@ -10,7 +10,7 @@ draw exactly as before.
   city without a basemap.
 - `engine/map.js`, "Street-level basemap": loads `@protomaps/basemaps@5.7.2` (jsdelivr, like MapLibre), reads the
   PMTiles extract from R2 (`/tiles/toronto/basemap-protomaps.pmtiles`, the bake-off file), and adds its layers to `bm`,
-  with its street names at the bottom of `sym` (rank 9999, under every name of ours).
+  with its street names at the top of the `hwy` pane: under the region mask and focus dims, and placed after every name of ours.
   - Never drawn: the background and `earth` (our land is the land), places, POIs (no businesses on the website),
     shields, addresses, water and island names, major-road and highway names, names in tunnels (the PATH walkway).
   - Zoom handoff: every basemap layer fades in from site zoom 14 (opacity 0) to 15 (full). City and regional views
