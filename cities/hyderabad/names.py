@@ -120,3 +120,31 @@ BUSINESS_PARKS = [{'name': n, 'osm': o or n, 'at': at, 'area': a} for n, o, at, 
     ('GMR Aerospace & Industrial Park', None, [17.2404, 78.4574], 'Shamshabad'),
     ('Genome Valley', None, [17.6613, 78.6156], 'Shamirpet'),
 ]]
+
+# Revenue divisions: the mandals in each (mandal names as the map spells them). Telangana's divisions aren't in the Local
+# Government Directory; this is from the four district collectorates' sites, checked against Wikipedia (December 2026).
+# Nizampet mandal (Narayankhed division) isn't drawn yet in OpenStreetMap: its land sits in its neighbours.
+DIVISIONS = {
+    'Hyderabad': {
+        'Hyderabad': ['Amberpet', 'Himayatnagar', 'Nampally', 'Asif Nagar', 'Saidabad', 'Bahadurpura', 'Bandlaguda', 'Golconda', 'Charminar'],
+        'Secunderabad': ['Ameerpet', 'Tirumalagiri', 'Marredpally', 'Shaikpet', 'Khairatabad', 'Secunderabad', 'Musheerabad'],
+    },
+    'Medchal–Malkajgiri': {
+        'Malkajgiri': ['Alwal', 'Bachupally', 'Balanagar', 'Dundigal', 'Kukatpally', 'Malkajgiri', 'Quthbullapur'],
+        'Keesara': ['Ghatkesar', 'Kapra', 'Keesara', 'Medchal', 'Medipally', 'Shamirpet', 'Uppal', 'Muduchinthalapally'],
+    },
+    'Ranga Reddy': {
+        'Chevella': ['Chevella', 'Moinabad', 'Shabad', 'Shankarpalle'],
+        'Ibrahimpatnam': ['Abdullapurmet', 'Hayathnagar', 'Ibrahimpatnam', 'Madgul', 'Manchal', 'Yacharam'],
+        'Kandukur': ['Amangal', 'Balapur', 'Kandukur', 'Kadthal', 'Maheswaram', 'Talakondapally', 'Saroornagar'],
+        'Rajendranagar': ['Gandipet', 'Rajendranagar', 'Serilingampalle', 'Shamshabad'],
+        'Shadnagar': ['Farooqnagar', 'Keshampeta', 'Kondurg', 'Kothur', 'Nandigama', 'Chowdergudem'],
+    },
+    'Sangareddy': {
+        'Sangareddy': ['Ameenpur', 'Gummadidala', 'Hathnoora', 'Jinnaram', 'Kandi', 'Kondapur', 'Munipally', 'Patancheruvu',
+                       'Ramachandrapuram', 'Sadasivpet', 'Sangareddy'],
+        'Narayankhed': ['Kalher', 'Manoor', 'Nagalgidda', 'Narayankhed', 'Sirgapoor', 'Nizampet', 'Kangti'],
+        'Zaheerabad': ['Jharasangam', 'Mogudampally', 'Nyalkal', 'Raikode', 'Zahirabad', 'Kohir'],
+        'Andole-Jogipet': ['Andole', 'Pulkal', 'Choutkur', 'Vatpally'],
+    },
+}

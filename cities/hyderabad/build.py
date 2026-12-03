@@ -16,7 +16,7 @@ from shapely.prepared import prep
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from names import DISTRICTS, DISTRICT_INFO, KNOWN_AS, BEYOND, BUSINESS_PARKS
+from names import DISTRICTS, DISTRICT_INFO, KNOWN_AS, BEYOND, BUSINESS_PARKS, DIVISIONS
 
 R = os.path.join(HERE, 'raw') + '/'
 OUT = os.path.join(HERE, '..', '..', 'docs', 'hyderabad', 'data') + '/'
@@ -201,6 +201,49 @@ for pin, xs in by_pin.items():
 pinf.sort(key=lambda f: f['properties']['pin'])
 dump('pincodes', pinf)
 print('PIN codes', len(pinf), '· sources', pins.get('sources'))
+
+# ---------- Revenue divisions: their mandals merged (names.py DIVISIONS) ----------
+MDIV = {(d, m): v for d, dv in DIVISIONS.items() for v, ms in dv.items() for m in ms}
+nodiv = [(m['district'], m['name']) for m in mandals if (m['district'], m['name']) not in MDIV]
+assert not nodiv, ('mandals with no revenue division in names.py', nodiv)
+divf = []
+for d in DISTRICTS:
+    for v in DIVISIONS[d]:
+        gs = [m['g'] for m in mandals if m['district'] == d and MDIV[(d, m['name'])] == v]
+        g = polys(unary_union(gs).buffer(0.0003).buffer(-0.0003).intersection(D[d]))   # lakes left in: their outlines would clutter the line
+        divf.append(feat(g, {'name': v, 'district': d, 'mandals': len(gs), 'lp': label_pt(g)}))
+dump('divisions', divf)
+print('revenue divisions', len(divf))
+
+# ---------- Revenue villages (Telangana's Bhunaksha cadastral map, 2022, via fetch_villages.py) ----------
+# Several mandals were split or redrawn after 2022 (Choutkur out of Pulkal; Balapur, Saroornagar and Hayathnagar's
+# edges), so each village is placed in today's mandals by its shape, not by its 2022 label, and cut to them so the lines
+# nest: a village crossing a mandal line becomes a piece in each (slivers dropped). Hyderabad district has none (see
+# SOURCES.md); the card says so.
+MANDAL_PREP = [(m, prep(m['g'])) for m in mandals]
+vill, moved = [], Counter()
+for f in load('villages.geojson')['features']:
+    p = f['properties']
+    g = shape(f['geometry']).buffer(0)
+    pieces = []
+    for m, mp in MANDAL_PREP:
+        # Four cadastral villages reach into Hyderabad district's mandals as OpenStreetMap draws them; that district
+        # stays at mandal level, so those pieces are left out.
+        if m['district'] == 'Hyderabad' or not mp.intersects(g): continue
+        x = polys(g.intersection(m['g']))
+        if not x.is_empty: pieces.append((x.area / g.area, m, x))
+    pieces = [a for a in pieces if a[0] >= 0.03 or a[2].area * KM2 >= 0.25]
+    if not pieces: continue
+    top = max(pieces, key=lambda a: a[0])
+    if norm(top[1]['name'])[:5] != norm(p['mandal2022'])[:5]: moved[(p['mandal2022'], top[1]['name'])] += 1
+    for share, m, x in pieces:
+        pr = {'name': p['name'], 'mandal': m['name'], 'district': m['district'], 'division': MDIV[(m['district'], m['name'])], 'lgd': p['lgd']}
+        if share >= 0.3 or (share, m) == top[:2]: pr['lp'] = label_pt(x)
+        vill.append(feat(x, pr))
+vill.sort(key=lambda f: (DISTRICTS.index(f['properties']['district']), f['properties']['mandal'], f['properties']['name']))
+dump('villages', vill)
+print('village pieces', len(vill), '· without an LGD code', sum(1 for f in vill if not f['properties']['lgd']))
+print('  villages now in another mandal than in 2022 (2022 -> today):', ', '.join('%s -> %s %d' % (a, b, n) for (a, b), n in moved.most_common()))
 
 # ---------- Known-as names ----------
 osm_places = defaultdict(list)

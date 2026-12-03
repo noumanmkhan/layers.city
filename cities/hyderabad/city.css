@@ -22,3 +22,17 @@
 .lm.in-tw-com{--lm:var(--biz)}
 /* 3D landmark colours (city.json models3d "tone") */
 :root{--m3-gold:#D4A93C;}
+/* Revenue divisions: a firm line between district and mandal; revenue villages: fine lines from zoom 12, names from 14 */
+:root{--rdiv:#9C3D2E; --vil:#5A6E3A;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--rdiv:#E58A6F; --vil:#B5C98E;}}
+:root[data-theme="dark"]{--rdiv:#E58A6F; --vil:#B5C98E;}
+.rdiv{fill:var(--rdiv);fill-opacity:0;stroke:var(--rdiv);stroke-width:2;stroke-dasharray:7 3}
+.rdiv:hover{fill-opacity:.08}
+.vil{fill:var(--vil);fill-opacity:0;stroke:var(--vil);stroke-width:.8;stroke-opacity:.85}
+.vil:hover{fill-opacity:.12}
+#map:not(.z12) .vil{display:none}
+.lbl-rdiv{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--rdiv)!important}
+.lbl-vil{font-size:10px;font-weight:500;font-style:italic;color:var(--vil)!important}
+#map:not(.z14) .lbl-vil,#map:not(.z10) .lbl-rdiv{display:none}
+.sw.k-patches.divisions{background:var(--city);box-shadow:inset 0 0 0 2px var(--rdiv)}
+.sw.k-patches.villages{background:var(--city);background-image:linear-gradient(var(--vil) 1px,transparent 1px),linear-gradient(90deg,var(--vil) 1px,transparent 1px);background-size:6px 6px}

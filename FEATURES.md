@@ -347,7 +347,11 @@ three corporations in February 2026) and is published only as pictures, so this 
 
 "The city" is the 35 mandals mostly inside the Outer Ring Road, coloured by the four districts they belong to
 (Hyderabad, Medchal–Malkajgiri, Ranga Reddy, Sangareddy); the regional view shows the other mandals of those districts,
-with a focus picker per district. Also: known-as names (HITEC City, the Old City, Banjara Hills…), landmarks, the big
+with a focus picker per district. Revenue divisions (13, the mandals each Revenue Divisional Officer covers, from the
+collectorates' lists) and revenue villages (about 1,330 in Ranga Reddy, Medchal–Malkajgiri and Sangareddy, from zoom 12,
+merged from Telangana's Bhunaksha cadastral parcels and matched to their Local Government Directory codes) are layers
+across the whole region, added December 3, 2026, and rows on the card. Hyderabad district has no open village map, so its
+card says "Not mapped yet" for the village. Also: known-as names (HITEC City, the Old City, Banjara Hills…), landmarks, the big
 multi-tenant business parks people give directions by (Mindspace, Sattva Knowledge City, Dallas Center…), 2025 PIN
 codes, main and collector streets, the whole ORR, the PVNR Expressway and the national highways, the Metro's three
 lines and the MMTS.
@@ -497,5 +501,6 @@ Hyderabad:
 
 - Districts and mandals (the Government of Telangana's lines), lakes, roads, the Metro, the MMTS, place names and business park sites © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL), read from Geofabrik's southern India extract.
 - PIN codes: the Department of Posts' 2025 delivery areas, via [OpenCity](https://data.opencity.in/) (public domain).
+- Revenue villages: the Telangana Remote Sensing Applications Centre's Bhunaksha cadastral map (2022), collected by DataMeet's ramSeraph/indian_cadastrals (CC0, crediting DataMeet and the Government of Telangana); village codes and names from the Local Government Directory, via ramSeraph/opendata's mirror.
 
 `cities/toronto/SOURCES.md`, `cities/chicago/SOURCES.md`, `cities/vancouver/SOURCES.md`, `cities/dallas/SOURCES.md`, `cities/nyc/SOURCES.md`, `cities/sf/SOURCES.md` and `cities/hyderabad/SOURCES.md` list the exact queries used to fetch the raw data. The data stays under its original licences.
