@@ -361,7 +361,13 @@ district › division › mandal › village with connecting lines on wide scree
 opens its branch, and a mapped village drops its pin. Its search box expands the tree as you type (the deepest unit wins
 a tie, then one inside the ORR); a name that isn't a revenue unit (Banjara Hills, HITEC City) opens the branch its
 OpenStreetMap point falls in and names the villages the checked colloquial names give for it (`lookup/places.json`:
-OSM suburbs, neighbourhoods and localities). Also: known-as names (HITEC City, the Old City, Banjara Hills…), landmarks, the big
+OSM suburbs, neighbourhoods and localities). "Look up a house number" (December 5) reads an old-city number
+(ward-block-house, 10-2-9/20) and finds the stretch of its block in GHMC's 2023 lists of polling stations, which name a
+locality for each stretch (`fetch_house_numbers.py` → `raw/house_numbers.json` → `lookup/house_numbers.json`); the locality,
+placed on an OSM area name, a known-as name, a 2022 ward or Nominatim inside its constituency (else at its block's nearest
+placed stretch), gives the district, division and mandal, all marked approximate. Secunderabad numbers its houses
+separately, so a block found in both asks for the PIN code. It says what's missing: Khairatabad and Secunderabad
+Cantonment (lists not online) and the towns outside Hyderabad district, which kept their own numbers. Also: known-as names (HITEC City, the Old City, Banjara Hills…), landmarks, the big
 multi-tenant business parks people give directions by (Mindspace, Sattva Knowledge City, Dallas Center…), 2025 PIN
 codes, main and collector streets, the whole ORR, the PVNR Expressway and the national highways, the Metro's three
 lines and the MMTS.

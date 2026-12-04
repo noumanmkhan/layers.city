@@ -1,5 +1,5 @@
 {
-  "_about": "Words and settings for the place lookup page (lookup.py, lookup/page.html). googleKey: a browser key restricted to layers.city (Maps JavaScript, Places (New), Geocoding); empty, the page takes coordinates or a pasted Google Maps link instead. bounds: where search looks, [[south, west], [north, east]] (the map's city view).",
+  "_about": "Words and settings for the place lookup page (lookup.py, lookup/page.html). googleKey: a browser key restricted to layers.city (Maps JavaScript, Places (New), Geocoding); empty, the page takes coordinates or a pasted Google Maps link instead. bounds: where search looks, [[south, west], [north, east]] (the map's city view). hno*: the house-number section (lookup.py writes hnoGaps as a list).",
   "unlisted": true,
   "googleKey": "AIzaSyCVB7O2TVMsyFJA6gXT3CgFXRaffjfMiJM",
   "bounds": [[17.22, 78.24], [17.66, 78.72]],
@@ -7,10 +7,20 @@
   "title": "Where is this, officially?",
   "description": "Search any place in and around Hyderabad and see its revenue district, division, mandal and village, what it's also called, and what's nearby.",
   "lede": "Is it really HITEC City? Does it count as Jubilee Hills? Search a place, or tap the map, to see where it sits on the official map: its district, revenue division, mandal and revenue village.",
-  "credits": "District and mandal lines: the Government of Telangana, via © OpenStreetMap contributors (ODbL). Revenue villages: the Telangana Remote Sensing Applications Centre's Bhunaksha cadastral map (2022), via DataMeet; village codes and names: the Local Government Directory. Revenue divisions: the district collectorates. PIN codes: Department of Posts via OpenCity (2025). Search, the map and addresses: Google, which receives what you search and the spot you pick (to name its address). Layers.City keeps nothing: the lookup runs in your browser.",
+  "credits": "District and mandal lines: the Government of Telangana, via © OpenStreetMap contributors (ODbL). Revenue villages: the Telangana Remote Sensing Applications Centre's Bhunaksha cadastral map (2022), via DataMeet; village codes and names: the Local Government Directory. Revenue divisions: the district collectorates. PIN codes: Department of Posts via OpenCity (2025). House numbers: GHMC’s 2023 lists of polling stations; localities placed with OpenStreetMap and Nominatim (ODbL). Search, the map and addresses: Google, which receives what you search and the spot you pick (to name its address). Layers.City keeps nothing: the lookup runs in your browser.",
   "hydNote": "Hyderabad district's village boundaries aren't published, so this is a guess from the address: the area name Google gives matches a revenue village's name.",
   "hydOther": "The Local Government Directory lists that village under {mandal} mandal.",
   "hydNone": "Not mapped yet: Hyderabad district's village boundaries aren't published",
   "gapNone": "Not found: this spot falls between the villages on the 2022 map",
-  "outside": "That spot is outside the four districts this page covers (Hyderabad, Medchal–Malkajgiri, Ranga Reddy and Sangareddy)."
+  "outside": "That spot is outside the four districts this page covers (Hyderabad, Medchal–Malkajgiri, Ranga Reddy and Sangareddy).",
+  "hnoTitle": "Look up a house number",
+  "hnoLede": "In the old city, house numbers run ward–block–house. In 10-2-9/20, 10 is the ward of the old Municipal Corporation of Hyderabad (not today’s GHMC wards), 2 the block, 9 the house and 20 a sub-number added when the plot was split. GHMC’s lists of polling stations say which locality each stretch of a block is in, so a number can be placed without a street name.",
+  "hnoGapsTitle": "What’s missing",
+  "hnoGaps": [
+    "Khairatabad and Secunderabad Cantonment constituencies: GHMC hasn’t put their polling-station lists online, so their blocks (Khairatabad, Somajiguda, Banjara Hills’ 8-2, Bowenpally, Trimulgherry and around) aren’t here.",
+    "Places outside Hyderabad district: Kukatpally, Serilingampally, LB Nagar and the other towns that joined GHMC in 2007 kept their own numbers, often counted by village, so a number alone can’t place them. Search the place above instead.",
+    "Secunderabad numbers its houses separately, so a few blocks (11-4 is one) exist twice. Add the PIN code to tell them apart.",
+    "The locality is the one the 2023 polling-station list gives for that stretch of numbers, placed on the map where that locality is: its district, division and mandal are a good guide, not an official answer."
+  ],
+  "hnoSource": "House numbers: GHMC’s lists of polling stations for 13 of Hyderabad district’s 15 assembly constituencies (Annexure-IV, 2nd Special Summary Revision, 2023)."
 }

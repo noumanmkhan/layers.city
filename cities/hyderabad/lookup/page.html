@@ -70,6 +70,18 @@ h3{margin:18px 0 6px;font-size:12px;font-weight:500;letter-spacing:.1em;text-tra
 .marks span{color:var(--muted);font-size:13px;text-align:right}
 .open{margin:16px 0 0}
 .credits{color:var(--muted);font-size:12.5px;max-width:760px;margin-top:26px}
+.hno{margin-top:40px}
+.hno .lede{margin:6px 0 14px}
+.hform{display:flex;flex-wrap:wrap;gap:8px;max-width:760px}
+.hform input{border:1px solid var(--rule);background:var(--card);border-radius:12px;padding:8px 14px;min-height:44px;font-size:16px;min-width:0}
+.hform #hn{flex:2 1 220px}.hform #hpin{flex:1 1 150px}
+.hres{max-width:720px;margin-top:14px}
+.hres .facts{margin-top:10px}
+.hres .btn{margin-top:14px}
+.hopts{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.gaps{max-width:760px;margin:18px 0 0;color:var(--muted);font-size:13.5px}
+.gaps h3{margin:0 0 6px}
+.gaps ul{margin:0;padding-left:18px;display:grid;gap:4px}
 .browse{margin-top:40px}
 .browse .lede{margin:6px 0 14px}
 .tsearch{position:relative;max-width:560px;margin-bottom:10px}
@@ -182,6 +194,24 @@ h3{margin:18px 0 6px;font-size:12px;font-weight:500;letter-spacing:.1em;text-tra
         </p>
       </section>
     </div>
+    <section class="hno" aria-labelledby="hno-h">
+      <h2 id="hno-h">{{hnoTitle}}</h2>
+      <p class="lede">{{hnoLede}}</p>
+      <form id="hform" class="hform">
+        <label class="sr" for="hn">House number</label>
+        <input id="hn" autocomplete="off" spellcheck="false" placeholder="House number, like 10-2-9/20">
+        <label class="sr" for="hpin">PIN code (only if asked)</label>
+        <input id="hpin" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="PIN code (if asked)">
+        <button class="btn primary" type="submit">Find it</button>
+      </form>
+      <p class="tries">
+        <button class="chip" type="button" data-hn="10-2-9/20">10-2-9/20</button>
+        <button class="chip" type="button" data-hn="11-4-651">11-4-651</button>
+        <button class="chip" type="button" data-hn="9-4-135/D/5">9-4-135/D/5</button>
+      </p>
+      <div id="hres" class="card hres" aria-live="polite" hidden></div>
+      <div class="gaps"><h3>{{hnoGapsTitle}}</h3><ul>{{hnoGaps}}</ul><p>{{hnoSource}}</p></div>
+    </section>
     <section class="browse" aria-labelledby="browse-h">
       <h2 id="browse-h">Browse the whole tree</h2>
       <p class="lede">Every district, revenue division, mandal and revenue village, from the region down. Pick one to open the next level; looking up a place above opens its branch.</p>
@@ -424,8 +454,91 @@ async function chooseName(e, typed){
   inp.addEventListener('blur', () => setTimeout(close, 120));
 }
 
+/* ---------- house numbers: ward-block-house, from GHMC's polling-station lists (house_numbers.json, built by lookup.py) ----------
+   Each block lists stretches of numbers [constituency, station, locality, from, to] ('' to: the end of the block). A number
+   is in a stretch when from <= it <= to (or it is a sub-number of to: "and its by-numbers"), comparing part by part:
+   numbers as numbers, letters after numbers. */
+let HN = null;
+const hnData = () => HN || (HN = fetch('house_numbers.json').then(r => r.json()));
+const parts = s => s.split('/').filter(Boolean).map(p => /^\d+$/.test(p) ? +p : p);
+function cmpParts(a, b){
+  for (let i = 0; i < Math.max(a.length, b.length); i++){
+    if (i >= a.length) return -1; if (i >= b.length) return 1;
+    const x = a[i], y = b[i]; if (x === y) continue;
+    const nx = typeof x === 'number', ny = typeof y === 'number';
+    if (nx && ny) return x - y; if (nx) return -1; if (ny) return 1; return x < y ? -1 : 1;
+  }
+  return 0;
+}
+const isUnder = (t, h) => t.length <= h.length && t.every((v, i) => v === h[i]);
+const inside = (h, r) => cmpParts(parts(r[3]), h) <= 0 && (r[4] === '' || cmpParts(h, parts(r[4])) <= 0 || isUnder(parts(r[4]), h));
+const roughly = (h, r) => { const a = parts(r[3])[0], b = r[4] === '' ? Infinity : parts(r[4])[0]; return h[0] >= a && h[0] <= b; };
+function parseHno(s){
+  const m = s.toUpperCase().replace(/[‐-―−]/g, '-').match(/^\s*(?:H\.?\s*NO\.?\s*:?\s*)?(\d{1,2})\s*-\s*(\d{1,2})\s*-\s*(\d+[A-Z]?)\s*((?:\/\s*[0-9A-Z]+\s*)*)$/);
+  if (!m) return null;
+  const rest = (m[3] + m[4]).replace(/\s+/g, '');
+  return {block: (+m[1]) + '-' + (+m[2]), ward: +m[1], blk: +m[2], rest, h: parts(rest), text: (+m[1]) + '-' + (+m[2]) + '-' + rest};
+}
+// A point for a stretch: its locality's own, else the nearest placed stretch of the same block and constituency, else of the same ward.
+function pointFor(d, block, r){
+  const L = d.localities, own = L[r[2]];
+  if (own[1]) return {at: own[1], pin: own[2]};
+  const near = rows => rows.filter(q => q[0] === r[0] && L[q[2]][1]).sort((p, q) => Math.abs(p[1] - r[1]) - Math.abs(q[1] - r[1]))[0];
+  let q = near(d.blocks[block] || []), how = 'block';
+  if (!q){ const w = block.split('-')[0] + '-'; q = near(Object.entries(d.blocks).filter(([k]) => k.startsWith(w)).flatMap(([, v]) => v)); how = 'ward'; }
+  return q ? {at: L[q[2]][1], pin: L[q[2]][2], via: L[q[2]][0], how} : null;
+}
+async function findHno(onlyAc){
+  const out = $('hres'), raw = $('hn').value, pin = $('hpin').value.replace(/\D/g, '');
+  out.hidden = false;
+  const n = parseHno(raw);
+  if (!n){ out.innerHTML = '<p class="note">That doesn’t look like an old-city house number. They run ward–block–house, like <span class="mono">10-2-9/20</span> or <span class="mono">9-4-135/D/5</span>.</p>'; return; }
+  try { history.replaceState(null, '', '#hno=' + encodeURIComponent(n.text) + (pin ? '&pin=' + pin : '')); } catch (e) {}
+  const [d, g] = await Promise.all([hnData(), data]);
+  const rows = d.blocks[n.block] || [], L = d.localities, AC = c => d.constituencies[c];
+  const head = '<p class="k">House number</p><h2 class="mono" style="font-size:24px">' + esc(n.text) + '</h2>';
+  if (!rows.length){ out.innerHTML = head + '<p class="note">Block ' + esc(n.block) + ' isn’t in the polling-station lists we have. It may be in Khairatabad or Secunderabad Cantonment, whose lists aren’t online, or the number may not be an old-city one.</p>'; return; }
+  let hits = rows.filter(r => inside(n.h, r)), rough = false;
+  if (!hits.length){ hits = rows.filter(r => roughly(n.h, r)); rough = true; }
+  const blockLocs = [...new Set(rows.map(r => L[r[2]][0]))];
+  if (!hits.length){ out.innerHTML = head + '<p class="note">House ' + esc(n.rest) + ' isn’t in any of block ' + esc(n.block) + '’s listed stretches. The block runs through ' + esc(andList(blockLocs.slice(0, 8))) + (blockLocs.length > 8 ? ' and more' : '') + '.</p>'; return; }
+  if (onlyAc) hits = hits.filter(r => r[0] === onlyAc).length ? hits.filter(r => r[0] === onlyAc) : hits;
+  let acs = [...new Set(hits.map(r => r[0]))], pinNote = '';
+  if (acs.length > 1){
+    const withPin = pin && hits.filter(r => { const p = pointFor(d, n.block, r); return p && p.pin === pin; });
+    if (withPin && withPin.length){ hits = withPin; acs = [...new Set(hits.map(r => r[0]))]; }
+    else if (pin) pinNote = 'None of these is in PIN ' + pin + ' as far as the maps show.';
+  }
+  if (acs.length > 1){
+    out.innerHTML = head + '<p class="note">Block ' + esc(n.block) + ' exists twice: the old city and Secunderabad number their houses separately. ' + (pinNote || 'Add the PIN code, or pick one:') + '</p><ul class="hopts">' +
+      acs.map(c => { const hs = hits.filter(r => r[0] === c), p = pointFor(d, n.block, hs[0]);
+        return '<li><button class="chip" type="button" data-ac="' + c + '"><b>' + esc(andList([...new Set(hs.map(r => L[r[2]][0]))])) + '</b> <span class="dist">' + esc(AC(c)) + ' constituency' + (p && p.pin ? ' · PIN ' + p.pin : '') + '</span></button></li>'; }).join('') + '</ul>';
+    out.querySelectorAll('[data-ac]').forEach(b => b.addEventListener('click', () => findHno(+b.dataset.ac)));
+    return;
+  }
+  const locs = [...new Set(hits.map(r => L[r[2]][0]))], first = hits[0], pt = pointFor(d, n.block, first);
+  const span = r => n.block + '-' + r[3] + ' to ' + (r[4] === '' ? 'the end of the block' : n.block + '-' + r[4]);
+  const row = (k, val, sub, cls) => '<dt>' + esc(k) + '</dt><dd' + (cls ? ' class="' + cls + '"' : '') + '>' + val + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</dd>';
+  const m = pt && hit(g.mandals, pt.at[0], pt.at[1]), p = m && m.properties;
+  const placed = !pt ? 'Couldn’t place ' + locs[0] + ' on the map.' : pt.via ? locs[0] + ' isn’t on the map: placed with ' + pt.via + ', the nearest listed stretch of the ' + pt.how + '.' : 'Placed where ' + locs[0] + ' is on OpenStreetMap.';
+  out.innerHTML = head +
+    '<p class="note" style="margin-top:4px">' + (rough ? 'Close to: ' : 'GHMC’s 2023 list of polling stations puts ') + esc(hits.slice(0, 3).map(span).join(', ')) + ' in <b>' + esc(andList(locs)) + '</b>.</p>' +
+    '<dl class="facts">' +
+      row('Ward and block', esc(n.ward) + ', block ' + esc(n.blk), 'Ward of the old numbering, not today’s GHMC wards') +
+      row('Locality', esc(andList(locs)) + ' <span class="tag">Approximate</span>', '', 'approx') +
+      row('Constituency', esc(AC(acs[0]))) +
+      (p ? row('District', esc(p.district)) + row('Revenue division', esc(p.division)) + row('Mandal', esc(p.name), placed) : row('Mandal', '<span class="none">—</span>', placed)) +
+      (pt && pt.pin ? row('PIN code there', esc(pt.pin)) : '') +
+    '</dl>' +
+    (pt ? '<button class="btn" type="button" id="hgo">Show it on the map</button>' : '');
+  const b = $('hgo'); if (b) b.addEventListener('click', () => { pick(pt.at[1], pt.at[0], {name: locs[0], address: 'Around house number ' + n.text, areas: pt.via ? [pt.via] : locs}); $('card').scrollIntoView({behavior: 'smooth', block: 'start'}); });
+}
+$('hform').addEventListener('submit', e => { e.preventDefault(); findHno(); });
+$('hpin').addEventListener('change', () => { if ($('hn').value.trim()) findHno(); });
+document.querySelectorAll('[data-hn]').forEach(b => b.addEventListener('click', () => { $('hn').value = b.dataset.hn; findHno(); }));
+
 /* ---------- finding a place ---------- */
-document.querySelectorAll('.tries .chip').forEach(b => b.addEventListener('click', () => {
+document.querySelectorAll('.tries .chip[data-at]').forEach(b => b.addEventListener('click', () => {
   const [lat, lng] = b.dataset.at.split(',').map(Number);
   pick(lat, lng, {name: b.dataset.q, areas: b.dataset.areas ? [b.dataset.areas] : undefined});
 }));
@@ -495,6 +608,7 @@ if (CFG.googleKey){
 
 // A shared link (#at=lat,lng&q=Name) opens on that spot. ("areas" names Google's address areas, for testing without a key.)
 const H = Object.fromEntries(location.hash.slice(1).split('&').map(kv => kv.split('=').map(decodeURIComponent)).filter(a => a.length === 2));
+if (H.hno){ $('hn').value = H.hno; if (H.pin) $('hpin').value = H.pin; findHno(); }
 if (H.at){ const c = parseCoords(H.at); if (c) setTimeout(() => pick(c[0], c[1], {name: H.q, areas: H.areas ? H.areas.split('|') : undefined}), CFG.googleKey ? 1200 : 0); }
 </script>
 </body>
