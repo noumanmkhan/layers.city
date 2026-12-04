@@ -45,6 +45,10 @@ h3{margin:18px 0 6px;font-size:12px;font-weight:500;letter-spacing:.1em;text-tra
 .map{min-height:520px;border-radius:16px;border:1px solid var(--rule);overflow:hidden}
 .card{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:20px 22px;align-self:start;max-width:720px}
 .card .empty{color:var(--muted);margin:0}
+.card.idle{background:none;border:1.5px dashed var(--pill-line);box-shadow:none}
+.tries{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.chip{border:1px solid var(--rule);background:var(--card);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer;font-size:13.5px}
+.chip:hover{border-color:var(--ink)}.chip:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .g-only{display:none}.has-g .g-only{display:inline}
 .card .k{margin:0 0 2px;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 .card .addr{margin:4px 0 0;color:var(--muted);font-size:13.5px}
@@ -126,8 +130,16 @@ h3{margin:18px 0 6px;font-size:12px;font-weight:500;letter-spacing:.1em;text-tra
 
     <div class="grid">
       <div id="map" class="map" hidden aria-label="Map: tap a spot to look it up"></div>
-      <section id="card" class="card" aria-live="polite">
-        <p class="empty">Search a place<span class="g-only">, or tap the map,</span> to see where it sits.</p>
+      <section id="card" class="card idle" aria-live="polite">
+        <p class="k">Nothing picked yet</p>
+        <p class="empty">Its district, division, mandal and village show up here. Or try one:</p>
+        <p class="tries">
+          <button class="chip" type="button" data-at="17.4344,78.3866" data-q="Inorbit Mall">Inorbit Mall</button>
+          <button class="chip" type="button" data-at="17.4474,78.3762" data-q="HITEC City">HITEC City</button>
+          <button class="chip" type="button" data-at="17.4166,78.3416" data-q="Financial District">Financial District</button>
+          <button class="chip" type="button" data-at="17.4350,78.4270" data-q="Yousufguda" data-areas="Yousufguda">Yousufguda</button>
+          <button class="chip" type="button" data-at="17.3616,78.4747" data-q="Charminar">Charminar</button>
+        </p>
       </section>
     </div>
     <p class="credits">{{credits}}</p>
@@ -169,7 +181,7 @@ async function lookup(lat, lng, opts = {}){
   const d = await data, x = lng, y = lat;
   last = {lat, lng, opts};
   const m = hit(d.mandals, x, y);
-  const card = $('card');
+  const card = $('card'); card.classList.remove('idle');
   const head = '<p class="k">' + (opts.name ? 'Place' : 'Spot') + '</p><h2>' + esc(opts.name || (lat.toFixed(5) + ', ' + lng.toFixed(5))) + '</h2>' +
     (opts.address ? '<p class="addr">' + esc(opts.address) + '</p>' : '');
   if (!m){ card.innerHTML = head + '<p class="note">' + esc(CFG.outside) + '</p>'; return; }
@@ -202,6 +214,10 @@ async function lookup(lat, lng, opts = {}){
 }
 
 /* ---------- finding a place ---------- */
+document.querySelectorAll('.tries .chip').forEach(b => b.addEventListener('click', () => {
+  const [lat, lng] = b.dataset.at.split(',').map(Number);
+  pick(lat, lng, {name: b.dataset.q, areas: b.dataset.areas ? [b.dataset.areas] : undefined});
+}));
 function parseCoords(s){
   const m = s.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/) || s.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/) || s.match(/(-?\d{1,2}\.\d+)\s*[, ]\s*(-?\d{2,3}\.\d+)/);
   return m ? [+m[1], +m[2]] : null;
@@ -249,7 +265,7 @@ async function google_(){
   geocoder = new Geocoder();
   gmap.addListener('click', ev => pick(ev.latLng.lat(), ev.latLng.lng(), {}, true));
   const ac = new PlaceAutocompleteElement({includedRegionCodes: ['in'], locationRestriction: {north: n, south: s, east: e, west: w}});
-  ac.id = 'ac'; $('gsearch').appendChild(ac); $('gsearch').hidden = false;
+  ac.id = 'ac'; ac.setAttribute('placeholder', 'Search a place, like Inorbit Mall or Lanco Hills'); $('gsearch').appendChild(ac); $('gsearch').hidden = false;
   ac.addEventListener('gmp-select', async ({placePrediction}) => {
     const place = placePrediction.toPlace();
     await place.fetchFields({fields: ['displayName', 'formattedAddress', 'location', 'addressComponents']});
