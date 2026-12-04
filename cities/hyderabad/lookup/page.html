@@ -230,7 +230,8 @@ async function pick(lat, lng, opts, fromMap){
     if (!fromMap || !gmap.getBounds() || !gmap.getBounds().contains({lat, lng})){ gmap.panTo({lat, lng}); if (gmap.getZoom() < 15) gmap.setZoom(15); }
     if (!opts.areas && geocoder){
       try { const r = await geocoder.geocode({location: {lat, lng}}); const top = r.results[0];
-        opts = Object.assign({areas: r.results.slice(0, 4).flatMap(x => areasOf(x.address_components)), address: opts.name ? opts.address : top && top.formatted_address}, opts);
+        opts = Object.assign({}, opts, {areas: r.results.slice(0, 4).flatMap(x => areasOf(x.address_components))});
+        if (!opts.name && top) opts.address = top.formatted_address;
       } catch (e) { /* no address: the card still shows the boundaries */ }
     }
   }
