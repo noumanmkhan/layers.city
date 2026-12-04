@@ -356,7 +356,9 @@ noindex; `cities/hyderabad/lookup.py`, `lookup.json`, `lookup/page.html`) answer
 or a tap on a Google map (a pasted coordinate or Google Maps link until a key is set) gives the district, division, mandal,
 village, LGD code, the checked colloquial name, known-as names and landmarks nearby, worked out in the browser from the
 published files. In Hyderabad district it suggests a village, marked approximate, only when an area name in Google's
-address is one of the district's 66 LGD villages. Also: known-as names (HITEC City, the Old City, Banjara Hills…), landmarks, the big
+address is one of the district's 66 LGD villages. Below it, "Browse the whole tree" (December 4) fans out region ›
+district › division › mandal › village with connecting lines on wide screens and as sliding columns on phones; a lookup
+opens its branch, and a mapped village drops its pin. Also: known-as names (HITEC City, the Old City, Banjara Hills…), landmarks, the big
 multi-tenant business parks people give directions by (Mindspace, Sattva Knowledge City, Dallas Center…), 2025 PIN
 codes, main and collector streets, the whole ORR, the PVNR Expressway and the national highways, the Metro's three
 lines and the MMTS.

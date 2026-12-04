@@ -70,6 +70,35 @@ h3{margin:18px 0 6px;font-size:12px;font-weight:500;letter-spacing:.1em;text-tra
 .marks span{color:var(--muted);font-size:13px;text-align:right}
 .open{margin:16px 0 0}
 .credits{color:var(--muted);font-size:12.5px;max-width:760px;margin-top:26px}
+.browse{margin-top:40px}
+.browse .lede{margin:6px 0 14px}
+.treewrap{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:16px;overflow-x:auto;scroll-snap-type:x proximity}
+.tree{position:relative;display:flex;gap:56px;align-items:flex-start;width:max-content}
+.tree svg{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.tree path{fill:none;stroke:var(--rule);stroke-width:1.5}
+.tree path.hot{stroke:var(--accent);stroke-width:2}
+.tcol{display:flex;flex-direction:column;gap:6px;position:relative;z-index:1}
+.tcol h3{margin:0 0 2px 4px;font-size:12px}
+.node{display:flex;gap:8px;align-items:center;justify-content:space-between;border:1.5px solid var(--rule);background:var(--card);border-radius:999px;padding:5px 14px;min-height:36px;cursor:pointer;white-space:nowrap;text-align:left}
+.node:hover{border-color:var(--ink)}
+.node.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.node.on .n{color:#fff;opacity:.85}
+.node.leaf{border-style:dashed}
+.node.leaf.nomap{cursor:default;color:var(--muted)}
+.node.leaf.nomap:hover{border-color:var(--rule)}
+.node .n{color:var(--muted);font-size:12.5px;font-variant-numeric:tabular-nums}
+.tnote{font-size:12.5px;color:var(--muted);margin:4px 0 0 4px;max-width:220px;white-space:normal}
+/* Phones and narrow windows: plain columns that slide sideways, no lines */
+@media (max-width:760px){
+.tree{gap:0}
+.tree svg{display:none}
+.tcol{width:min(78vw,260px);border-right:1px solid var(--rule);padding:0 8px;scroll-snap-align:start;max-height:420px;overflow-y:auto;gap:2px}
+.tcol:last-child{border-right:0}
+.tcol h3{position:sticky;top:0;background:var(--card);padding:2px 0 8px;margin:0 0 0 6px;z-index:1}
+.node,.node.leaf{border:0;border-radius:9px;width:100%;white-space:normal;padding:8px 10px}
+.node:hover{background:color-mix(in srgb,var(--accent) 10%,var(--card))}
+.node.leaf.nomap:hover{background:none}
+}
 @media (max-width:820px){.has-g .grid{grid-template-columns:1fr}.map{min-height:360px}}
 @media (max-width:520px){.wrap{padding:0 16px 32px}h1{font-size:34px}.card{padding:16px}.facts{grid-template-columns:1fr;gap:2px}.facts dd{margin-bottom:8px}.manual{flex-basis:100%}}
 /* Site header: the same as the maps hub (docs/index.html). */
@@ -142,6 +171,11 @@ h3{margin:18px 0 6px;font-size:12px;font-weight:500;letter-spacing:.1em;text-tra
         </p>
       </section>
     </div>
+    <section class="browse" aria-labelledby="browse-h">
+      <h2 id="browse-h">Browse the whole tree</h2>
+      <p class="lede">Every district, revenue division, mandal and revenue village, from the region down. Pick one to open the next level; looking up a place above opens its branch.</p>
+      <div class="treewrap" id="treewrap"><div class="tree" id="tree"></div></div>
+    </section>
     <p class="credits">{{credits}}</p>
   </main>
 <script>
@@ -192,6 +226,7 @@ async function lookup(lat, lng, opts = {}){
     const g = guessVillage(d.names, p.name, opts.areas);
     if (g){ village = g[0]; approx = true; vnote = CFG.hydNote + (g[1] !== p.name ? ' ' + CFG.hydOther.replace('{mandal}', g[1]) : ''); } else vnote = CFG.hydNone;
   } else vnote = CFG.gapNone;
+  openBranch([p.district, p.division, p.name, village && !approx ? village : null], false);
   const also = v && v.properties.lgd && d.names.colloquial[String(v.properties.lgd)];
   const near = d.knownas.features.map(f => [f, metres([x, y], f.geometry.coordinates)]).filter(a => a[1] < 1200).sort((a, b) => a[1] - b[1]).slice(0, 3);
   const marks = d.landmarks.features.concat(d.biz.features).map(f => [f, metres([x, y], f.geometry.coordinates)]).filter(a => a[1] < 2500).sort((a, b) => a[1] - b[1]).slice(0, 6);
@@ -212,6 +247,67 @@ async function lookup(lat, lng, opts = {}){
     (marks.length ? '<h3>Landmarks nearby</h3><ul class="marks">' + marks.map(a => '<li><b>' + esc(a[0].properties.name) + '</b><span>' + esc(a[0].properties.catLabel || (a[0].properties.cat === 'tw-com' ? 'Business park' : '')) + ' · ' + away(a[1]) + '</span></li>').join('') + '</ul>' : '') +
     '<p class="open"><a href="/hyderabad/#map=15/' + lat.toFixed(5) + '/' + lng.toFixed(5) + '&pin=' + lat.toFixed(5) + ',' + lng.toFixed(5) + '&layers=dist,mandals,divisions,villages,knownas,landmarks,biz,streets">See it on the map</a></p>';
 }
+
+/* ---------- the tree: region > district > division > mandal > village, from the same files ---------- */
+const DIST_ORDER = ['Hyderabad', 'Medchal–Malkajgiri', 'Ranga Reddy', 'Sangareddy'];
+const LEVELS = ['Region', 'Districts', 'Revenue divisions', 'Mandals', 'Revenue villages'];
+let troot = null, tpath = [];
+const byName = (a, b) => a.name.localeCompare(b.name);
+async function buildTree(){
+  const d = await data, dists = {};
+  d.mandals.features.forEach(f => { const p = f.properties;
+    const di = dists[p.district] = dists[p.district] || {name: p.district, kids: {}};
+    const dv = di.kids[p.division] = di.kids[p.division] || {name: p.division, kids: {}};
+    dv.kids[p.name] = {name: p.name, kids: {}}; });
+  d.villages.features.forEach(f => { const p = f.properties, m = ((dists[p.district] || {}).kids || {})[p.division];
+    const mm = m && m.kids[p.mandal]; if (!mm) return;
+    const v = mm.kids[p.name] = mm.kids[p.name] || {name: p.name};
+    if (p.lp && !v.lp) v.lp = p.lp; });
+  Object.entries(d.names.hydVillages).forEach(([mandal, vs]) => { Object.values(dists.Hyderabad.kids).forEach(dv => { const mm = dv.kids[mandal]; if (mm) vs.forEach(n => { mm.kids[n] = {name: n, nomap: true}; }); }); });
+  const arr = o => Object.values(o).map(n => n.kids ? Object.assign(n, {kids: arr(n.kids)}) : n).sort(byName);
+  troot = {name: 'Hyderabad', kids: DIST_ORDER.filter(n => dists[n]).map(n => Object.assign(dists[n], {kids: arr(dists[n].kids)}))};
+  tpath = [troot];
+  drawTree();
+}
+const villagesIn = n => n.kids ? n.kids.reduce((s, k) => s + villagesIn(k), 0) : 1;
+function drawTree(scroll){
+  const el = $('tree');
+  const cols = [[troot]].concat(tpath.map(n => n.kids || []).filter(k => k.length));
+  el.innerHTML = '<svg aria-hidden="true"></svg>' + cols.map((items, i) => '<div class="tcol"><h3 class="k">' + LEVELS[i] + '</h3>' + items.map((n, j) => {
+    const leaf = !n.kids, on = tpath[i] === n;
+    return '<button type="button" class="node' + (on ? ' on' : '') + (leaf ? ' leaf' + (n.nomap || !n.lp ? ' nomap' : '') : '') + '" data-i="' + i + '" data-j="' + j + '"' +
+      (leaf && (n.nomap || !n.lp) ? ' title="No village map yet" tabindex="-1"' : '') + '><span>' + esc(n.name) + '</span>' +
+      (n.kids ? '<span class="n">' + n.kids.length + '</span>' : '') + '</button>'; }).join('') +
+    (i === 4 && tpath[3] && tpath[3].kids.some(n => n.nomap) ? '<p class="tnote">From the Local Government Directory. Hyderabad district has no village map yet, so these can’t be placed.</p>' : '') + '</div>').join('');
+  el.querySelectorAll('.node').forEach(b => b.addEventListener('click', () => {
+    const i = +b.dataset.i, n = (i ? tpath[i - 1].kids : [troot])[+b.dataset.j];
+    if (!n.kids){ if (n.lp && !n.nomap){ tpath = tpath.slice(0, i).concat([n]); drawTree(); pick(n.lp[1], n.lp[0], {name: n.name}); $('card').scrollIntoView({behavior: 'smooth', block: 'start'}); } return; }
+    tpath = tpath.slice(0, i).concat([n]); drawTree(true);
+  }));
+  treeLinks();
+  if (scroll) { const w = $('treewrap'); w.scrollTo({left: w.scrollWidth, behavior: 'smooth'}); }
+}
+function treeLinks(){
+  const el = $('tree'), svg = el.querySelector('svg'); if (!svg || getComputedStyle(svg).display === 'none') return;
+  const box = el.getBoundingClientRect(), cols = el.querySelectorAll('.tcol'); const P = [];
+  for (let i = 0; i + 1 < cols.length; i++){
+    const from = cols[i].querySelector('.node.on'); if (!from) continue;
+    const a = from.getBoundingClientRect(), x1 = a.right - box.left, y1 = a.top + a.height / 2 - box.top;
+    cols[i + 1].querySelectorAll('.node').forEach(nd => { const b = nd.getBoundingClientRect(), x2 = b.left - box.left, y2 = b.top + b.height / 2 - box.top, mx = (x1 + x2) / 2;
+      P.push([nd.classList.contains('on'), 'M' + x1 + ' ' + y1 + 'C' + mx + ' ' + y1 + ' ' + mx + ' ' + y2 + ' ' + x2 + ' ' + y2]); });
+  }
+  svg.setAttribute('width', el.scrollWidth); svg.setAttribute('height', el.scrollHeight);
+  svg.innerHTML = P.sort((p, q) => p[0] - q[0]).map(([hot, dd]) => '<path' + (hot ? ' class="hot"' : '') + ' d="' + dd + '"/>').join('');
+}
+const treeRO = new ResizeObserver(() => treeLinks()); treeRO.observe($('tree'));
+// Open the branch a looked-up place sits in (names as the lookup found them; a level not found stops there).
+async function openBranch(names){
+  if (!troot) await treeReady;
+  let n = troot, p = [troot];
+  for (const nm of names){ if (!nm || !n.kids) break; const k = n.kids.find(x => x.name === nm); if (!k) break; p.push(k); n = k; }
+  tpath = p; drawTree(true);
+}
+const treeReady = buildTree();
 
 /* ---------- finding a place ---------- */
 document.querySelectorAll('.tries .chip').forEach(b => b.addEventListener('click', () => {
