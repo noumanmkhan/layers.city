@@ -23,7 +23,7 @@ rows = list(csv.DictReader(open(os.path.join(HERE, 'raw', 'revenue_villages.csv'
 mandals = json.load(open(os.path.join(OUT, 'mandals.geojson'), encoding='utf-8'))['features']
 hyd_m = {norm(f['properties']['name']): f['properties']['name'] for f in mandals if f['properties']['district'] == 'Hyderabad'}
 ALIAS = {'tirumalgiri': 'Tirumalagiri', 'asifnagar': 'Asif Nagar'}
-colloquial, hyd = {}, {}
+colloquial, hyd, hyd_codes = {}, {}, {}
 for r in rows:
     code = r['LGD village code']
     if r['Colloquial / local name'] and r['Colloquial name source'].startswith('Claude') and code:
@@ -33,7 +33,25 @@ for r in rows:
         if not m: sys.exit('lookup: no map mandal for %r' % r['Mandal (sub-district)'])
         name = re.sub(r'\s*\((Ct|Og)\)$', '', r['Village']).strip()
         if name not in hyd.setdefault(m, []): hyd[m].append(name)
-json.dump({'colloquial': colloquial, 'hydVillages': hyd}, open(os.path.join(OUT, 'names.json'), 'w', encoding='utf-8'),
+        if code: hyd_codes[code] = [name, m]
+# Area names people search for that aren't revenue units (Banjara Hills, Kondapur's colonies): OpenStreetMap's suburbs,
+# neighbourhoods, localities and towns inside the four districts, for the tree's search. Villages and hamlets are left
+# out: the revenue villages cover those.
+from shapely.geometry import shape, Point
+from shapely.ops import unary_union
+from shapely.prepared import prep
+area = prep(unary_union([shape(f['geometry']) for f in mandals]).buffer(0.002))
+places, seen = [], set()
+for e in json.load(open(os.path.join(HERE, 'raw', 'osm_places.json'), encoding='utf-8'))['elements']:
+    t = e.get('tags', {}); n = (t.get('name:en') or t.get('name') or '').strip()
+    if t.get('place') not in ('suburb', 'neighbourhood', 'locality', 'town', 'quarter') or not n or 'lon' not in e: continue
+    k = (n.lower(), round(e['lon'], 2), round(e['lat'], 2))
+    if k in seen or not area.contains(Point(e['lon'], e['lat'])): continue
+    seen.add(k); places.append([n, round(e['lon'], 5), round(e['lat'], 5)])
+places.sort()
+json.dump(places, open(os.path.join(OUT, 'places.json'), 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False)
+print('lookup: %d area names for the tree search' % len(places))
+json.dump({'colloquial': colloquial, 'hydVillages': hyd, 'hydCodes': hyd_codes}, open(os.path.join(OUT, 'names.json'), 'w', encoding='utf-8'),
           separators=(',', ':'), ensure_ascii=False)
 
 sys.path.insert(0, os.path.join(ROOT, 'engine'))

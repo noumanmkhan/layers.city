@@ -73,6 +73,17 @@ h3{margin:18px 0 6px;font-size:12px;font-weight:500;letter-spacing:.1em;text-tra
 .credits{color:var(--muted);font-size:12.5px;max-width:760px;margin-top:26px}
 .browse{margin-top:40px}
 .browse .lede{margin:6px 0 14px}
+.tsearch{position:relative;max-width:560px;margin-bottom:10px}
+.tsearch input{width:100%;border:1px solid var(--rule);background:var(--card);border-radius:12px;padding:8px 14px;min-height:44px;font-size:16px}
+.tlist{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:5;list-style:none;margin:0;padding:6px;background:var(--card);border:1px solid var(--rule);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.12);max-height:360px;overflow-y:auto}
+.tlist li{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:8px 10px;border-radius:8px;cursor:pointer}
+.tlist li[aria-selected="true"],.tlist li:hover{background:color-mix(in srgb,var(--accent) 10%,var(--card))}
+.tlist li b{font-weight:500}
+.tlist li span{color:var(--muted);font-size:12.5px;text-align:right}
+.tlist li.none{cursor:default;color:var(--muted)}
+.tmsg{max-width:760px;margin:0 0 12px;padding:10px 14px;border-left:3px solid var(--accent);background:var(--card);border-radius:0 10px 10px 0;font-size:14.5px}
+.tmsg p{margin:0}.tmsg p+p{margin-top:6px}
+.tmsg .lk{border:0;background:none;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer;font:inherit}
 .treewrap{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:16px;overflow-x:auto;scroll-snap-type:x proximity}
 .tree{position:relative;display:flex;gap:56px;align-items:flex-start;width:max-content}
 .tree svg{position:absolute;inset:0;pointer-events:none;overflow:visible}
@@ -177,6 +188,12 @@ h3{margin:18px 0 6px;font-size:12px;font-weight:500;letter-spacing:.1em;text-tra
     <section class="browse" aria-labelledby="browse-h">
       <h2 id="browse-h">Browse the whole tree</h2>
       <p class="lede">Every district, revenue division, mandal and revenue village, from the region down. Pick one to open the next level; looking up a place above opens its branch.</p>
+      <div class="tsearch">
+        <label class="sr" for="tq">Find a district, division, mandal, village or area</label>
+        <input id="tq" type="search" placeholder="Type a name, like Gachibowli or Banjara Hills" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="tlist" aria-expanded="false">
+        <ul id="tlist" class="tlist" role="listbox" hidden></ul>
+      </div>
+      <div id="tmsg" class="tmsg" aria-live="polite" hidden></div>
       <div class="treewrap" id="treewrap"><div class="tree" id="tree"></div></div>
     </section>
     <p class="credits">District and mandal lines: the Government of Telangana, via © OpenStreetMap contributors (ODbL). Revenue villages: the Telangana Remote Sensing Applications Centre's Bhunaksha cadastral map (2022), via DataMeet; village codes and names: the Local Government Directory. Revenue divisions: the district collectorates. PIN codes: Department of Posts via OpenCity (2025). Search, the map and addresses: Google, which receives what you search and the spot you pick (to name its address). Layers.City keeps nothing: the lookup runs in your browser.</p>
@@ -189,7 +206,7 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&': '&amp
 /* ---------- the shapes: the map's own published files ---------- */
 const FILES = {mandals: 'mandals.geojson', divisions: '../data/divisions.geojson', villages: '../data/villages.geojson',
   pins: '../data/pincodes.geojson', knownas: '../data/knownas.geojson', landmarks: '../data/landmarks.geojson',
-  biz: '../data/bizparks.geojson', names: 'names.json'};
+  biz: '../data/bizparks.geojson', names: 'names.json', places: 'places.json'};
 const bboxOf = g => { let a = [180, 90, -180, -90]; const walk = c => { if (typeof c[0] === 'number'){ a = [Math.min(a[0], c[0]), Math.min(a[1], c[1]), Math.max(a[2], c[0]), Math.max(a[3], c[1])]; } else c.forEach(walk); }; walk(g.coordinates); return a; };
 const data = Promise.all(Object.entries(FILES).map(([k, f]) => fetch(f).then(r => r.json()).then(d => [k, d]))).then(Object.fromEntries).then(d => {
   ['mandals', 'divisions', 'villages', 'pins'].forEach(k => d[k].features.forEach(f => { f.bb = bboxOf(f.geometry); }));
@@ -311,6 +328,104 @@ async function openBranch(names){
   tpath = p; drawTree(true);
 }
 const treeReady = buildTree();
+
+/* ---------- finding a name in the tree ----------
+   Revenue units first, the deepest first when names tie (a village over a mandal of the same name). Names that aren't
+   revenue units come from the checked colloquial names (a village "also called" it) and OpenStreetMap's area names
+   (places.json, known-as names, landmarks): they open the branch their point falls in. */
+const KIND = {District: 'District', Division: 'Revenue division', Mandal: 'Mandal', Village: 'Revenue village'};
+const RANK = {Village: 0, Mandal: 1, Division: 2, District: 3, term: 4};
+const LEVEL_WORD = ['district', 'division', 'mandal', 'revenue village'];
+let SIDX = null;
+async function searchIndex(){
+  if (SIDX) return SIDX;
+  await treeReady; const d = await data, units = [], terms = new Map();
+  const kinds = ['District', 'Division', 'Mandal', 'Village'];
+  const city = new Set(d.mandals.features.filter(f => f.properties.city).map(f => f.properties.district + '|' + f.properties.name));
+  const walk = (n, path, depth) => (n.kids || []).forEach(k => { const p = path.concat([k]); units.push({name: k.name, key: loose(k.name), kind: kinds[depth], path: p, out: depth >= 2 && !city.has(p[1].name + '|' + p[3].name)}); walk(k, p, depth + 1); });
+  walk(troot, [troot], 0);
+  const term = name => { const key = loose(name); if (key.length < 3) return null; if (!terms.has(key)) terms.set(key, {name, key, kind: 'term', aka: []}); return terms.get(key); };
+  const addPt = (name, at, what) => { const e = term(name); if (e && !e.at){ e.at = at; e.what = what; } };
+  const nodeAt = names => { let n = troot, p = [troot]; for (const nm of names){ const k = (n.kids || []).find(x => x.name === nm); if (!k) return null; p.push(k); n = k; } return p; };
+  const byCode = {}; d.villages.features.forEach(f => { const q = f.properties; if (q.lgd && !byCode[q.lgd]) byCode[q.lgd] = [q.district, q.division, q.mandal, q.name]; });
+  const hydDiv = m => ((d.mandals.features.find(f => f.properties.name === m && f.properties.district === 'Hyderabad') || {}).properties || {}).division;
+  Object.entries(d.names.colloquial).forEach(([code, text]) => {
+    const hc = d.names.hydCodes[code], names = byCode[code] || (hc && ['Hyderabad', hydDiv(hc[1]), hc[1], hc[0]]);
+    const path = names && nodeAt(names); if (!path) return;
+    text.split(/[,|/()]|\s&\s/).map(t => t.trim()).filter(t => t && !/^(parts?|edge|belt|hub|core|area)$/i.test(t)).forEach(t => {
+      const e = term(t.replace(/\s+(belt|hub|edge|area|core)$/i, '')); if (e && loose(e.name) !== loose(path[path.length - 1].name) && !e.aka.includes(path)) e.aka.push(path); });
+  });
+  d.knownas.features.forEach(f => addPt(f.properties.name, f.geometry.coordinates, 'Known-as name'));
+  d.landmarks.features.concat(d.biz.features).forEach(f => addPt(f.properties.name, f.geometry.coordinates, 'Landmark'));
+  d.places.forEach(([n, x, y]) => addPt(n, [x, y], 'Area name'));
+  // An area name that is also a revenue unit's name is that unit: the tree already has it.
+  const unitKeys = new Set(units.map(u => u.key));
+  SIDX = units.concat([...terms.values()].filter(t => !unitKeys.has(t.key) && (t.at || t.aka.length)));
+  return SIDX;
+}
+async function findNames(q){
+  const k = loose(q); if (k.length < 2) return [];
+  const idx = await searchIndex(), out = [];
+  idx.forEach(e => { const i = e.key.indexOf(k); if (i < 0) return;
+    const sc = e.key === k ? 0 : i === 0 ? 1 : 2; out.push([sc, RANK[e.kind], e.out ? 1 : 0, e.key.length, e]); });
+  // best match first; ties: the deeper revenue unit, then one in the city (inside the ORR), then the shorter name
+  return out.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2] || a[3] - b[3]).slice(0, 8).map(a => a[4]);
+}
+const pathText = p => p.slice(1, -1).map(n => n.name).reverse().join(', ');
+const andList = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+const withLevels = p => p.slice(1, -1).map((n, i) => n.name + ' ' + LEVEL_WORD[i]).reverse().join(', ');
+function describe(e){
+  if (e.kind !== 'term') return [KIND[e.kind], pathText(e.path)];
+  return [e.at ? e.what : 'Also called', e.aka.length ? 'also ' + andList(e.aka.map(p => p[p.length - 1].name)) : ''];
+}
+async function chooseName(e, typed){
+  const msg = $('tmsg'); let html = '';
+  if (e.kind !== 'term'){
+    tpath = e.path; drawTree(true);
+    const up = withLevels(e.path);
+    html = '<p><b>' + esc(e.name) + '</b> is a ' + KIND[e.kind].toLowerCase() + (up ? ' in ' + esc(up) : '') + '.</p>';
+  } else {
+    const d = await data; let path = null, where = '';
+    if (e.at){
+      const [x, y] = e.at, m = hit(d.mandals, x, y), v = hit(d.villages, x, y);
+      if (m){ const p = m.properties; path = [troot]; let n = troot;
+        for (const nm of [p.district, p.division, p.name, v && v.properties.name]){ const k = nm && (n.kids || []).find(z => z.name === nm); if (!k) break; path.push(k); n = k; }
+        where = 'Its centre on OpenStreetMap falls in ' + (v ? esc(v.properties.name) + ' revenue village, ' : '') + esc(p.name) + ' mandal, ' + esc(p.division) + ' division, ' + esc(p.district) + ' district' +
+          (!v && p.district === 'Hyderabad' ? ', where villages aren’t mapped yet' : '') + '.'; }
+    }
+    if (!path && e.aka.length) path = e.aka[0];
+    if (path){ tpath = path; drawTree(true); }
+    html = '<p><b>' + esc(e.name) + '</b> isn’t a revenue district, division, mandal or village: ' + (e.what === 'Landmark' ? 'it’s a landmark. ' : 'it’s a name people use for an area. ') + where + '</p>' +
+      (e.aka.length ? '<p>The checked names list it as another name for ' + andList(e.aka.map((p, i) => '<button class="lk" type="button" data-aka="' + i + '">' + esc(p[p.length - 1].name) + '</button>')) + ' revenue village' + (e.aka.length > 1 ? 's' : '') + '.</p>' : '') +
+      (e.at ? '<p><button class="lk" type="button" data-pin="1">Look it up on the map</button></p>' : '');
+  }
+  msg.innerHTML = html; msg.hidden = false;
+  msg.querySelectorAll('[data-aka]').forEach(b => b.addEventListener('click', () => { tpath = e.aka[+b.dataset.aka]; drawTree(true); }));
+  const pb = msg.querySelector('[data-pin]'); if (pb) pb.addEventListener('click', () => { pick(e.at[1], e.at[0], {name: e.name}); $('card').scrollIntoView({behavior: 'smooth', block: 'start'}); });
+}
+{
+  const inp = $('tq'), list = $('tlist'); let res = [], sel = 0, timer = null;
+  const close = () => { list.hidden = true; inp.setAttribute('aria-expanded', 'false'); };
+  const show = () => {
+    if (!inp.value.trim()){ close(); return; }
+    list.innerHTML = res.length ? res.map((e, i) => { const [k, w] = describe(e); return '<li role="option" id="to' + i + '" aria-selected="' + (i === sel) + '" data-i="' + i + '"><b>' + esc(e.name) + '</b><span>' + esc(k) + (w ? ' · ' + esc(w) : '') + '</span></li>'; }).join('')
+      : '<li class="none">No district, mandal, village or area by that name. Try the Google search above.</li>';
+    list.hidden = false; inp.setAttribute('aria-expanded', 'true');
+    if (res.length) inp.setAttribute('aria-activedescendant', 'to' + sel); else inp.removeAttribute('aria-activedescendant');
+    list.querySelectorAll('li[data-i]').forEach(li => li.addEventListener('mousedown', ev => { ev.preventDefault(); const e = res[+li.dataset.i]; inp.value = e.name; close(); chooseName(e); }));
+  };
+  inp.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(async () => {
+    res = await findNames(inp.value); sel = 0; show();
+    if (!res.length) $('tmsg').hidden = true;
+    if (res.length && loose(inp.value).length >= 3) chooseName(res[0]);   // the tree follows the best match as you type
+  }, 160); });
+  inp.addEventListener('keydown', ev => {
+    if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp'){ if (!res.length) return; ev.preventDefault(); sel = (sel + (ev.key === 'ArrowDown' ? 1 : res.length - 1)) % res.length; show(); chooseName(res[sel]); }
+    else if (ev.key === 'Enter'){ ev.preventDefault(); if (res[sel]){ inp.value = res[sel].name; chooseName(res[sel]); } close(); }
+    else if (ev.key === 'Escape') close();
+  });
+  inp.addEventListener('blur', () => setTimeout(close, 120));
+}
 
 /* ---------- finding a place ---------- */
 document.querySelectorAll('.tries .chip').forEach(b => b.addEventListener('click', () => {

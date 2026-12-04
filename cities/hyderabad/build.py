@@ -214,7 +214,7 @@ for d in DISTRICTS:
         divf.append(feat(g, {'name': v, 'district': d, 'mandals': len(gs), 'lp': label_pt(g)}))
 dump('divisions', divf)
 # Every mandal of the four districts, whole (the map's own files cut them at the city line), for the lookup page.
-dump('all_mandals', [feat(polys(m['g']), {'name': m['name'], 'district': m['district'], 'division': MDIV[(m['district'], m['name'])]}) for m in mandals])
+dump('all_mandals', [feat(polys(m['g']), {'name': m['name'], 'district': m['district'], 'division': MDIV[(m['district'], m['name'])], 'city': m in core}) for m in mandals])
 print('revenue divisions', len(divf))
 
 # ---------- Revenue villages (Telangana's Bhunaksha cadastral map, 2022, via fetch_villages.py) ----------
@@ -239,7 +239,7 @@ for f in load('villages.geojson')['features']:
     top = max(pieces, key=lambda a: a[0])
     if norm(top[1]['name'])[:5] != norm(p['mandal2022'])[:5]: moved[(p['mandal2022'], top[1]['name'])] += 1
     for share, m, x in pieces:
-        pr = {'name': p['name'], 'mandal': m['name'], 'district': m['district'], 'division': MDIV[(m['district'], m['name'])], 'lgd': p['lgd']}
+        pr = {'name': re.sub(r'\s*\((Og|Ct)\)$', '', p['name']), 'mandal': m['name'], 'district': m['district'], 'division': MDIV[(m['district'], m['name'])], 'lgd': p['lgd']}
         if share >= 0.3 or (share, m) == top[:2]: pr['lp'] = label_pt(x)
         vill.append(feat(x, pr))
 vill.sort(key=lambda f: (DISTRICTS.index(f['properties']['district']), f['properties']['mandal'], f['properties']['name']))
