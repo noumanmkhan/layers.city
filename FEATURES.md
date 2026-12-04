@@ -362,7 +362,7 @@ opens its branch, and a mapped village drops its pin. Its search box expands the
 a tie, then one inside the ORR); a name that isn't a revenue unit (Banjara Hills, HITEC City) opens the branch its
 OpenStreetMap point falls in and names the villages the checked colloquial names give for it (`lookup/places.json`:
 OSM suburbs, neighbourhoods and localities). "Look up a house number" (December 5) reads an old-city number
-(ward-block-house, 10-2-9/20) and finds the stretch of its block in GHMC's 2023 lists of polling stations, which name a
+(ward-block-house, 11-6-841) and finds the stretch of its block in GHMC's 2023 lists of polling stations, which name a
 locality for each stretch (`fetch_house_numbers.py` → `raw/house_numbers.json` → `lookup/house_numbers.json`); the locality,
 placed on an OSM area name, a known-as name, a 2022 ward or Nominatim inside its constituency (else at its block's nearest
 placed stretch), gives the district, division and mandal, all marked approximate. Secunderabad numbers its houses

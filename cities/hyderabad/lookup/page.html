@@ -199,15 +199,14 @@ h3{margin:18px 0 6px;font-size:12px;font-weight:500;letter-spacing:.1em;text-tra
       <p class="lede">{{hnoLede}}</p>
       <form id="hform" class="hform">
         <label class="sr" for="hn">House number</label>
-        <input id="hn" autocomplete="off" spellcheck="false" placeholder="House number, like 10-2-9/20">
+        <input id="hn" autocomplete="off" spellcheck="false" placeholder="House number, like 11-6-841">
         <label class="sr" for="hpin">PIN code (only if asked)</label>
         <input id="hpin" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="PIN code (if asked)">
         <button class="btn primary" type="submit">Find it</button>
       </form>
       <p class="tries">
-        <button class="chip" type="button" data-hn="10-2-9/20">10-2-9/20</button>
-        <button class="chip" type="button" data-hn="11-4-651">11-4-651</button>
-        <button class="chip" type="button" data-hn="9-4-135/D/5">9-4-135/D/5</button>
+        <button class="chip" type="button" data-hn="11-6-841">FTCCI Federation House · 11-6-841</button>
+        <button class="chip" type="button" data-hn="4-1-999">Taj Mahal Hotel, Abids · 4-1-999</button>
       </p>
       <div id="hres" class="card hres" aria-live="polite" hidden></div>
       <div class="gaps"><h3>{{hnoGapsTitle}}</h3><ul>{{hnoGaps}}</ul><p>{{hnoSource}}</p></div>
@@ -492,7 +491,7 @@ async function findHno(onlyAc){
   const out = $('hres'), raw = $('hn').value, pin = $('hpin').value.replace(/\D/g, '');
   out.hidden = false;
   const n = parseHno(raw);
-  if (!n){ out.innerHTML = '<p class="note">That doesn’t look like an old-city house number. They run ward–block–house, like <span class="mono">10-2-9/20</span> or <span class="mono">9-4-135/D/5</span>.</p>'; return; }
+  if (!n){ out.innerHTML = '<p class="note">That doesn’t look like an old-city house number. They run ward–block–house, like <span class="mono">11-6-841</span> or <span class="mono">4-1-999</span>.</p>'; return; }
   try { history.replaceState(null, '', '#hno=' + encodeURIComponent(n.text) + (pin ? '&pin=' + pin : '')); } catch (e) {}
   const [d, g] = await Promise.all([hnData(), data]);
   const rows = d.blocks[n.block] || [], L = d.localities, AC = c => d.constituencies[c];

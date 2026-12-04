@@ -1,8 +1,8 @@
 """House-number ranges by locality, from GHMC's lists of polling stations (Annexure-IV, 2nd Special Summary Revision 2023).
 
 Each assembly constituency's list gives, for every polling station, its locality and the range of house numbers it covers
-("10-2-1 to 10-2-8"). Hyderabad's old municipal numbers are ward-block-house (10-2-9/20: ward 10, block 2, house 9, sub-number
-20), so the lists say which locality each stretch of a block is in. The lookup page (lookup.py) publishes them.
+("4-1-897 to 4-1-1063"). Hyderabad's old municipal numbers are ward-block-house (11-6-841: ward 11, block 6, house 841; a
+number after a slash is a sub-number), so the lists say which locality each stretch of a block is in. The lookup page (lookup.py) publishes them.
 
 Run by hand (ghmc.gov.in answers from a home connection; untested from GitHub Actions), with pdfplumber installed:
     python3 cities/hyderabad/fetch_house_numbers.py [--osm]   (--osm: fetch the area names again)
@@ -44,7 +44,7 @@ def numbers(cell):
 
 
 def locality(cell, building):
-    """The locality column wraps long names mid-word ("MALLEPALL\nY"): join a line to the next when the next starts with a
+    """The locality column wraps long names mid-word ("RAMGOPALPE\nT"): join a line to the next when the next starts with a
     fragment of one or two letters, or when the joined word is a word of the building's address."""
     lines = [l.strip() for l in (cell or '').split('\n') if l.strip()]
     out = lines[:1]
