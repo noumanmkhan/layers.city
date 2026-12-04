@@ -1,7 +1,107 @@
 {
-"fetched": "2026-12-02T22:42",
+"fetched": "2026-12-04T00:08",
 "source": "https://secure.toronto.ca/opendata/cart/road_restrictions/v3?format=json",
 "permits": [
+{
+"id": "Tor-RD042026-885-1",
+"street": "Danforth Ave",
+"extent": "Danforth Ave 34 m East of Ln E Pape S Danforth to Pape Ave",
+"kind": "narrowed",
+"both": true,
+"start": "2026-07-01T00:00",
+"end": "2026-12-31T23:59",
+"hours": "24h",
+"days": "daily",
+"who": "GREEN INFRASTRUCTURE PARTNERS INC.",
+"desc": "This is a very short duration closure for taking reading of instruments at the road.",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.34396,
+43.67913
+],
+[
+-79.34437,
+43.67905
+],
+[
+-79.34437,
+43.67905
+],
+[
+-79.34484,
+43.67895
+]
+]
+},
+{
+"id": "Tor-RD042026-885-3",
+"street": "Gertrude Pl",
+"extent": "Gertrude Pl at Pape Ave to 25 m West of Muriel Ave",
+"kind": "narrowed",
+"both": true,
+"start": "2026-07-01T00:00",
+"end": "2026-12-31T23:59",
+"hours": "24h",
+"days": "daily",
+"who": "GREEN INFRASTRUCTURE PARTNERS INC.",
+"desc": "This is a very short duration closure for taking reading of instruments at the road.",
+"roadClass": "Local Road",
+"coords": [
+[
+-79.34543,
+43.68044
+],
+[
+-79.3449,
+43.68054
+]
+]
+},
+{
+"id": "Tor-RD042026-885-2",
+"street": "Pape Ave",
+"extent": "Pape Ave from Danforth Ave to Gertrude Pl",
+"kind": "narrowed",
+"both": true,
+"start": "2026-07-01T00:00",
+"end": "2026-12-31T23:59",
+"hours": "24h",
+"days": "daily",
+"who": "GREEN INFRASTRUCTURE PARTNERS INC.",
+"desc": "This is a very short duration closure for taking reading of instruments at the road.",
+"roadClass": "Minor Arterial Road",
+"coords": [
+[
+-79.34484,
+43.67895
+],
+[
+-79.34502,
+43.67937
+],
+[
+-79.34503,
+43.67938
+],
+[
+-79.34503,
+43.67938
+],
+[
+-79.34516,
+43.67968
+],
+[
+-79.34516,
+43.67968
+],
+[
+-79.34543,
+43.68044
+]
+]
+},
 {
 "id": "Tor-RD042026-1539-1",
 "street": "Yonge St",
@@ -27,26 +127,146 @@
 ]
 },
 {
-"id": "Tor-RD042026-1539-2",
-"street": "Albert St",
-"extent": "Albert St 15 m East of Bay St to 20 m West of James St",
+"id": "Tor-RD042026-1554",
+"street": "Pape Ave",
+"extent": "Pape Ave 48 m North of Cosburn Ave to 32 m South of Gamble Ave",
 "kind": "narrowed",
 "both": false,
-"start": "2026-12-02T22:00",
+"start": "2026-12-03T21:00",
 "end": "2026-12-04T05:00",
-"hours": "24h",
+"hours": "21:00\u201305:00",
 "days": "daily",
-"who": "Ontario Transit Group",
-"desc": "Queen Station base slab concrete pour: Continuous pour beginning Thursday, December 3, at 3:00am. Traffic control to be installed on site Tuesday evening evening (December 2) at approximately 10:00pm, and removed from the road on Thursday (December 4) sometime the following morning, before peak hours.",
+"who": "GIP Construction Engineering (GCE)",
+"desc": "Automation of Previously Installed Geotechnical Monitoring Points",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.34897,
+43.68985
+],
+[
+-79.34907,
+43.69012
+]
+]
+},
+{
+"id": "Tor-RD042026-1551-2",
+"street": "Gowan Ave",
+"extent": "Gowan Ave at Ln W Pape S Cosburn to 11 m West of Pape Ave",
+"kind": "narrowed",
+"both": false,
+"start": "2026-12-03T21:00",
+"end": "2026-12-04T05:00",
+"hours": "21:00\u201305:00",
+"days": "daily",
+"who": "GIP Construction Engineering (GCE)",
+"desc": "Automation of Geotechnical Monitoring Points.",
 "roadClass": "Local Road",
 "coords": [
 [
--79.38246,
-43.65301
+-79.34905,
+43.68834
 ],
 [
--79.38142,
-43.65323
+-79.3486,
+43.68843
+]
+]
+},
+{
+"id": "Tor-RD042026-1552",
+"street": "Pape Ave",
+"extent": "Pape Ave 44 m South of Gowan Ave to Gowan Ave",
+"kind": "narrowed",
+"both": false,
+"start": "2026-12-03T21:00",
+"end": "2026-12-04T05:00",
+"hours": "21:00\u201305:00",
+"days": "daily",
+"who": "GIP Construction Engineering (GCE)",
+"desc": "Automation of Previously Installed Geotechnical Monitoring Points.",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.34832,
+43.68808
+],
+[
+-79.34847,
+43.68846
+]
+]
+},
+{
+"id": "Tor-RD042026-1553-2",
+"street": "Gamble Ave",
+"extent": "Gamble Ave 36 m West of Pape Ave to 12 m West of Pape Ave",
+"kind": "narrowed",
+"both": false,
+"start": "2026-12-03T21:00",
+"end": "2026-12-04T05:00",
+"hours": "21:00\u201305:00",
+"days": "daily",
+"who": "GIP Construction Engineering (GCE)",
+"desc": "Automation of Previously Installed Geotechnical Monitoring Points",
+"roadClass": "Local Road",
+"coords": [
+[
+-79.3496,
+43.69032
+],
+[
+-79.34931,
+43.69037
+]
+]
+},
+{
+"id": "Tor-RD042026-1553-1",
+"street": "Gamble Ave",
+"extent": "Gamble Ave 39 m West of Pape Ave to 11 m West of Pape Ave",
+"kind": "narrowed",
+"both": false,
+"start": "2026-12-03T21:00",
+"end": "2026-12-04T05:00",
+"hours": "21:00\u201305:00",
+"days": "daily",
+"who": "GIP Construction Engineering (GCE)",
+"desc": "Automation of Previously Installed Geotechnical Monitoring Points",
+"roadClass": "Local Road",
+"coords": [
+[
+-79.34964,
+43.69031
+],
+[
+-79.3493,
+43.69038
+]
+]
+},
+{
+"id": "Tor-RD042026-1551-1",
+"street": "Gowan Ave",
+"extent": "Gowan Ave at Ln W Pape S Cosburn to 10 m West of Pape Ave",
+"kind": "narrowed",
+"both": false,
+"start": "2026-12-03T21:00",
+"end": "2026-12-04T05:00",
+"hours": "21:00\u201305:00",
+"days": "daily",
+"who": "GIP Construction Engineering (GCE)",
+"desc": "Automation of Geotechnical Monitoring Points.",
+"roadClass": "Local Road",
+"coords": [
+[
+-79.34905,
+43.68834
+],
+[
+-79.34859,
+43.68843
 ]
 ]
 },
@@ -159,30 +379,6 @@
 ]
 },
 {
-"id": "Tor-RD042026-1541",
-"street": "Eglinton Ave W",
-"extent": "Eglinton Ave W 38 m West of Ww 1 E Kipling S Dryden to Kipling Ave",
-"kind": "narrowed",
-"both": false,
-"start": "2026-12-02T09:00",
-"end": "2026-12-03T16:00",
-"hours": "09:00\u201316:00",
-"days": "daily",
-"who": "West End Connectors",
-"desc": "https://www.metrolinx.com/en/projects-and-programs/eglinton-crosstown-west-extension",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.55033,
-43.67732
-],
-[
--79.55089,
-43.67718
-]
-]
-},
-{
 "id": "Tor-RD042026-1478",
 "street": "Old Weston Rd",
 "extent": "Old Weston Rd from Ln N Davenport E Old Weston to Davenport Rd",
@@ -247,6 +443,118 @@
 [
 -79.39638,
 43.64877
+]
+]
+},
+{
+"id": "Tor-RD042026-1557",
+"street": "McCowan Rd",
+"extent": "McCowan Rd 65 m North of Meldazy Dr to 78 m South of Meldazy Dr",
+"kind": "narrowed",
+"both": false,
+"start": "2026-12-07T09:00",
+"end": "2026-12-08T04:00",
+"hours": "09:00\u201304:00",
+"days": "daily",
+"who": "Scarborough Transit Connect",
+"desc": "Fire Hydrant Relocation",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.24783,
+43.76254
+],
+[
+-79.24794,
+43.7628
+]
+]
+},
+{
+"id": "Tor-RD042026-1555",
+"street": "Pat Moore Dr",
+"extent": "Pat Moore Dr 57 m East of end of road to 110 m East of end of road",
+"kind": "closed",
+"both": true,
+"start": "2026-12-04T07:00",
+"end": "2026-12-11T17:00",
+"hours": "24h",
+"days": "daily",
+"who": "Trillium Guideway Partners",
+"desc": "Ontario Line Elevated Guideway and Stations: The scope of work for the contract includes: three kilometres of an elevated guideway; five elevated stations (Riverside-Leslieville, Gerrard, Thorncliffe Park, Flemington Park, Science Centre); and two emergency egress buildings. Additionally, there are interfaces with the Maintenance and Storage Facility; Eglinton Crosstown LRT Line 5; and other sections/contracts of the Ontario Line project.",
+"roadClass": "Local Road",
+"coords": [
+[
+-79.3491,
+43.70837
+],
+[
+-79.34847,
+43.70848
+]
+]
+},
+{
+"id": "Tor-RD042026-1556",
+"street": "Millwood Rd",
+"extent": "Millwood Rd 14 m West of Overlea Blvd to 37 m East of Hepc",
+"kind": "narrowed",
+"both": false,
+"start": "2026-12-07T09:00",
+"end": "2026-12-07T15:00",
+"hours": "09:00\u201315:00",
+"days": "daily",
+"who": "Trillium Guideway Partners",
+"desc": "Ontario Line Elevated Guideway and Stations: The scope of work for the contract includes: three kilometres of an elevated guideway; five elevated stations (Riverside-Leslieville, Gerrard, Thorncliffe Park, Flemington Park, Science Centre); and two emergency egress buildings. Additionally, there are interfaces with the Maintenance and Storage Facility; Eglinton Crosstown LRT Line 5; and other sections/contracts of the Ontario Line project.",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.353,
+43.70196
+],
+[
+-79.35315,
+43.702
+],
+[
+-79.35337,
+43.70204
+],
+[
+-79.35364,
+43.70206
+],
+[
+-79.35398,
+43.70206
+],
+[
+-79.35417,
+43.70205
+]
+]
+},
+{
+"id": "Tor-RD042026-1539-2",
+"street": "Albert St",
+"extent": "Albert St 15 m East of Bay St to 20 m West of James St",
+"kind": "narrowed",
+"both": false,
+"start": "2026-12-02T22:00",
+"end": "2026-12-04T05:00",
+"hours": "24h",
+"days": "daily",
+"who": "Ontario Transit Group",
+"desc": "Queen Station base slab concrete pour: Continuous pour beginning Thursday, December 3, at 3:00am. Traffic control to be installed on site Tuesday evening evening (December 2) at approximately 10:00pm, and removed from the road on Thursday (December 4) sometime the following morning, before peak hours.",
+"roadClass": "Local Road",
+"coords": [
+[
+-79.38246,
+43.65301
+],
+[
+-79.38142,
+43.65323
 ]
 ]
 },
@@ -331,82 +639,6 @@
 [
 -79.33857,
 43.7206
-]
-]
-},
-{
-"id": "Tor-RD042026-1532-1",
-"street": "Don Mills Rd",
-"extent": "Don Mills Rd 55 m North of Kyle Lowry Rd to 22 m North of Kyle Lowry Rd",
-"kind": "narrowed",
-"both": false,
-"start": "2026-12-03T10:00",
-"end": "2026-12-03T14:00",
-"hours": "10:00\u201314:00",
-"days": "daily",
-"who": "Trillium Guideway Partners",
-"desc": "Ontario Line Elevated Guideway and Stations: The scope of work for the contract includes: three kilometres of an elevated guideway; five elevated stations (Riverside-Leslieville, Gerrard, Thorncliffe Park, Flemington Park, Science Centre); and two emergency egress buildings. Additionally, there are interfaces with the Maintenance and Storage Facility; Eglinton Crosstown LRT Line 5; and other sections/contracts of the Ontario Line project.",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.33937,
-43.72227
-],
-[
--79.33929,
-43.72199
-]
-]
-},
-{
-"id": "Tor-RD042026-1532-2",
-"street": "Don Mills Rd",
-"extent": "Don Mills Rd at Kyle Lowry Rd to 48 m South of Kyle Lowry Rd",
-"kind": "narrowed",
-"both": false,
-"start": "2026-12-03T10:00",
-"end": "2026-12-03T14:00",
-"hours": "10:00\u201314:00",
-"days": "daily",
-"who": "Trillium Guideway Partners",
-"desc": "Ontario Line Elevated Guideway and Stations: The scope of work for the contract includes: three kilometres of an elevated guideway; five elevated stations (Riverside-Leslieville, Gerrard, Thorncliffe Park, Flemington Park, Science Centre); and two emergency egress buildings. Additionally, there are interfaces with the Maintenance and Storage Facility; Eglinton Crosstown LRT Line 5; and other sections/contracts of the Ontario Line project.",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.33923,
-43.72179
-],
-[
--79.33912,
-43.72137
-]
-]
-},
-{
-"id": "Tor-RD042026-1533",
-"street": "Overlea Blvd",
-"extent": "Overlea Blvd 28 m Southwest of Leaside Park Dr to 62 m Southwest of Leaside Park Dr",
-"kind": "narrowed",
-"both": false,
-"start": "2026-12-03T10:00",
-"end": "2026-12-03T14:00",
-"hours": "10:00\u201314:00",
-"days": "daily",
-"who": "Trillium Guideway Partners",
-"desc": "Ontario Line Elevated Guideway and Stations: The scope of work for the contract includes: three kilometres of an elevated guideway; five elevated stations (Riverside-Leslieville, Gerrard, Thorncliffe Park, Flemington Park, Science Centre); and two emergency egress buildings. Additionally, there are interfaces with the Maintenance and Storage Facility; Eglinton Crosstown LRT Line 5; and other sections/contracts of the Ontario Line project.",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.35187,
-43.70307
-],
-[
--79.35196,
-43.70297
-],
-[
--79.35209,
-43.70282
 ]
 ]
 },
@@ -587,106 +819,6 @@
 ]
 },
 {
-"id": "Tor-RD042026-885-1",
-"street": "Danforth Ave",
-"extent": "Danforth Ave 34 m East of Ln E Pape S Danforth to Pape Ave",
-"kind": "narrowed",
-"both": true,
-"start": "2026-07-01T00:00",
-"end": "2026-12-31T23:59",
-"hours": "24h",
-"days": "daily",
-"who": "GREEN INFRASTRUCTURE PARTNERS INC.",
-"desc": "This is a very short duration closure for taking reading of instruments at the road.",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.34396,
-43.67913
-],
-[
--79.34437,
-43.67905
-],
-[
--79.34437,
-43.67905
-],
-[
--79.34484,
-43.67895
-]
-]
-},
-{
-"id": "Tor-RD042026-885-3",
-"street": "Gertrude Pl",
-"extent": "Gertrude Pl at Pape Ave to 25 m West of Muriel Ave",
-"kind": "narrowed",
-"both": true,
-"start": "2026-07-01T00:00",
-"end": "2026-12-31T23:59",
-"hours": "24h",
-"days": "daily",
-"who": "GREEN INFRASTRUCTURE PARTNERS INC.",
-"desc": "This is a very short duration closure for taking reading of instruments at the road.",
-"roadClass": "Local Road",
-"coords": [
-[
--79.34543,
-43.68044
-],
-[
--79.3449,
-43.68054
-]
-]
-},
-{
-"id": "Tor-RD042026-885-2",
-"street": "Pape Ave",
-"extent": "Pape Ave from Danforth Ave to Gertrude Pl",
-"kind": "narrowed",
-"both": true,
-"start": "2026-07-01T00:00",
-"end": "2026-12-31T23:59",
-"hours": "24h",
-"days": "daily",
-"who": "GREEN INFRASTRUCTURE PARTNERS INC.",
-"desc": "This is a very short duration closure for taking reading of instruments at the road.",
-"roadClass": "Minor Arterial Road",
-"coords": [
-[
--79.34484,
-43.67895
-],
-[
--79.34502,
-43.67937
-],
-[
--79.34503,
-43.67938
-],
-[
--79.34503,
-43.67938
-],
-[
--79.34516,
-43.67968
-],
-[
--79.34516,
-43.67968
-],
-[
--79.34543,
-43.68044
-]
-]
-},
-{
 "id": "Tor-RD042026-1543",
 "street": "Danforth Rd",
 "extent": "Danforth Rd at Savarin St to 25 m North of Thicketwood Dr",
@@ -743,30 +875,6 @@
 ]
 },
 {
-"id": "Tor-RD042026-1491-1",
-"street": "Carlaw Ave",
-"extent": "Carlaw Ave 34 m North of Gerrard St E to Gerrard St E",
-"kind": "narrowed",
-"both": false,
-"start": "2026-12-01T00:00",
-"end": "2026-12-24T23:59",
-"hours": "24h",
-"days": "daily",
-"who": "Trillium Guideway Partners",
-"desc": "Ontario Line Elevated Guideway and Stations: The scope of work for the contract includes: three kilometres of an elevated guideway; five elevated stations (Riverside-Leslieville, Gerrard, Thorncliffe Park, Flemington Park, Science Centre); and two emergency egress buildings. Additionally, there are interfaces with the Maintenance and Storage Facility; Eglinton Crosstown LRT Line 5; and other sections/contracts of the Ontario Line project.",
-"roadClass": "Minor Arterial Road",
-"coords": [
-[
--79.34288,
-43.66793
-],
-[
--79.34276,
-43.66763
-]
-]
-},
-{
 "id": "Tor-RD042026-1491-2",
 "street": "Carlaw Ave",
 "extent": "Carlaw Ave from Gerrard St E to C N R",
@@ -787,6 +895,30 @@
 [
 -79.34265,
 43.66734
+]
+]
+},
+{
+"id": "Tor-RD042026-1491-1",
+"street": "Carlaw Ave",
+"extent": "Carlaw Ave 34 m North of Gerrard St E to Gerrard St E",
+"kind": "narrowed",
+"both": false,
+"start": "2026-12-01T00:00",
+"end": "2026-12-24T23:59",
+"hours": "24h",
+"days": "daily",
+"who": "Trillium Guideway Partners",
+"desc": "Ontario Line Elevated Guideway and Stations: The scope of work for the contract includes: three kilometres of an elevated guideway; five elevated stations (Riverside-Leslieville, Gerrard, Thorncliffe Park, Flemington Park, Science Centre); and two emergency egress buildings. Additionally, there are interfaces with the Maintenance and Storage Facility; Eglinton Crosstown LRT Line 5; and other sections/contracts of the Ontario Line project.",
+"roadClass": "Minor Arterial Road",
+"coords": [
+[
+-79.34288,
+43.66793
+],
+[
+-79.34276,
+43.66763
 ]
 ]
 },
@@ -823,30 +955,6 @@
 [
 -79.25078,
 43.7701
-]
-]
-},
-{
-"id": "Tor-RD042026-1401",
-"street": "McCowan Rd",
-"extent": "McCowan Rd at Triton Rd to 39 m North of Triton Rd",
-"kind": "narrowed",
-"both": false,
-"start": "2026-10-30T07:00",
-"end": "2026-12-03T17:00",
-"hours": "24h",
-"days": "daily",
-"who": "Scarborough Transit Connect",
-"desc": "bypass plan for stage 3A",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.25259,
-43.77544
-],
-[
--79.25272,
-43.77577
 ]
 ]
 },
@@ -891,30 +999,6 @@
 ]
 },
 {
-"id": "Tor-RD042026-1502-2",
-"street": "Eglinton Ave W",
-"extent": "Eglinton Ave W at Kipling Ave to 64 m West of Kipling Ave",
-"kind": "narrowed",
-"both": false,
-"start": "2026-11-23T09:00",
-"end": "2027-01-08T16:00",
-"hours": "24h",
-"days": "daily",
-"who": "West End Connectors",
-"desc": "https://www.metrolinx.com/en/projects-and-programs/eglinton-crosstown-west-extension",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.55089,
-43.67718
-],
-[
--79.55165,
-43.677
-]
-]
-},
-{
 "id": "Tor-RD042026-1502-1",
 "street": "Kipling Ave",
 "extent": "Kipling Ave 25 m South of Dryden Way to Eglinton Ave W",
@@ -935,6 +1019,30 @@
 [
 -79.55089,
 43.67718
+]
+]
+},
+{
+"id": "Tor-RD042026-1502-2",
+"street": "Eglinton Ave W",
+"extent": "Eglinton Ave W at Kipling Ave to 64 m West of Kipling Ave",
+"kind": "narrowed",
+"both": false,
+"start": "2026-11-23T09:00",
+"end": "2027-01-08T16:00",
+"hours": "24h",
+"days": "daily",
+"who": "West End Connectors",
+"desc": "https://www.metrolinx.com/en/projects-and-programs/eglinton-crosstown-west-extension",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.55089,
+43.67718
+],
+[
+-79.55165,
+43.677
 ]
 ]
 },
@@ -1083,38 +1191,6 @@
 ]
 },
 {
-"id": "Tor-RD042026-1458-2",
-"street": "Gerrard St E",
-"extent": "Gerrard St E 7 m East of Carlaw Ave to 39 m East of C N R",
-"kind": "narrowed",
-"both": false,
-"start": "2026-11-03T00:00",
-"end": "2027-03-04T23:59",
-"hours": "24h",
-"days": "daily",
-"who": "Trillium Guideway Partners",
-"desc": "Ontario Line Elevated Guideway and Stations: The scope of work for the contract includes: three kilometres of an elevated guideway; five elevated stations (Riverside-Leslieville, Gerrard, Thorncliffe Park, Flemington Park, Science Centre); and two emergency egress buildings. Additionally, there are interfaces with the Maintenance and Storage Facility; Eglinton Crosstown LRT Line 5; and other sections/contracts of the Ontario Line project.",
-"roadClass": "Minor Arterial Road",
-"coords": [
-[
--79.34268,
-43.66765
-],
-[
--79.3423,
-43.66773
-],
-[
--79.3423,
-43.66773
-],
-[
--79.34184,
-43.66783
-]
-]
-},
-{
 "id": "Tor-RD042026-1458-1",
 "street": "Carlaw Ave",
 "extent": "Carlaw Ave 11 m South of Ln S Victor W Carlaw to 11 m North of Gerrard St E",
@@ -1147,26 +1223,34 @@
 ]
 },
 {
-"id": "Tor-RD042026-1445-2",
-"street": "Bain Ave",
-"extent": "Bain Ave 11 m East of Pape Ave to 45 m East of Pape Ave",
+"id": "Tor-RD042026-1458-2",
+"street": "Gerrard St E",
+"extent": "Gerrard St E 7 m East of Carlaw Ave to 39 m East of C N R",
 "kind": "narrowed",
 "both": false,
-"start": "2026-11-05T17:00",
-"end": "2026-12-31T23:59",
+"start": "2026-11-03T00:00",
+"end": "2027-03-04T23:59",
 "hours": "24h",
 "days": "daily",
-"who": "Pape North Connect",
-"desc": "PTUS - Pape North Connect",
-"roadClass": "Local Road",
+"who": "Trillium Guideway Partners",
+"desc": "Ontario Line Elevated Guideway and Stations: The scope of work for the contract includes: three kilometres of an elevated guideway; five elevated stations (Riverside-Leslieville, Gerrard, Thorncliffe Park, Flemington Park, Science Centre); and two emergency egress buildings. Additionally, there are interfaces with the Maintenance and Storage Facility; Eglinton Crosstown LRT Line 5; and other sections/contracts of the Ontario Line project.",
+"roadClass": "Minor Arterial Road",
 "coords": [
 [
--79.34227,
-43.67297
+-79.34268,
+43.66765
 ],
 [
--79.34188,
-43.67307
+-79.3423,
+43.66773
+],
+[
+-79.3423,
+43.66773
+],
+[
+-79.34184,
+43.66783
 ]
 ]
 },
@@ -1199,6 +1283,54 @@
 [
 -79.34212,
 43.67226
+]
+]
+},
+{
+"id": "Tor-RD042026-1445-2",
+"street": "Bain Ave",
+"extent": "Bain Ave 11 m East of Pape Ave to 45 m East of Pape Ave",
+"kind": "narrowed",
+"both": false,
+"start": "2026-11-05T17:00",
+"end": "2026-12-31T23:59",
+"hours": "24h",
+"days": "daily",
+"who": "Pape North Connect",
+"desc": "PTUS - Pape North Connect",
+"roadClass": "Local Road",
+"coords": [
+[
+-79.34227,
+43.67297
+],
+[
+-79.34188,
+43.67307
+]
+]
+},
+{
+"id": "Tor-RD042026-1455-1",
+"street": "Overlea Blvd",
+"extent": "Overlea Blvd 19 m Southwest of Thorncliffe Park Dr to 22 m Northeast of Leaside Park Dr",
+"kind": "narrowed",
+"both": false,
+"start": "2026-11-03T00:00",
+"end": "2027-04-23T23:59",
+"hours": "24h",
+"days": "daily",
+"who": "Trillium Guideway Partners",
+"desc": "Ontario Line Elevated Guideway and Stations: The scope of work for the contract includes: three kilometres of an elevated guideway; five elevated stations (Riverside-Leslieville, Gerrard, Thorncliffe Park, Flemington Park, Science Centre); and two emergency egress buildings. Additionally, there are interfaces with the Maintenance and Storage Facility; Eglinton Crosstown LRT Line 5; and other sections/contracts of the Ontario Line project.",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.34999,
+43.7049
+],
+[
+-79.3515,
+43.70344
 ]
 ]
 },
@@ -1243,30 +1375,6 @@
 [
 -79.35273,
 43.70207
-]
-]
-},
-{
-"id": "Tor-RD042026-1455-1",
-"street": "Overlea Blvd",
-"extent": "Overlea Blvd 19 m Southwest of Thorncliffe Park Dr to 22 m Northeast of Leaside Park Dr",
-"kind": "narrowed",
-"both": false,
-"start": "2026-11-03T00:00",
-"end": "2027-04-23T23:59",
-"hours": "24h",
-"days": "daily",
-"who": "Trillium Guideway Partners",
-"desc": "Ontario Line Elevated Guideway and Stations: The scope of work for the contract includes: three kilometres of an elevated guideway; five elevated stations (Riverside-Leslieville, Gerrard, Thorncliffe Park, Flemington Park, Science Centre); and two emergency egress buildings. Additionally, there are interfaces with the Maintenance and Storage Facility; Eglinton Crosstown LRT Line 5; and other sections/contracts of the Ontario Line project.",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.34999,
-43.7049
-],
-[
--79.3515,
-43.70344
 ]
 ]
 },
