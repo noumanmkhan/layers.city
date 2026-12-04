@@ -213,6 +213,8 @@ for d in DISTRICTS:
         g = polys(unary_union(gs).buffer(0.0003).buffer(-0.0003).intersection(D[d]))   # lakes left in: their outlines would clutter the line
         divf.append(feat(g, {'name': v, 'district': d, 'mandals': len(gs), 'lp': label_pt(g)}))
 dump('divisions', divf)
+# Every mandal of the four districts, whole (the map's own files cut them at the city line), for the lookup page.
+dump('all_mandals', [feat(polys(m['g']), {'name': m['name'], 'district': m['district'], 'division': MDIV[(m['district'], m['name'])]}) for m in mandals])
 print('revenue divisions', len(divf))
 
 # ---------- Revenue villages (Telangana's Bhunaksha cadastral map, 2022, via fetch_villages.py) ----------

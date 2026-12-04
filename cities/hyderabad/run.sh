@@ -17,6 +17,9 @@ npx mapshaper -i tmp/region_highways.geojson -simplify interval=25 -o $OUT/regio
 for f in rail_lines rail_lines_inner metro_lines; do npx mapshaper -i tmp/$f.geojson -simplify interval=8 -o $OUT/$f.geojson precision=0.00001 -quiet; done
 cp tmp/region_areas.geojson tmp/region_areas.raw.geojson
 npx mapshaper -i tmp/region_areas.raw.geojson -simplify interval=80 keep-shapes -o tmp/region_areas.geojson precision=0.00005 format=geojson -quiet
+mkdir -p ../../docs/hyderabad/lookup
+npx mapshaper -i tmp/all_mandals.geojson -simplify interval=12 keep-shapes -o ../../docs/hyderabad/lookup/mandals.geojson precision=0.00002 format=geojson -quiet
+python3 lookup.py
 python3 ../../engine/regions.py hyderabad
 python3 ../../engine/assemble.py hyderabad
 echo "Done. Preview: cd docs && python3 -m http.server 8000"

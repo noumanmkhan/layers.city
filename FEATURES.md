@@ -351,7 +351,12 @@ with a focus picker per district. Revenue divisions (13, the mandals each Revenu
 collectorates' lists) and revenue villages (about 1,330 in Ranga Reddy, Medchal–Malkajgiri and Sangareddy, from zoom 12,
 merged from Telangana's Bhunaksha cadastral parcels and matched to their Local Government Directory codes) are layers
 across the whole region, added December 3, 2026, and rows on the card. Hyderabad district has no open village map, so its
-card says "Not mapped yet" for the village. Also: known-as names (HITEC City, the Old City, Banjara Hills…), landmarks, the big
+card says "Not mapped yet" for the village. A place lookup page (`/hyderabad/lookup/`, December 4, 2026, unlisted and
+noindex; `cities/hyderabad/lookup.py`, `lookup.json`, `lookup/page.html`) answers "is this really HITEC City?": Google search
+or a tap on a Google map (a pasted coordinate or Google Maps link until a key is set) gives the district, division, mandal,
+village, LGD code, the checked colloquial name, known-as names and landmarks nearby, worked out in the browser from the
+published files. In Hyderabad district it suggests a village, marked approximate, only when an area name in Google's
+address is one of the district's 66 LGD villages. Also: known-as names (HITEC City, the Old City, Banjara Hills…), landmarks, the big
 multi-tenant business parks people give directions by (Mindspace, Sattva Knowledge City, Dallas Center…), 2025 PIN
 codes, main and collector streets, the whole ORR, the PVNR Expressway and the national highways, the Metro's three
 lines and the MMTS.

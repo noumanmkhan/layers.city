@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{{description}}">
+<title>{{title}} · Hyderabad · Layers.City</title>
+<link rel="canonical" href="https://layers.city/hyderabad/lookup/">{{robots}}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+{{themeScript}}
+<style>
+@font-face{font-family:'Archivo';font-weight:800;font-display:swap;src:url(/fonts/archivo-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-weight:500;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;font-display:swap;src:url(/fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --bg:#F7F4F3; --card:#FFFFFF; --ink:#1A1414; --muted:#5E5452; --rule:#E4DCDA; --accent:#C8102E; --sub:#5C5251; --pill-line:#D8CFCD;
+  --approx:#9A6A12; --approx-bg:#FBF1DC;
+  --display:'Archivo',system-ui,sans-serif; --body:'IBM Plex Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45}
+button,input{font:inherit;color:inherit}
+a{color:var(--accent)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px 40px}
+h1{margin:4px 0 8px;font-family:var(--display);font-weight:800;font-size:44px;line-height:1.02;letter-spacing:-.02em}
+h2{margin:0;font-family:var(--display);font-weight:800;font-size:26px;line-height:1.1;letter-spacing:-.01em;overflow-wrap:anywhere}
+h3{margin:18px 0 6px;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.kicker{font-size:12px;font-weight:500;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;margin:0}
+.kicker a{text-decoration:none}
+.lede{max-width:660px;color:var(--muted);margin:0 0 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;-webkit-appearance:none;appearance:none;padding:8px 16px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);min-height:44px;font-weight:500;cursor:pointer;color:var(--ink);white-space:nowrap}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.find{display:flex;flex-wrap:wrap;gap:10px;align-items:center;max-width:760px}
+.manual{display:flex;gap:8px;flex:1 1 420px;min-width:0}
+.manual input{flex:1;min-width:0;border:1px solid var(--rule);background:var(--card);border-radius:12px;padding:8px 14px;min-height:44px}
+.gsearch{flex:1 1 420px;min-width:0}
+.gsearch gmp-place-autocomplete{width:100%}
+.hint{color:var(--muted);font-size:13.5px;margin:8px 0 0;min-height:1.4em}
+.grid{display:grid;gap:18px;margin-top:10px}
+.has-g .grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.map{min-height:520px;border-radius:16px;border:1px solid var(--rule);overflow:hidden}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:20px 22px;align-self:start;max-width:720px}
+.card .empty{color:var(--muted);margin:0}
+.g-only{display:none}.has-g .g-only{display:inline}
+.card .k{margin:0 0 2px;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.card .addr{margin:4px 0 0;color:var(--muted);font-size:13.5px}
+.card .note{margin:12px 0 0;color:var(--muted)}
+.crumb{display:flex;flex-wrap:wrap;gap:4px 0;list-style:none;padding:0;margin:14px 0 4px;font-size:13.5px;color:var(--muted)}
+.crumb li+li::before{content:"›";margin:0 7px;color:var(--rule)}
+.crumb li:last-child{color:var(--ink);font-weight:500}
+.facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:9px 18px;margin:14px 0 0}
+.facts dt{color:var(--muted);font-size:13.5px;padding-top:1px}
+.facts dd{margin:0;font-weight:500}
+.facts dd small{display:block;font-weight:400;color:var(--muted);font-size:12.5px;margin-top:2px}
+.facts dd.approx small{color:var(--approx)}
+.tag{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--approx);background:var(--approx-bg);border-radius:999px;padding:1px 8px;vertical-align:2px}
+.none{color:var(--muted);font-weight:400}
+.dist{color:var(--muted);font-weight:400;font-size:13px}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:13.5px}
+.marks{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.marks li{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--rule);padding-top:6px}
+.marks span{color:var(--muted);font-size:13px;text-align:right}
+.open{margin:16px 0 0}
+.credits{color:var(--muted);font-size:12.5px;max-width:760px;margin-top:26px}
+@media (max-width:820px){.has-g .grid{grid-template-columns:1fr}.map{min-height:360px}}
+@media (max-width:520px){.wrap{padding:0 16px 32px}h1{font-size:34px}.card{padding:16px}.facts{grid-template-columns:1fr;gap:2px}.facts dd{margin-bottom:8px}.manual{flex-basis:100%}}
+/* Site header: the same as the maps hub (docs/index.html). */
+.site{max-width:1120px;margin:0 auto;padding:28px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.site a{color:inherit;text-decoration:none}
+.site .mark{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:.08em}
+.site .brand{display:flex;align-items:center;gap:9px;font-size:24px;letter-spacing:-.01em}
+.site .brand b{font-weight:500;color:var(--accent)}
+.site .sub{font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:500;font-size:13px;letter-spacing:.08em;color:var(--sub)}
+.site .sub:hover{color:var(--ink)}
+.site .sep{width:1.5px;height:16px;background:var(--pill-line)}
+.site .links{display:flex;flex-wrap:wrap;gap:10px}
+.site .pill{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;font-weight:500;font-size:15px;background:var(--card);border:1.5px solid var(--pill-line);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.site .pill .short{display:none}
+.site .pill.instagram{background:linear-gradient(45deg,#F58529 0%,#DD2A7B 45%,#8134AF 75%,#515BD4 100%);border-color:transparent;color:#fff}
+.site .pill:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(26,20,20,.10);border-color:var(--ink)}
+.site .pill.instagram:hover{border-color:transparent}
+.site .pill:focus-visible,.site .mark a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.site .pill{transition:none}.site .pill:hover{transform:none}}
+{{themeCss}}
+:root[data-theme="dark"]{--approx:#E0B45A;--approx-bg:rgba(224,180,90,.14);--sub:#9AA0A8;--pill-line:#373B42}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--approx:#E0B45A;--approx-bg:rgba(224,180,90,.14);--sub:#9AA0A8;--pill-line:#373B42}}
+</style>
+</head>
+<body>
+  <header class="site">
+    <div class="mark">
+      <a class="brand" href="/"><svg width="22" height="28" viewBox="18 6 84 108" aria-hidden="true"><path d="M60 112 C60 112 22 74 22 48 A38 38 0 0 1 98 48 C98 74 60 112 60 112 Z" fill="#C8102E"/><polygon points="60,52 84,63 60,74 36,63" fill="#fff" fill-opacity=".42"/><polygon points="60,39 84,50 60,61 36,50" fill="#fff" fill-opacity=".72"/><polygon points="60,20 90,34 60,48 30,34" fill="#fff"/></svg><span>Layers<b>.City</b></span></a>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="sub" href="https://noumankhan.ca">BY NOUMAN KHAN</a>
+    </div>
+    <nav class="links" aria-label="Elsewhere">
+      <a class="pill" href="mailto:go@layers.city" aria-label="Email go@layers.city">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        <span class="full">go@layers.city</span><span class="short">Email</span>
+      </a>
+      <a class="pill instagram" href="https://www.instagram.com/layers.city" rel="me" aria-label="layers.city on Instagram">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
+        layers.city
+      </a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <p class="kicker"><a href="/hyderabad/">Hyderabad</a> · Place lookup</p>
+    <h1>{{title}}</h1>
+    <p class="lede">{{lede}}</p>
+
+    <div class="find">
+      <div id="gsearch" class="gsearch" hidden></div>
+      <form id="manual" class="manual" hidden>
+        <label class="sr" for="coords">Coordinates or a Google Maps link</label>
+        <input id="coords" autocomplete="off" placeholder="Paste coordinates (17.4401, 78.3489) or a Google Maps link">
+        <button class="btn primary" type="submit">Look up</button>
+      </form>
+      <button id="here" class="btn" type="button">Use my location</button>
+    </div>
+    <p class="hint" id="hint"></p>
+
+    <div class="grid">
+      <div id="map" class="map" hidden aria-label="Map: tap a spot to look it up"></div>
+      <section id="card" class="card" aria-live="polite">
+        <p class="empty">Search a place<span class="g-only">, or tap the map,</span> to see where it sits.</p>
+      </section>
+    </div>
+    <p class="credits">{{credits}}</p>
+  </main>
+<script>
+const CFG = {{CFG}};
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+
+/* ---------- the shapes: the map's own published files ---------- */
+const FILES = {mandals: 'mandals.geojson', divisions: '../data/divisions.geojson', villages: '../data/villages.geojson',
+  pins: '../data/pincodes.geojson', knownas: '../data/knownas.geojson', landmarks: '../data/landmarks.geojson',
+  biz: '../data/bizparks.geojson', names: 'names.json'};
+const bboxOf = g => { let a = [180, 90, -180, -90]; const walk = c => { if (typeof c[0] === 'number'){ a = [Math.min(a[0], c[0]), Math.min(a[1], c[1]), Math.max(a[2], c[0]), Math.max(a[3], c[1])]; } else c.forEach(walk); }; walk(g.coordinates); return a; };
+const data = Promise.all(Object.entries(FILES).map(([k, f]) => fetch(f).then(r => r.json()).then(d => [k, d]))).then(Object.fromEntries).then(d => {
+  ['mandals', 'divisions', 'villages', 'pins'].forEach(k => d[k].features.forEach(f => { f.bb = bboxOf(f.geometry); }));
+  return d;
+});
+function inRing(x, y, r){ let ins = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++){ const xi = r[i][0], yi = r[i][1], xj = r[j][0], yj = r[j][1]; if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) ins = !ins; } return ins; }
+const inPoly = (x, y, c) => inRing(x, y, c[0]) && !c.slice(1).some(h => inRing(x, y, h));
+const contains = (g, x, y) => g.type === 'Polygon' ? inPoly(x, y, g.coordinates) : g.coordinates.some(c => inPoly(x, y, c));
+const hit = (fc, x, y) => fc.features.find(f => x >= f.bb[0] && x <= f.bb[2] && y >= f.bb[1] && y <= f.bb[3] && contains(f.geometry, x, y));
+const metres = (a, b) => { const k = Math.PI / 180; return Math.hypot((a[0] - b[0]) * k * Math.cos(a[1] * k) * 6371000, (a[1] - b[1]) * k * 6371000); };
+const away = m => m < 950 ? Math.round(m / 50) * 50 + ' m' : (m / 1000).toFixed(1) + ' km';
+
+/* Hyderabad district: no village map, so a village is suggested only when an area name in Google's address is one of
+   the mandal's revenue villages (spelling loosened: gooda/guda, palli/pally, doubled letters). */
+const loose = s => (s || '').toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z]/g, '').replace(/gooda/g, 'guda').replace(/palli$/, 'pally').replace(/(.)\1+/g, '$1').replace(/ee/g, 'i').replace(/oo/g, 'u');
+// The mandal's own villages first, then the rest of the district (mandal lines and village lists don't always agree).
+function guessVillage(names, mandal, areas){
+  const order = [mandal].concat(Object.keys(names.hydVillages).filter(m => m !== mandal));
+  for (const m of order) for (const a of areas || []) { const v = (names.hydVillages[m] || []).find(v => loose(v) === loose(a)); if (v) return [v, m]; }
+  return null;
+}
+
+/* ---------- the card ---------- */
+let last = null;
+async function lookup(lat, lng, opts = {}){
+  const d = await data, x = lng, y = lat;
+  last = {lat, lng, opts};
+  const m = hit(d.mandals, x, y);
+  const card = $('card');
+  const head = '<p class="k">' + (opts.name ? 'Place' : 'Spot') + '</p><h2>' + esc(opts.name || (lat.toFixed(5) + ', ' + lng.toFixed(5))) + '</h2>' +
+    (opts.address ? '<p class="addr">' + esc(opts.address) + '</p>' : '');
+  if (!m){ card.innerHTML = head + '<p class="note">' + esc(CFG.outside) + '</p>'; return; }
+  const p = m.properties, v = hit(d.villages, x, y), pin = hit(d.pins, x, y);
+  let village, vnote = '', approx = false;
+  if (v) village = v.properties.name;
+  else if (p.district === 'Hyderabad'){
+    const g = guessVillage(d.names, p.name, opts.areas);
+    if (g){ village = g[0]; approx = true; vnote = CFG.hydNote + (g[1] !== p.name ? ' ' + CFG.hydOther.replace('{mandal}', g[1]) : ''); } else vnote = CFG.hydNone;
+  } else vnote = CFG.gapNone;
+  const also = v && v.properties.lgd && d.names.colloquial[String(v.properties.lgd)];
+  const near = d.knownas.features.map(f => [f, metres([x, y], f.geometry.coordinates)]).filter(a => a[1] < 1200).sort((a, b) => a[1] - b[1]).slice(0, 3);
+  const marks = d.landmarks.features.concat(d.biz.features).map(f => [f, metres([x, y], f.geometry.coordinates)]).filter(a => a[1] < 2500).sort((a, b) => a[1] - b[1]).slice(0, 6);
+  const crumb = [p.district + ' district', p.division + ' division', p.name + ' mandal'].concat(village ? [(approx ? '≈ ' : '') + village] : []);
+  const row = (k, val, sub, cls) => '<dt>' + esc(k) + '</dt><dd' + (cls ? ' class="' + cls + '"' : '') + '>' + val + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</dd>';
+  card.innerHTML = head +
+    '<ol class="crumb">' + crumb.map(c => '<li>' + esc(c) + '</li>').join('') + '</ol>' +
+    '<dl class="facts">' +
+      row('District', esc(p.district)) +
+      row('Revenue division', esc(p.division)) +
+      row('Mandal', esc(p.name)) +
+      row('Revenue village', village ? esc(village) + (approx ? ' <span class="tag">Approximate</span>' : '') : '<span class="none">—</span>', vnote, approx ? 'approx' : '') +
+      (v && v.properties.lgd ? row('LGD village code', '<span class="mono">' + v.properties.lgd + '</span>') : '') +
+      (also ? row('Also called', esc(also)) : '') +
+      row('Known as nearby', near.length ? near.map(a => esc(a[0].properties.name) + ' <span class="dist">' + away(a[1]) + '</span>').join(', ') : '<span class="none">—</span>') +
+      row('PIN code', pin ? esc(pin.properties.pin) + (pin.properties.office ? ' (' + esc(pin.properties.office) + ')' : '') : '<span class="none">—</span>') +
+    '</dl>' +
+    (marks.length ? '<h3>Landmarks nearby</h3><ul class="marks">' + marks.map(a => '<li><b>' + esc(a[0].properties.name) + '</b><span>' + esc(a[0].properties.catLabel || (a[0].properties.cat === 'tw-com' ? 'Business park' : '')) + ' · ' + away(a[1]) + '</span></li>').join('') + '</ul>' : '') +
+    '<p class="open"><a href="/hyderabad/#map=15/' + lat.toFixed(5) + '/' + lng.toFixed(5) + '&pin=' + lat.toFixed(5) + ',' + lng.toFixed(5) + '&layers=dist,mandals,divisions,villages,knownas,landmarks,biz,streets">See it on the map</a></p>';
+}
+
+/* ---------- finding a place ---------- */
+function parseCoords(s){
+  const m = s.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/) || s.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/) || s.match(/(-?\d{1,2}\.\d+)\s*[, ]\s*(-?\d{2,3}\.\d+)/);
+  return m ? [+m[1], +m[2]] : null;
+}
+$('manual').addEventListener('submit', e => {
+  e.preventDefault();
+  const c = parseCoords($('coords').value);
+  $('hint').textContent = c ? '' : 'Couldn’t find coordinates in that. Try “17.4401, 78.3489”, or copy the link from Google Maps.';
+  if (c) pick(c[0], c[1], {});
+});
+$('here').addEventListener('click', () => {
+  if (!navigator.geolocation){ $('hint').textContent = 'This browser can’t share its location.'; return; }
+  $('hint').textContent = 'Finding you…';
+  navigator.geolocation.getCurrentPosition(p => { $('hint').textContent = ''; pick(p.coords.latitude, p.coords.longitude, {}, true); },
+    () => { $('hint').textContent = 'Couldn’t get your location.'; }, {enableHighAccuracy: true, timeout: 10000});
+});
+
+// Area names from a Google address (sublocalities and neighbourhoods; not the city).
+const AREA_TYPES = ['neighborhood', 'sublocality_level_3', 'sublocality_level_2', 'sublocality_level_1', 'sublocality'];
+const areasOf = comps => (comps || []).filter(c => (c.types || []).some(t => AREA_TYPES.includes(t))).map(c => c.longText || c.long_name);
+
+let gmap = null, marker = null, geocoder = null;
+async function pick(lat, lng, opts, fromMap){
+  if (gmap){
+    if (!marker) marker = new google.maps.Marker({map: gmap}); marker.setPosition({lat, lng});
+    if (!fromMap || !gmap.getBounds() || !gmap.getBounds().contains({lat, lng})){ gmap.panTo({lat, lng}); if (gmap.getZoom() < 15) gmap.setZoom(15); }
+    if (!opts.areas && geocoder){
+      try { const r = await geocoder.geocode({location: {lat, lng}}); const top = r.results[0];
+        opts = Object.assign({areas: r.results.slice(0, 4).flatMap(x => areasOf(x.address_components)), address: opts.name ? opts.address : top && top.formatted_address}, opts);
+      } catch (e) { /* no address: the card still shows the boundaries */ }
+    }
+  }
+  lookup(lat, lng, opts);
+  try { history.replaceState(null, '', '#at=' + lat.toFixed(5) + ',' + lng.toFixed(5) + (opts.name ? '&q=' + encodeURIComponent(opts.name) : '')); } catch (e) {}
+}
+
+async function google_(){
+  const [{Map}, {PlaceAutocompleteElement}, {Geocoder}] = await Promise.all(['maps', 'places', 'geocoding'].map(l => google.maps.importLibrary(l)));
+  await google.maps.importLibrary('marker');
+  const [[s, w], [n, e]] = CFG.bounds;
+  $('map').hidden = false; document.body.classList.add('has-g');
+  gmap = new Map($('map'), {center: {lat: CFG.center[0], lng: CFG.center[1]}, zoom: 12, clickableIcons: false, streetViewControl: false,
+    mapTypeControl: false, fullscreenControl: false, restriction: {latLngBounds: {north: n + .25, south: s - .25, east: e + .3, west: w - .3}}});
+  geocoder = new Geocoder();
+  gmap.addListener('click', ev => pick(ev.latLng.lat(), ev.latLng.lng(), {}, true));
+  const ac = new PlaceAutocompleteElement({includedRegionCodes: ['in'], locationRestriction: {north: n, south: s, east: e, west: w}});
+  ac.id = 'ac'; $('gsearch').appendChild(ac); $('gsearch').hidden = false;
+  ac.addEventListener('gmp-select', async ({placePrediction}) => {
+    const place = placePrediction.toPlace();
+    await place.fetchFields({fields: ['displayName', 'formattedAddress', 'location', 'addressComponents']});
+    pick(place.location.lat(), place.location.lng(), {name: place.displayName, address: place.formattedAddress, areas: areasOf(place.addressComponents)});
+  });
+}
+function manualOnly(why){ $('manual').hidden = false; $('gsearch').hidden = true; $('map').hidden = true; if (why) $('hint').textContent = why; }
+if (CFG.googleKey){
+  window.gInit = () => google_().catch(() => manualOnly('Google search isn’t available right now: paste coordinates or a Google Maps link instead.'));
+  window.gm_authFailure = () => manualOnly('Google search isn’t available right now: paste coordinates or a Google Maps link instead.');
+  const sc = document.createElement('script'); sc.async = true;
+  sc.src = 'https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(CFG.googleKey) + '&v=weekly&loading=async&callback=gInit';
+  sc.onerror = () => manualOnly('Google search couldn’t load: paste coordinates or a Google Maps link instead.');
+  document.head.appendChild(sc);
+} else manualOnly();
+
+// A shared link (#at=lat,lng&q=Name) opens on that spot. ("areas" names Google's address areas, for testing without a key.)
+const H = Object.fromEntries(location.hash.slice(1).split('&').map(kv => kv.split('=').map(decodeURIComponent)).filter(a => a.length === 2));
+if (H.at){ const c = parseCoords(H.at); if (c) setTimeout(() => pick(c[0], c[1], {name: H.q, areas: H.areas ? H.areas.split('|') : undefined}), CFG.googleKey ? 1200 : 0); }
+</script>
+</body>
+</html>
