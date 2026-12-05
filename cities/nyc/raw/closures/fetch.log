@@ -1,26 +1,45 @@
 nyc closures: 56 rows -> 56 segments; ['Arlington Ave', 'Ave I', 'Ave J', 'Ave N', 'De Reimer Ave', 'E 108th St', 'E 109th St', 'E 110th St', 'E 179th St', 'E 181st St', 'E 2nd St', 'E 47th St', 'E 48th St', 'Mc Donald Ave', 'Melrose St', 'Rockaway Freeway']
-Traceback (most recent call last):
-  File "/home/runner/work/layers.city/layers.city/cities/nyc/fetch_closures.py", line 86, in <module>
-    lines = fetch_lines(set().union(*want.values()) if want else set())   # (boro, normalised full name) -> [LineString]
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/layers.city/layers.city/cities/nyc/centerline.py", line 58, in fetch_lines
-    got = json.load(urllib.request.urlopen(urllib.request.Request(CL_API + '?' + urllib.parse.urlencode({'$select': 'full_street_name,boroughcode,the_geom', '$where': q, '$limit': 50000}),
-                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 215, in urlopen
-    return opener.open(url, data, timeout)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 521, in open
-    response = meth(req, response)
-               ^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 630, in http_response
-    response = self.parent.error(
-               ^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 559, in error
-    return self._call_chain(*args)
-           ^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 492, in _call_chain
-    result = func(*args)
-             ^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 639, in http_error_default
-    raise HTTPError(req.full_url, code, msg, hdrs, fp)
-urllib.error.HTTPError: HTTP Error 503: Service Unavailable
+centerline: 30685 segments on 1320 streets; sample names ['1 AVE', '1 AVE', '1 AVE', '1 AVE', '1 AVE LOOP', '1 CT', '1 DR', '1 PL', '1 PL', '1 ST', '1 ST', '1 ST']
+nyc events: 97 permits -> 152 closures placed; 59 chunks not placed
+   not placed: Virgen De Juquila | SUYDAM STREET between CENTRAL AVENUE and WILSON AVENUE | no stretch between CENTRAL AVE and WILSON AVE
+   not placed: Queens Menorah Parade | HOLLIS HILLS TERRACE between 85 AVENUE and UNION TURNPIKE | no stretch between 85 AVE and UNION TURNPIKE
+   not placed: Queens Menorah Parade | UNION TURNPIKE between HOLLIS HILLS TERRACE and UTOPIA PARKWAY | no centerline for UNION TURNPIKE
+   not placed: Queens Menorah Parade | UTOPIA PARKWAY between UNION TURNPIKE and 73 AVENUE | no stretch between UNION TURNPIKE and 73 AVE
+   not placed: Queens Menorah Parade | UNION TURNPIKE between 147 STREET and MAIN STREET | no centerline for UNION TURNPIKE
+   not placed: Queens Menorah Parade | MAIN STREET between UNION TURNPIKE and JEWEL AVENUE | no stretch between UNION TURNPIKE and JEWEL AVE
+   not placed: Queens Menorah Parade | QUEENS BLVD between 62 DRIVE and 70 AVENUE | no stretch between 62 DR and 70 AVE
+   not placed: Our Lady of Guadalupe Procession | LIVERPOOL STREET between 106 AVENUE and TUSKEGEE AIRMEN WAY | no stretch between 106 AVE and TUSKEGEE AIRMEN WAY
+   not placed: Our Lady of Guadalupe Procession | TUSKEGEE AIRMEN WAY between LIVERPOOL STREET and INWOOD STREET | no centerline for TUSKEGEE AIRMEN WAY
+   not placed: SANTA LAND 7TH ANNUAL COMMUNITY PARADE | EASTERN PARKWAY between WASHINGTON AVENUE and GRAND ARMY PLAZA | no stretch between WASHINGTON AVE and GRAND ARMY PLZ
+   not placed: SANTA LAND 7TH ANNUAL COMMUNITY PARADE | ATLANTIC AVENUE between FLATBUSH AVENUE and FT GREENE PLACE | no stretch between FLATBUSH AVE and FT GREENE PL
+   not placed: Virgen De Juquila | SUYDAM STREET between CENTRAL AVENUE and KNICKERBOCKER AVENUE | no stretch between CENTRAL AVE and KNICKERBOCKER AVE
+   not placed: Feast of Our Lady of Guadalupe | UNION TURNPIKE between 150 STREET and PARSONS BOULEVARD | no centerline for UNION TURNPIKE
+   not placed: Feast of Our Lady of Guadalupe | PARSONS BOULEVARD between UNION TURNPIKE and GOETHALS AVENUE | no stretch between UNION TURNPIKE and GOETHALS AVE
+   not placed: NYC Law Enforcement Rockefeller Center Toys for Tots Police Charity Motorcycle Parade | OUTERBRIDGE CROSSING between SOUTH BRIDGE STREET and WEST SHORE EXPRESSWAY | no centerline for OUTERBRIDGE CROSSING
+   not placed: NYC Law Enforcement Rockefeller Center Toys for Tots Police Charity Motorcycle Parade | WEST SHORE EXPRESSWAY between OUTERBRIDGE CROSSING and STATEN IS EXPRESSWAY EB ET    8 | no centerline for W SHORE EXPWY
+   not placed: NYC Law Enforcement Rockefeller Center Toys for Tots Police Charity Motorcycle Parade | STATEN ISLAND EXPWY between WEST SHORE EXPWY and VERRAZZANO NARROWS BRIDGE | no centerline for STATEN ISLAND EXPWY
+   not placed: NYC Law Enforcement Rockefeller Center Toys for Tots Police Charity Motorcycle Parade | GOWANUS EXPRESSWAY between VERRAZANO BRIDGE and BQE | no centerline for GOWANUS EXPWY
+   not placed: NYC Law Enforcement Rockefeller Center Toys for Tots Police Charity Motorcycle Parade | Brooklyn Bridge: Brooklyn Bridge Westbound Rd 1 between Park Row (S) and BQE EB | no centerline for BROOKLYN BRIDGE BROOKLYN BRIDGE WESTBOUND RD 1
+   not placed: NYC Law Enforcement Rockefeller Center Toys for Tots Police Charity Motorcycle Parade | BQE between GOWANUS EXPWY and BROOKLYN BRIDGE | no centerline for BQE
+   not placed: NYC Law Enforcement Rockefeller Center Toys for Tots Police Charity Motorcycle Parade | FDR between BROOKLYN BRIDGE and EAST   42 STREET | no centerline for FDR DR
+   not placed: NYC Law Enforcement Rockefeller Center Toys for Tots Police Charity Motorcycle Parade | WEST   48 STREET between AVENUE OF THE AMERICAS and 5 AVENUE | no stretch between 6 AVE and 5 AVE
+   not placed: Chanuka Menorah Lighting | WEST  239 STREET between HENRY HUDSON PARKWAY EAST and RIVERDALE AVENUE | no stretch between HENRY HUDSON PKWY E and RIVERDALE AVE
+   not placed: Flatbush Menorah Parade | OCEAN PARKWAY between AVENUE I and DITMAS AVENUE | no stretch between AVE I and DITMAS AVE
+   not placed: Flatbush Menorah Parade | DITMAS AVENUE between OCEAN PARKWAY and CONEY ISLAND AVENUE | no stretch between OCEAN PKWY and CONEY ISLAND AVE
+   not placed: Flatbush Menorah Parade | CONEY ISLAND AVENUE between DITMAS AVENUE and 18 AVENUE | no stretch between DITMAS AVE and 18 AVE
+   not placed: Flatbush Menorah Parade | KINGS HIGHWAY between NOSTRAND AVENUE and AVENUE N | no stretch between NOSTRAND AVE and AVE N
+   not placed: Flatbush Menorah Parade | AVENUE N between KINGS HIGHWAY and EAST   34 STREET | no centerline for AVE N
+   not placed: Flatbush Menorah Parade | EAST   34 STREET between AVENUE N and KINGS HIGHWAY | no stretch between AVE N and KINGS HWY
+   not placed: nyfac foundation annual motorcycle toy run | Forest Park: Bandshell Parking Lot Forest Park between Picnic Grove 01 and p | no centerline for FOREST PARK BANDSHELL PARKING LOT FOREST PARK
+   not placed: nyfac foundation annual motorcycle toy run | WOODHAVEN BOULEVARD between FOREST PARK DRIVE and JAMAICA AVENUE | no stretch between FOREST PARK DR and JAMAICA AVE
+   not placed: nyfac foundation annual motorcycle toy run | WOODHAVEN BLVD/CROSS BAY BLVD between JAMAICA AVENUE and W 3 RD | no centerline for WOODHAVEN BLVD CROSS BAY BLVD
+   not placed: Feast of Our Lady of Guadalupe | EAST  199 STREET between JEROME AVENUE and GRAND CONCOURSE | no stretch between JEROME AVE and GRAND CONCOURSE
+   not placed: Feast of Our Lady of Guadalupe | GRAND CONCOURSE between EAST  199 STREET and EAST  198 STREET | no centerline for GRAND CONCOURSE
+   not placed: Feast of Our Lady of Guadalupe | GRAND CONCOURSE between EAST  198 STREET and EAST  204 STREET | no centerline for GRAND CONCOURSE
+   not placed: Feast of Our Lady of Guadalupe | GRAND CONCOURSE between EAST  204 STREET and EAST BEDFORD PARK BOULEVARD | no centerline for GRAND CONCOURSE
+   not placed: LES Holiday Parade 2026 | PIKE STREET between MADISON STREET and ALLEN STREET | no stretch between MADISON ST and ALLEN ST
+   not placed: Down to Earth Park Slope Farmers Market | 4TH STREET between FIFTH AVENUE and DEAD END | no stretch between 5 AVE and DEAD END
+   not placed: Antorcha Guadalupana Manhattan/Bronx | WEST   14 STREET between 8 AVE and 1ST AVE. | no stretch between 8 AVE and 1 AVE
+   not placed: Antorcha Guadalupana Manhattan/Bronx | DR M L KING JR BOULEVARD between WEST BURNSIDE AVENUE and UNIVERSITY AVE | no centerline for DR M L KING JR BLVD
+nyc closures: 35 kept of 56 · dropped {'dates': 0, 'existing line': 0, 'local lane work': 0} · by project {'Other MTA work': 29, 'Second Avenue Subway, Phase 2': 6} · closed 35 · on arterials 0
+nyc: 144 special-event closures in 42 events: Witness for Life (3, 2026-12-05T08:45 to 2026-12-05T11:00); SANTA LAND 7TH ANNUAL COMMUNITY PARADE (4, 2026-12-05T12:00 to 2026-12-05T16:00); Guadalupe December 5 (3, 2026-12-05T13:00 to 2026-12-05T16:00); New York City AIDS Memorial 10th Anniversary Block Party (1, 2026-12-05T13:00 to 2026-12-05T14:00); Virgen De Juquila (10, 2026-12-05T14:00 to 2026-12-05T17:00); Community Event (1, 2026-12-05T14:00 to 2026-12-05T17:00); Sunnyside Tree Lighting Event (1, 2026-12-05T15:00 to 2026-12-05T20:00); Annual Tree Lighting (1, 2026-12-05T15:30 to 2026-12-05T18:00); Plattwood tree lighting event (1, 2026-12-05T16:00 to 2026-12-05T20:00); Woodside Tree Lighting Event (1, 2026-12-05T16:00 to 2026-12-05T21:00); Parade on Rockaway (2, 2026-12-05T18:00 to 2026-12-05T20:30); San Juan Diego (2, 2026-12-06T10:00 to 2026-12-06T11:00); LES Holiday Parade 2026 (4, 2026-12-06T11:00 to 2026-12-06T14:00); Winter Wonderland Holiday Block Party (1, 2026-12-06T12:00 to 2026-12-06T18:00); Our Lady of Guadalupe Procession (5, 2026-12-06T14:40 to 2026-12-06T15:20); Annual Park Avenue Tree Lighting (1, 2026-12-06T18:20 to 2026-12-06T19:15); Flatbush Menorah Parade (9, 2026-12-07T18:00 to 2026-12-07T19:30); Queens Menorah Parade (3, 2026-12-08T17:30 to 2026-12-08T18:30); Hanukkah (1, 2026-12-08T17:30 to 2026-12-08T19:30); FDNY Community Menorah Lighting (1, 2026-12-09T18:00 to 2026-12-09T18:30); Christmas @ Square (1, 2026-12-10T16:00 to 2026-12-10T18:30); Class of 2027 WHEELS Seniors College March (2, 2026-12-11T12:00 to 2026-12-11T13:00); Guadalupano Celebration (3, 2026-12-11T17:00 to 2026-12-11T18:00); Our Lady of Guadalupe (11, 2026-12-11T18:00 to 2026-12-12T19:30); Our Lady of Sorrows Dia de Guadalupe Procession (1, 2026-12-11T18:45 to 2026-12-11T20:00); Our Lady of Guadalupe Procession (15, 2026-12-11T19:00 to 2026-12-12T22:30); Virgen de Guadalupe Procession (5, 2026-12-11T19:30 to 2026-12-11T20:30); Religious Event - Our Lady of Guadalupe (3, 2026-12-12T05:30 to 2026-12-12T15:30); Holiday cleanup (1, 2026-12-12T11:30 to 2026-12-12T14:30); Santa Parade 2026 (1, 2026-12-12T15:00 to 2026-12-12T18:00); Feast of Our Lady of Guadalupe 2026 (1, 2026-12-12T15:00 to 2026-12-12T16:00); Dia de la Virgen de Guadalupe (7, 2026-12-12T17:00 to 2026-12-12T18:00); Our Lady of Guadalupe Feast Mass (2, 2026-12-12T17:30 to 2026-12-12T19:30); Nuestra Senora de Guadalupe (6, 2026-12-12T18:00 to 2026-12-12T19:00); Our Lady of Guadalupe procession (4, 2026-12-12T18:00 to 2026-12-12T18:50); Feast of Our Lady of Guadalupe (2, 2026-12-12T18:30 to 2026-12-12T21:15); Saint Frances Cabrinis Our Lady of Guadalupe Procession (2, 2026-12-12T18:30 to 2026-12-12T19:30); Our Lady of Guadalupe Feast 2026 (12, 2026-12-12T19:00 to 2026-12-12T20:30); Our Lady of Guadalupe Celebration (2, 2026-12-13T10:00 to 2026-12-13T11:00); Religious event (2, 2026-12-13T12:30 to 2026-12-13T13:30); Procession de Virgen de Guadalupe (5, 2026-12-13T12:45 to 2026-12-13T14:45); DOT Partner Pell Open Streets Events (1, 2026-12-18T09:00 to 2026-12-18T16:30)
