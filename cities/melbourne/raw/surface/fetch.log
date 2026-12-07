@@ -1,9 +1,10 @@
-  got https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip 294363511 bytes
-  merge: service ids defined differently in two parts, renamed: 18
+  got https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip 275885031 bytes
+  merge: service ids defined differently in two parts, renamed: 17
   merged 3 feeds into one: ['agency.txt', 'calendar.txt', 'calendar_dates.txt', 'levels.txt', 'pathways.txt', 'routes.txt', 'shapes.txt', 'stop_times.txt', 'stops.txt', 'transfers.txt', 'trips.txt']
   not kept (rail or other): aus:vic:vic-02-ALM-R: 'Replacement Bus' 'Alamein Line' 400
   not kept (rail or other): aus:vic:vic-02-BEG-R: 'Replacement Bus' 'Belgrave Line' 400
   not kept (rail or other): aus:vic:vic-02-CBE-R: 'Replacement Bus' 'Cranbourne Line' 400
+  not kept (rail or other): aus:vic:vic-02-CCL: 'City Circle' '' 400
   not kept (rail or other): aus:vic:vic-02-CGB-R: 'Replacement Bus' 'Craigieburn Line' 400
   not kept (rail or other): aus:vic:vic-02-FKN-R: 'Replacement Bus' 'Frankston Line' 400
   not kept (rail or other): aus:vic:vic-02-GWY-R: 'Replacement Bus' 'Glen Waverley Line' 400
@@ -18,12 +19,12 @@
   not kept (rail or other): aus:vic:vic-02-UFD-R: 'Replacement Bus' 'Upfield Line' 400
   not kept (rail or other): aus:vic:vic-02-WER-R: 'Replacement Bus' 'Werribee Line' 400
   not kept (rail or other): aus:vic:vic-02-WIL-R: 'Replacement Bus' 'Williamstown Line' 400
-routes kept: 780
-feed 2026-11-25 - 2027-02-28 · week from 2026-12-07 · days {'wk': '2026-12-09', 'sat': '2026-12-12', 'sun': '2026-12-13'}
-trips in the week: 131053
-rapid lines written: [('Mernda', 'subway', 6), ('Alamein', 'subway', 5), ('Sunbury', 'subway', 6), ('Upfield', 'subway', 6), ('Belgrave', 'subway', 2), ('Lilydale', 'subway', 2), ('Pakenham', 'subway', 8), ('Werribee', 'subway', 7), ('Frankston', 'subway', 8), ('Cranbourne', 'subway', 8), ('Craigieburn', 'subway', 7), ('Hurstbridge', 'subway', 6), ('Sandringham', 'subway', 5), ('Stony Point', 'subway', 4), ('Williamstown', 'subway', 8), ('Glen Waverley', 'subway', 5), ('Flemington Racecourse', 'subway', 2)] · platforms 494
-sched.json: 24539 stops · 53 kinds of day · 74082 span lists · 11565821 bytes
-routes written: 706 · trams 24 · stops 24015
+routes kept: 777
+feed 2026-12-03 - 2027-03-07 · week from 2026-12-14 · days {'wk': '2026-12-16', 'sat': '2026-12-19', 'sun': '2026-12-20'}
+trips in the week: 128291
+rapid lines written: [('Mernda', 'subway', 6), ('Alamein', 'subway', 5), ('Sunbury', 'subway', 8), ('Upfield', 'subway', 6), ('Belgrave', 'subway', 2), ('Lilydale', 'subway', 2), ('Pakenham', 'subway', 8), ('Werribee', 'subway', 5), ('Frankston', 'subway', 8), ('Cranbourne', 'subway', 8), ('Craigieburn', 'subway', 7), ('Hurstbridge', 'subway', 6), ('Sandringham', 'subway', 5), ('Stony Point', 'subway', 4), ('Williamstown', 'subway', 9), ('Glen Waverley', 'subway', 5)] · platforms 490
+sched.json: 24544 stops · 46 kinds of day · 73149 span lists · 10116263 bytes
+routes written: 703 · trams 24 · stops 24016
   tram     1 East Coburg - South Melbourne Beac shapes 8  midday/5h  29  1-5am 1
   bus      1 North Shore Station - Deakin Unive shapes 3  midday/5h  16  1-5am 1
   bus      1 Moe - Traralgon via Morwell        shapes 2  midday/5h   7  1-5am 0
@@ -246,7 +247,6 @@ routes written: 706 · trams 24 · stops 24015
   bus    194 Wyndham Vale Station - Werribee St shapes 2  midday/5h  15  1-5am 0
   bus    200 City - Bulleen via Kew Junction    shapes 2  midday/5h  13  1-5am 0
   bus    200 City - Bulleen via Kew Junction    shapes 2  midday/5h   3  1-5am 0
-  bus    201 Box Hill Station - Deakin Universi shapes 2  midday/5h  20  1-5am 0
   bus    207 City - Doncaster Shopping Centre v shapes 2  midday/5h  12  1-5am 0
   bus    207 City - Doncaster Shopping Centre v shapes 2  midday/5h   5  1-5am 0
   bus    215 Highpoint Shopping Centre - Caroli shapes 2  midday/5h   7  1-5am 0
@@ -302,7 +302,7 @@ routes written: 706 · trams 24 · stops 24015
   bus    381 Mernda Station to Diamond Creek St shapes 4  midday/5h   8  1-5am 0
   bus    382 Whittlesea - Northland Shopping Ce shapes 4  midday/5h   9  1-5am 1
   bus    383 Palisades - University Hill        shapes 2  midday/5h   8  1-5am 0
-  bus    384 Kinglake - Whittlesea via Humevale shapes 5  midday/5h   5  1-5am 2
+  bus    384 Kinglake - Whittlesea via Humevale shapes 6  midday/5h   5  1-5am 2
   bus    385 Whittlesea/Mernda Station - Greens shapes 4  midday/5h   9  1-5am 0
   bus    386 Mernda Station - Bundoora RMIT via shapes 2  midday/5h   9  1-5am 0
   bus    387 Mernda Station - Bundoora RMIT via shapes 2  midday/5h   8  1-5am 0
@@ -350,7 +350,6 @@ routes written: 706 · trams 24 · stops 24015
   bus    453 Melton - Melton Station via Brookf shapes 2  midday/5h   5  1-5am 0
   bus    454 Melton Station - Cobblebank Statio shapes 2  midday/5h   8  1-5am 0
   bus    455 Micasa Rise/Roslyn Park - Melton S shapes 2  midday/5h   5  1-5am 0
-  bus    455 Melton Station - Micasa Rise       shapes 2  midday/5h   0  1-5am 0
   bus    456 Sunshine Station - Melton via Caro shapes 2  midday/5h   5  1-5am 0
   bus    456 Sunshine Station - Melton via Caro shapes 2  midday/5h   5  1-5am 0
   bus    457 Melton - Melton Station via Melton shapes 2  midday/5h  10  1-5am 0
@@ -467,27 +466,27 @@ routes written: 706 · trams 24 · stops 24015
   bus    663 Belgrave - Lilydale via Kallista,  shapes 3  midday/5h   0  1-5am 0
   bus    663 Belgrave - Lilydale via Kallista,  shapes 2  midday/5h   3  1-5am 0
   bus    664 Chirnside Park - Knox City via Cro shapes 5  midday/5h   3  1-5am 0
-  bus    664 Chirnside Park - Knox City via Cro shapes 6  midday/5h   6  1-5am 0
+  bus    664 Chirnside Park - Knox City via Cro shapes 6  midday/5h   9  1-5am 0
   bus    664 Chirnside Park - Knox City via Cro shapes 6  midday/5h   3  1-5am 0
   bus    668 Ringwood Station - Croydon Station shapes 2  midday/5h  11  1-5am 0
   bus    669 Ringwood Station - Croydon Station shapes 2  midday/5h  10  1-5am 0
   bus    670 Ringwood - Lilydale via Croydon &  shapes 4  midday/5h  10  1-5am 0
-  bus    670 Ringwood - Lilydale via Croydon &  shapes 4  midday/5h   0  1-5am 0
+  bus    670 Ringwood - Lilydale via Croydon &  shapes 5  midday/5h   2  1-5am 0
   bus    670 Ringwood - Lilydale via Croydon &  shapes 4  midday/5h  13  1-5am 0
   bus    671 Croydon - Chirnside Park via Warri shapes 2  midday/5h   4  1-5am 0
-  bus    671 Croydon - Chirnside Park via Warri shapes 2  midday/5h   1  1-5am 0
+  bus    671 Croydon - Chirnside Park via Warri shapes 2  midday/5h   4  1-5am 0
   bus    671 Croydon - Chirnside Park via Warri shapes 2  midday/5h   1  1-5am 0
   bus    672 Croydon - Chirnside Park via Wonga shapes 2  midday/5h   5  1-5am 0
-  bus    672 Croydon - Chirnside Park via Wonga shapes 2  midday/5h   0  1-5am 0
+  bus    672 Croydon - Chirnside Park via Wonga shapes 2  midday/5h   4  1-5am 0
   bus    672 Croydon - Chirnside Park via Wonga shapes 2  midday/5h   0  1-5am 0
   bus    675 Chirnside Park - Mooroolbark via M shapes 2  midday/5h   2  1-5am 0
-  bus    675 Chirnside Park - Mooroolbark via M shapes 2  midday/5h   2  1-5am 0
+  bus    675 Chirnside Park - Mooroolbark via M shapes 2  midday/5h   3  1-5am 0
   bus    675 Chirnside Park - Mooroolbark via M shapes 2  midday/5h   2  1-5am 0
   bus    677 Lilydale Station - Chirnside Park  shapes 2  midday/5h   0  1-5am 0
   bus    677 Lilydale Station - Chirnside Park  shapes 2  midday/5h   1  1-5am 0
   bus    677 Lilydale Station - Chirnside Park  shapes 2  midday/5h   5  1-5am 0
   bus    679 Chirnside Park Shopping Centre - R shapes 5  midday/5h   6  1-5am 0
-  bus    679 Chirnside Park Shopping Centre - R shapes 3  midday/5h   2  1-5am 0
+  bus    679 Chirnside Park Shopping Centre - R shapes 6  midday/5h   1  1-5am 0
   bus    679 Chirnside Park Shopping Centre - R shapes 4  midday/5h   4  1-5am 0
   bus    680 Lilydale Station - Mooroolbark Sta shapes 2  midday/5h   2  1-5am 0
   bus    680 Lilydale Station - Mooroolbark Sta shapes 2  midday/5h   0  1-5am 0
@@ -496,31 +495,31 @@ routes written: 706 · trams 24 · stops 24015
   bus    681 Belgrave - Lilydale via Kallista,  shapes 3  midday/5h   3  1-5am 0
   bus    681 Belgrave - Lilydale via Kallista,  shapes 1  midday/5h   0  1-5am 0
   bus    682 Hampton Station to Carrum Station  shapes 1  midday/5h   0  1-5am 0
-  bus    682 Hampton Station to Carrum Station  shapes 3  midday/5h   3  1-5am 0
+  bus    682 Hampton Station to Carrum Station  shapes 3  midday/5h   4  1-5am 0
   bus    682 Hampton Station to Carrum Station  shapes 1  midday/5h   1  1-5am 0
   bus    683 Chirnside Park SC - Warburton via  shapes 3  midday/5h   6  1-5am 0
   bus    684 Ringwood Station - Eildon SC via A shapes 5  midday/5h   1  1-5am 0
   bus    685 Lilydale Station - Healesville San shapes 3  midday/5h   8  1-5am 0
   bus    688 Croydon - Upper Ferntree Gully via shapes 7  midday/5h   4  1-5am 0
-  bus    688 Croydon - Upper Ferntree Gully via shapes 6  midday/5h   6  1-5am 0
+  bus    688 Croydon - Upper Ferntree Gully via shapes 5  midday/5h   7  1-5am 0
   bus    688 Croydon - Upper Ferntree Gully via shapes 1  midday/5h   0  1-5am 0
   bus    688 Croydon - Upper Ferntree Gully via shapes 4  midday/5h   0  1-5am 0
   bus    689 Croydon - Montrose via Hawthory Ro shapes 2  midday/5h   2  1-5am 0
-  bus    689 Croydon - Montrose via Hawthory Ro shapes 2  midday/5h   3  1-5am 0
+  bus    689 Croydon - Montrose via Hawthory Ro shapes 2  midday/5h   2  1-5am 0
   bus    689 Croydon - Montrose via Hawthory Ro shapes 2  midday/5h   1  1-5am 0
   bus    690 Croydon - Boronia via Kilsyth, Can shapes 2  midday/5h   6  1-5am 0
-  bus    690 Croydon - Boronia via Kilsyth, Can shapes 2  midday/5h   2  1-5am 0
+  bus    690 Croydon - Boronia via Kilsyth, Can shapes 2  midday/5h   5  1-5am 0
   bus    690 Croydon - Boronia via Kilsyth, Can shapes 2  midday/5h   0  1-5am 0
   bus    690 Croydon - Boronia via Kilsyth, Can shapes 2  midday/5h   0  1-5am 0
   bus    691 Boronia  - Waverley Gardens via Fe shapes 2  midday/5h   1  1-5am 0
   bus    691 Boronia  - Waverley Gardens via Fe shapes 2  midday/5h  10  1-5am 0
   bus    691 Boronia  - Waverley Gardens via Fe shapes 2  midday/5h   0  1-5am 0
   bus    693 Belgrave - Oakleigh via Ferntree G shapes 2  midday/5h   0  1-5am 0
-  bus    693 Belgrave - Oakleigh via Ferntree G shapes 4  midday/5h   7  1-5am 0
+  bus    693 Belgrave - Oakleigh via Ferntree G shapes 4  midday/5h   9  1-5am 0
   bus    693 Belgrave - Oakleigh via Ferntree G shapes 3  midday/5h   3  1-5am 0
   bus    693 Belgrave - Oakleigh via Ferntree G shapes 2  midday/5h   2  1-5am 0
   bus    694 Olinda - Belgrave via Sherbrooke R shapes 2  midday/5h   2  1-5am 0
-  bus    694 Olinda - Belgrave via Sherbrooke R shapes 2  midday/5h   1  1-5am 0
+  bus    694 Olinda - Belgrave via Sherbrooke R shapes 2  midday/5h   3  1-5am 0
   bus    694 Olinda - Belgrave via Sherbrooke R shapes 3  midday/5h   1  1-5am 0
   bus    694 Olinda - Belgrave via Sherbrooke R shapes 2  midday/5h   3  1-5am 0
   bus    695 Belgrave - Gembrook                shapes 2  midday/5h   0  1-5am 0
@@ -529,10 +528,10 @@ routes written: 706 · trams 24 · stops 24015
   bus    695 Belgrave - Gembrook                shapes 2  midday/5h   1  1-5am 0
   bus    696 Belgrave - Gembrook                shapes 2  midday/5h   5  1-5am 0
   bus    697 Belgrave -  Belgrave South via Bel shapes 2  midday/5h   0  1-5am 0
-  bus    697 Belgrave - Gembrook                shapes 2  midday/5h   4  1-5am 0
+  bus    697 Belgrave - Gembrook                shapes 2  midday/5h   1  1-5am 0
   bus    697 Belgrave -  Belgrave South via Bel shapes 2  midday/5h   3  1-5am 0
   bus    697 Belgrave -  Belgrave South via Bel shapes 3  midday/5h   0  1-5am 0
-  bus    699 Belgrave - Upwey                   shapes 6  midday/5h   3  1-5am 0
+  bus    699 Belgrave - Upwey                   shapes 2  midday/5h   0  1-5am 0
   bus    699 Belgrave - Upwey                   shapes 3  midday/5h   1  1-5am 0
   bus    699 Belgrave - Upwey                   shapes 3  midday/5h   1  1-5am 0
   bus    701 Oakleigh - Bentleigh via Mackie Ro shapes 2  midday/5h  11  1-5am 0
@@ -546,7 +545,7 @@ routes written: 706 · trams 24 · stops 24015
   bus    709 Mordialloc - Noble Park Station vi shapes 2  midday/5h   0  1-5am 0
   bus    709 Mordialloc - Noble Park Station vi shapes 2  midday/5h  10  1-5am 0
   bus    732 Box Hill Station - Upper Ferntree  shapes 5  midday/5h   9  1-5am 0
-  bus    732 Box Hill Station - Upper Ferntree  shapes 4  midday/5h  34  1-5am 0
+  bus    732 Box Hill Station - Upper Ferntree  shapes 4  midday/5h  43  1-5am 0
   bus    732 Box Hill Station - Upper Ferntree  shapes 4  midday/5h   2  1-5am 0
   bus    732 Belgrave - Lilydale via Kallista,  shapes 3  midday/5h   2  1-5am 0
   bus    733 Oakleigh - Box Hill via Clayton, M shapes 4  midday/5h  20  1-5am 0
@@ -557,34 +556,34 @@ routes written: 706 · trams 24 · stops 24015
   bus    735 Belgrave - Lilydale via Kallista,  shapes 2  midday/5h   7  1-5am 0
   bus    735 Belgrave - Lilydale via Kallista,  shapes 3  midday/5h   2  1-5am 0
   bus    736 Belgrave - Lilydale via Kallista,  shapes 3  midday/5h   3  1-5am 0
-  bus    736 Belgrave - Lilydale via Kallista,  shapes 4  midday/5h   7  1-5am 0
+  bus    736 Belgrave - Lilydale via Kallista,  shapes 4  midday/5h   4  1-5am 0
   bus    736 Belgrave - Lilydale via Kallista,  shapes 3  midday/5h   0  1-5am 0
   bus    737 Belgrave - Lilydale via Kallista,  shapes 8  midday/5h   6  1-5am 0
-  bus    737 Belgrave - Lilydale via Kallista,  shapes 8  midday/5h   5  1-5am 0
-  bus    737 Belgrave - Lilydale via Kallista,  shapes 7  midday/5h   1  1-5am 0
+  bus    737 Belgrave - Lilydale via Kallista,  shapes 7  midday/5h   7  1-5am 0
+  bus    737 Belgrave - Lilydale via Kallista,  shapes 6  midday/5h   1  1-5am 0
   bus    738 Mordialloc - Noble Park Station vi shapes 2  midday/5h   2  1-5am 0
-  bus    738 Mordialloc - Noble Park Station vi shapes 2  midday/5h   3  1-5am 0
+  bus    738 Mordialloc - Noble Park Station vi shapes 2  midday/5h   6  1-5am 0
   bus    738 Mordialloc - Noble Park Station vi shapes 2  midday/5h   1  1-5am 0
   bus    740 Mitcham - Vermont East via Reserve shapes 2  midday/5h   0  1-5am 0
-  bus    740 Mitcham - Vermont East via Reserve shapes 3  midday/5h   0  1-5am 0
+  bus    740 Mitcham - Vermont East via Reserve shapes 2  midday/5h   0  1-5am 0
   bus    740 Mitcham - Vermont East via Reserve shapes 2  midday/5h   0  1-5am 0
   bus    742 Belgrave - Gembrook                shapes 4  midday/5h   2  1-5am 0
-  bus    742 Belgrave - Gembrook                shapes 4  midday/5h   7  1-5am 0
+  bus    742 Belgrave - Gembrook                shapes 8  midday/5h   2  1-5am 0
   bus    742 Belgrave - Gembrook                shapes 6  midday/5h   3  1-5am 0
   bus    745 Knox City SC -  Bayswater          shapes 4  midday/5h   1  1-5am 0
   bus    753 Oakleigh - Box Hill via Clayton, M shapes 2  midday/5h   1  1-5am 0
-  bus    753 Oakleigh - Box Hill via Clayton, M shapes 4  midday/5h  11  1-5am 0
+  bus    753 Oakleigh - Box Hill via Clayton, M shapes 3  midday/5h   9  1-5am 0
   bus    754 Chirnside Park - Knox City via Cro shapes 2  midday/5h   2  1-5am 0
-  bus    754 Chirnside Park - Knox City via Cro shapes 4  midday/5h   6  1-5am 0
+  bus    754 Chirnside Park - Knox City via Cro shapes 4  midday/5h   7  1-5am 0
   bus    754 Chirnside Park - Knox City via Cro shapes 2  midday/5h   0  1-5am 0
   bus    755 Belgrave - Lilydale via Kallista,  shapes 7  midday/5h   3  1-5am 0
-  bus    755 Belgrave - Lilydale via Kallista,  shapes 7  midday/5h   8  1-5am 0
+  bus    755 Belgrave - Lilydale via Kallista,  shapes 6  midday/5h   6  1-5am 0
   bus    755 Belgrave - Lilydale via Kallista,  shapes 1  midday/5h   1  1-5am 0
-  bus    757 Knox City - Scoresby via Old Orcha shapes 2  midday/5h   3  1-5am 0
-  bus    758 Knox City - Knoxfield via Wallace  shapes 4  midday/5h   4  1-5am 0
+  bus    757 Knox City - Scoresby via Old Orcha shapes 2  midday/5h   2  1-5am 0
+  bus    758 Knox City - Knoxfield via Wallace  shapes 4  midday/5h   2  1-5am 0
   bus    760 Cranbourne - Seaford via Carrum Do shapes 2  midday/5h   7  1-5am 0
   bus    765 Lilydale Station - Chirnside Park  shapes 2  midday/5h   7  1-5am 0
-  bus    765 Lilydale Station - Chirnside Park  shapes 2  midday/5h   3  1-5am 0
+  bus    765 Lilydale Station - Chirnside Park  shapes 2  midday/5h   5  1-5am 0
   bus    765 Lilydale Station - Chirnside Park  shapes 3  midday/5h   1  1-5am 0
   bus    766 Box Hill Station - Burwood via Sur shapes 2  midday/5h  10  1-5am 0
   bus    767 Southland - Box Hill Station via C shapes 2  midday/5h  16  1-5am 0
@@ -716,11 +715,10 @@ routes written: 706 · trams 24 · stops 24015
   bus    941 Sunshine Station - Watergardens St shapes 2  midday/5h   0  1-5am 0
   bus    941 Sunshine Station - Watergardens St shapes 2  midday/5h   0  1-5am 0
   bus    943 Watergardens Station - Melton via  shapes 4  midday/5h   0  1-5am 0
-  bus    943 Watergardens Station - Melton via  shapes 1  midday/5h   0  1-5am 0
   bus    947 Footscray - Newport Station via Al shapes 2  midday/5h   0  1-5am 0
   bus    949 Williams Landing Station - Altona  shapes 1  midday/5h   0  1-5am 0
   bus    951 Brunswick Station - Glenroy Statio shapes 2  midday/5h   0  1-5am 0
-  bus    953 Broadmeadows Station - Craigieburn shapes 2  midday/5h   0  1-5am 0
+  bus    953 Broadmeadows Station - Craigieburn shapes 4  midday/5h   0  1-5am 0
   bus    959 City - Broadmeadows Station via Ni shapes 4  midday/5h   0  1-5am 0
   bus    965 Night Bus - Lilydale - Woori Yallo shapes 6  midday/5h   0  1-5am 0
   bus    967 Glen Waverley Station - Croydon St shapes 4  midday/5h   0  1-5am 0
