@@ -1,7 +1,39 @@
 {
-"fetched": "2026-12-06T08:18",
+"fetched": "2026-12-07T10:05",
 "source": "https://secure.toronto.ca/opendata/cart/road_restrictions/v3?format=json",
 "permits": [
+{
+"id": "Tor-RD1H2026-2518-5",
+"street": "Yonge St",
+"extent": "Yonge St 25 m South of Scrivener Sq to 23 m South of Marlborough Ave",
+"kind": "closed",
+"both": true,
+"start": "2026-11-25T07:00",
+"end": "2026-12-23T16:30",
+"hours": "07:00\u201316:30",
+"days": "weekdays",
+"who": "Powerline Plus Ltd",
+"desc": "Installation of duct banks through open cut excavation.",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.39088,
+43.68029
+],
+[
+-79.39073,
+43.6799
+],
+[
+-79.39073,
+43.6799
+],
+[
+-79.39065,
+43.6797
+]
+]
+},
 {
 "id": "Tor-RD52026-8119",
 "street": "Bloor St W",
@@ -43,38 +75,6 @@
 [
 -79.54127,
 43.64049
-]
-]
-},
-{
-"id": "Tor-RD1H2026-2518-5",
-"street": "Yonge St",
-"extent": "Yonge St 25 m South of Scrivener Sq to 23 m South of Marlborough Ave",
-"kind": "closed",
-"both": true,
-"start": "2026-11-25T07:00",
-"end": "2026-12-23T16:30",
-"hours": "07:00\u201316:30",
-"days": "weekdays",
-"who": "Powerline Plus Ltd",
-"desc": "Installation of duct banks through open cut excavation.",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.39088,
-43.68029
-],
-[
--79.39073,
-43.6799
-],
-[
--79.39073,
-43.6799
-],
-[
--79.39065,
-43.6797
 ]
 ]
 },
