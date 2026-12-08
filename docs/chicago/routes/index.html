@@ -433,7 +433,7 @@ h2{margin:0;font-family:var(--display);font-weight:800;font-size:26px;line-heigh
     return out.sort((a, b) => fam(a.rid) - fam(b.rid) || (parseInt(D.routes[a.rid][0]) || 999) - (parseInt(D.routes[b.rid][0]) || 999));
   }
 
-  // ---- live arrivals (functions/api/arrivals.js reads the agency's realtime feed): "6, 18, 32 min" ----
+  // ---- live arrivals (worker/arrivals.js reads the agency's realtime feed): "6, 18, 32 min" ----
   const LIVE = RS.live && RS.live.api;
   let liveSkew = 0, liveTimer = null, liveRun = null;
   async function fetchLive(stopIds) {

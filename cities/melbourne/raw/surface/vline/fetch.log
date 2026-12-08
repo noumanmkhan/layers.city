@@ -1,59 +1,59 @@
-  got https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip 294363511 bytes
+  got https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip 275885031 bytes
   merged 2 feeds into one: ['agency.txt', 'calendar.txt', 'calendar_dates.txt', 'levels.txt', 'pathways.txt', 'routes.txt', 'shapes.txt', 'stop_times.txt', 'stops.txt', 'transfers.txt', 'trips.txt']
-routes kept: 65
-feed 2026-11-25 - 2027-02-28 · week from 2026-12-14 · days {'wk': '2026-12-16', 'sat': '2026-12-19', 'sun': '2026-12-20'}
-trips in the week: 2181
-rapid lines written: [('Albury', 'rail', 8), ('Ararat', 'rail', 10), ('Echuca', 'rail', 7), ('Bendigo', 'rail', 5), ('Geelong', 'rail', 5), ('Seymour', 'rail', 11), ('Ballarat', 'rail', 4), ('Swan Hill', 'rail', 5), ('Traralgon', 'rail', 8), ('Bairnsdale', 'rail', 8), ('Shepparton', 'rail', 3), ('Maryborough', 'rail', 4), ('Warrnambool', 'rail', 9)] · platforms 110
-sched.json: 973 stops · 45 kinds of day · 4592 span lists · 812418 bytes
-routes written: 51 · trams 0 · stops 850
-  coach Coach 995 Warrnambool - Melbourne via Ararat shapes 4  midday/5h   0  1-5am 0
-  coach Coach ABY Albury - Melbourne via Seymour     shapes 6  midday/5h   1  1-5am 0
-  coach Coach ART Ararat - Melbourne via Ballarat    shapes 3  midday/5h   0  1-5am 0
-  coach Coach BAT Ballarat/Wendouree - Melbourne via shapes 5  midday/5h   0  1-5am 0
-  coach Coach BDE Bairnsdale - Melbourne via Sale &  shapes 7  midday/5h   1  1-5am 1
-  coach Coach BGO Bendigo - Melbourne via Gisborne   shapes 5  midday/5h   0  1-5am 0
-  coach Coach EC2 Echuca/Moama - Melbourne via Shepp shapes 10  midday/5h   1  1-5am 0
-  coach Coach ECH Echuca/Moama - Melbourne via Bendi shapes 4  midday/5h   1  1-5am 0
-  coach Coach GEL Geelong - Melbourne                shapes 5  midday/5h   0  1-5am 0
-  coach Coach SER Seymour - Melbourne via Broadmeado shapes 6  midday/5h   0  1-5am 0
-  coach Coach SWL Swan Hill - Melbourne via Bendigo  shapes 7  midday/5h   0  1-5am 0
+routes kept: 66
+feed 2026-12-03 - 2027-03-07 · week from 2026-12-21 · days {'wk': '2026-12-23', 'sat': '2026-12-26', 'sun': '2026-12-27'}
+trips in the week: 1811
+rapid lines written: [('Albury', 'rail', 2), ('Ararat', 'rail', 6), ('Echuca', 'rail', 4), ('Bendigo', 'rail', 3), ('Geelong', 'rail', 8), ('Seymour', 'rail', 7), ('Ballarat', 'rail', 4), ('Swan Hill', 'rail', 4), ('Traralgon', 'rail', 2), ('Bairnsdale', 'rail', 3), ('Shepparton', 'rail', 5), ('Maryborough', 'rail', 4), ('Warrnambool', 'rail', 5)] · platforms 110
+sched.json: 972 stops · 39 kinds of day · 4338 span lists · 733753 bytes
+routes written: 51 · trams 0 · stops 839
+  coach Coach 995 Warrnambool - Melbourne via Ararat shapes 2  midday/5h   0  1-5am 0
+  coach Coach ABY Albury - Melbourne via Seymour     shapes 8  midday/5h   1  1-5am 0
+  coach Coach ART Ararat - Melbourne via Ballarat    shapes 2  midday/5h   0  1-5am 0
+  coach Coach BAT Ballarat/Wendouree - Melbourne via shapes 2  midday/5h   0  1-5am 0
+  coach Coach BDE Bairnsdale - Melbourne via Sale &  shapes 6  midday/5h   1  1-5am 1
+  coach Coach BGO Bendigo - Melbourne via Gisborne   shapes 2  midday/5h   0  1-5am 0
+  coach Coach EC2 Echuca/Moama - Melbourne via Shepp shapes 4  midday/5h   1  1-5am 0
+  coach Coach ECH Echuca/Moama - Melbourne via Bendi shapes 2  midday/5h   1  1-5am 0
+  coach Coach GEL Geelong - Melbourne                shapes 2  midday/5h   0  1-5am 0
+  coach Coach SER Seymour - Melbourne via Broadmeado shapes 4  midday/5h   0  1-5am 0
+  coach Coach SWL Swan Hill - Melbourne via Bendigo  shapes 5  midday/5h   0  1-5am 0
   coach Coach TRN Traralgon - Melbourne via Morwell, shapes 5  midday/5h   0  1-5am 0
   coach Coach V02 Adelaide - Melbourne via Horsham,  shapes 6  midday/5h   1  1-5am 0
-  coach Coach V03 Adelaide - Melbourne via Nhill & B shapes 8  midday/5h   0  1-5am 0
-  coach Coach V06 Ballarat - Warrnambool via Skipton shapes 6  midday/5h   1  1-5am 0
+  coach Coach V03 Adelaide - Melbourne via Nhill & B shapes 3  midday/5h   0  1-5am 0
+  coach Coach V06 Ballarat - Warrnambool via Skipton shapes 4  midday/5h   1  1-5am 0
   coach Coach V07 Barmah - Melbourne via Shepparton  shapes 4  midday/5h   1  1-5am 0
-  coach Coach V09 Batemans Bay - Melbourne via Bairn shapes 7  midday/5h   1  1-5am 0
-  coach Coach V10 Barham - Melbourne via Bendigo     shapes 8  midday/5h   0  1-5am 0
-  coach Coach V11 Albury - Bendigo via Wangaratta &  shapes 5  midday/5h   1  1-5am 0
+  coach Coach V09 Batemans Bay - Melbourne via Bairn shapes 6  midday/5h   1  1-5am 0
+  coach Coach V10 Barham - Melbourne via Bendigo     shapes 2  midday/5h   0  1-5am 0
+  coach Coach V11 Albury - Bendigo via Wangaratta &  shapes 2  midday/5h   1  1-5am 0
   coach Coach V13 Canberra - Melbourne via Bairnsdal shapes 3  midday/5h   0  1-5am 0
-  coach Coach V14 Canberra - Melbourne via Albury    shapes 8  midday/5h   1  1-5am 0
-  coach Coach V15 Cowes and Inverloch - Melbourne vi shapes 6  midday/5h   4  1-5am 0
-  coach Coach V16 Portland - Casterton - Hamilton -  shapes 4  midday/5h   1  1-5am 0
-  coach Coach V17 Corowa - Melbourne via Rutherglen  shapes 5  midday/5h   1  1-5am 0
-  coach Coach V18 Daylesford - Melbourne via  Wooden shapes 6  midday/5h   1  1-5am 0
+  coach Coach V14 Canberra - Melbourne via Albury    shapes 2  midday/5h   1  1-5am 0
+  coach Coach V15 Cowes and Inverloch - Melbourne vi shapes 7  midday/5h   4  1-5am 0
+  coach Coach V16 Portland - Casterton - Hamilton -  shapes 6  midday/5h   1  1-5am 0
+  coach Coach V17 Corowa - Melbourne via Rutherglen  shapes 2  midday/5h   1  1-5am 0
+  coach Coach V18 Daylesford - Melbourne via  Wooden shapes 2  midday/5h   1  1-5am 0
   coach Coach V19 Donald - Melbourne via Bendigo     shapes 2  midday/5h   0  1-5am 0
-  coach Coach V20 Deniliquin - Melbourne via Moama,  shapes 13  midday/5h   0  1-5am 0
-  coach Coach V22 Geelong - Bendigo via Ballarat     shapes 4  midday/5h   1  1-5am 0
-  coach Coach V24 Halls Gap - Melbourne via Stawell  shapes 6  midday/5h   0  1-5am 0
+  coach Coach V20 Deniliquin - Melbourne via Moama,  shapes 6  midday/5h   0  1-5am 0
+  coach Coach V22 Geelong - Bendigo via Ballarat     shapes 2  midday/5h   1  1-5am 0
+  coach Coach V24 Halls Gap - Melbourne via Stawell  shapes 3  midday/5h   0  1-5am 0
   coach Coach V25 Marlo - Lake Tyers Beach - Melbour shapes 7  midday/5h   3  1-5am 1
-  coach Coach V27 Maryborough - Melbourne via Castle shapes 5  midday/5h   1  1-5am 0
+  coach Coach V27 Maryborough - Melbourne via Castle shapes 4  midday/5h   1  1-5am 0
   coach Coach V28 Mt Buller/Mansfield - Melbourne vi shapes 4  midday/5h   1  1-5am 0
-  coach Coach V29 Mount Gambier - Melbourne via Hami shapes 8  midday/5h   1  1-5am 0
+  coach Coach V29 Mount Gambier - Melbourne via Hami shapes 4  midday/5h   1  1-5am 0
   coach Coach V30 Mount Gambier - Melbourne via Warr shapes 7  midday/5h   1  1-5am 1
-  coach Coach V31 Mildura - Albury via Kerang & Shep shapes 6  midday/5h   2  1-5am 1
-  coach Coach V32 Mildura - Ballarat via Swan Hill & shapes 8  midday/5h   1  1-5am 0
-  coach Coach V34 Mildura - Melbourne via Ballarat & shapes 4  midday/5h   0  1-5am 0
-  coach Coach V35 Mildura - Melbourne via Swan Hill  shapes 7  midday/5h   2  1-5am 0
-  coach Coach V36 Mulwala - Melbourne via Benalla &  shapes 6  midday/5h   1  1-5am 0
-  coach Coach V37 Nhill - Melbourne via Ararat & Bal shapes 7  midday/5h   3  1-5am 1
-  coach Coach V38 Ouyen - Melbourne via Warracknabea shapes 7  midday/5h   1  1-5am 0
-  coach Coach V39 Sea Lake - Melbourne via Charlton  shapes 8  midday/5h   0  1-5am 0
-  coach Coach V41 Griffith - Melbourne via Shepparto shapes 10  midday/5h   1  1-5am 2
+  coach Coach V31 Mildura - Albury via Kerang & Shep shapes 3  midday/5h   2  1-5am 1
+  coach Coach V32 Mildura - Ballarat via Swan Hill & shapes 4  midday/5h   1  1-5am 0
+  coach Coach V34 Mildura - Melbourne via Ballarat & shapes 5  midday/5h   0  1-5am 0
+  coach Coach V35 Mildura - Melbourne via Swan Hill  shapes 3  midday/5h   2  1-5am 0
+  coach Coach V36 Mulwala - Melbourne via Benalla &  shapes 2  midday/5h   1  1-5am 0
+  coach Coach V37 Nhill - Melbourne via Ararat & Bal shapes 8  midday/5h   3  1-5am 1
+  coach Coach V38 Ouyen - Melbourne via Warracknabea shapes 3  midday/5h   1  1-5am 0
+  coach Coach V39 Sea Lake - Melbourne via Charlton  shapes 4  midday/5h   0  1-5am 0
+  coach Coach V41 Griffith - Melbourne via Shepparto shapes 11  midday/5h   1  1-5am 2
   coach Coach V43 Sale - Melbourne via Maffra & Trar shapes 7  midday/5h   1  1-5am 0
-  coach Coach V47 Sydney - Adelaide via Albury       shapes 8  midday/5h   0  1-5am 1
-  coach Coach V50 Warrnambool - Melbourne via Apollo shapes 4  midday/5h   5  1-5am 0
+  coach Coach V47 Sydney - Adelaide via Albury       shapes 2  midday/5h   0  1-5am 1
+  coach Coach V50 Warrnambool - Melbourne via Apollo shapes 5  midday/5h   5  1-5am 0
   coach Coach V52 Yarram - Melbourne via Koo Wee Rup shapes 4  midday/5h   3  1-5am 0
-  coach Coach WBL Warrnambool - Melbourne via Colac  shapes 4  midday/5h   0  1-5am 0
-  coach Coach als Alexandra - Seymour via Yea        shapes 4  midday/5h   0  1-5am 0
+  coach Coach WBL Warrnambool - Melbourne via Colac  shapes 2  midday/5h   0  1-5am 0
+  coach Coach als Alexandra - Seymour via Yea        shapes 2  midday/5h   0  1-5am 0
   coach Coach mtb Mount Beauty - Melbourne via Brigh shapes 9  midday/5h   2  1-5am 0
-  coach Coach pay Paynesville - Melbourne via Bairns shapes 6  midday/5h   1  1-5am 0
+  coach Coach pay Paynesville - Melbourne via Bairns shapes 3  midday/5h   1  1-5am 0

@@ -1,26 +1,27 @@
-listing: 557 events over 28 pages
-  retry https://whatson.melbourne.vic.gov.au/things-to-do/melbourne-an-insiders-walk HTTP Error 403: Forbidden
-  retry https://whatson.melbourne.vic.gov.au/things-to-do/melbourne-an-insiders-walk HTTP Error 403: Forbidden
-  page /things-to-do/melbourne-an-insiders-walk HTTP Error 403: Forbidden
-  retry https://whatson.melbourne.vic.gov.au/things-to-do/new-years-eve-at-langlands-res HTTP Error 403: Forbidden
-  retry https://whatson.melbourne.vic.gov.au/things-to-do/new-years-eve-at-langlands-res HTTP Error 403: Forbidden
+listing: 548 events over 28 pages
+  retry https://whatson.melbourne.vic.gov.au/things-to-do/christmas/12-days-of-christmas HTTP Error 403: Forbidden
+  retry https://whatson.melbourne.vic.gov.au/things-to-do/christmas/12-days-of-christmas HTTP Error 403: Forbidden
+  page /things-to-do/christmas/12-days-of-christmas HTTP Error 403: Forbidden
+  retry https://whatson.melbourne.vic.gov.au/things-to-do/crown-christmas-river-show HTTP Error 403: Forbidden
+  retry https://whatson.melbourne.vic.gov.au/things-to-do/crown-christmas-river-show HTTP Error 403: Forbidden
   50 pages
-  retry https://whatson.melbourne.vic.gov.au/things-to-do/feng-mengbo-long-march-restart HTTP Error 403: Forbidden
-  retry https://whatson.melbourne.vic.gov.au/things-to-do/feng-mengbo-long-march-restart HTTP Error 403: Forbidden
-  page /things-to-do/feng-mengbo-long-march-restart HTTP Error 403: Forbidden
-  retry https://whatson.melbourne.vic.gov.au/things-to-do/new-years-eve-at-botanical-hot HTTP Error 403: Forbidden
-  retry https://whatson.melbourne.vic.gov.au/things-to-do/new-years-eve-at-botanical-hot HTTP Error 403: Forbidden
-  page /things-to-do/new-years-eve-at-botanical-hotel HTTP Error 403: Forbidden
-  retry https://whatson.melbourne.vic.gov.au/things-to-do/new-years-eve-at-bearbrass HTTP Error 403: Forbidden
-  retry https://whatson.melbourne.vic.gov.au/things-to-do/christmas-day-dining-at-afloat HTTP Error 403: Forbidden
-  retry https://whatson.melbourne.vic.gov.au/things-to-do/christmas-day-dining-at-afloat HTTP Error 403: Forbidden
-  page /things-to-do/christmas-day-dining-at-afloat HTTP Error 403: Forbidden
-  retry https://whatson.melbourne.vic.gov.au/things-to-do/sunday-night-stand-up-comedy-s HTTP Error 403: Forbidden
-  retry https://whatson.melbourne.vic.gov.au/things-to-do/sunday-night-stand-up-comedy-s HTTP Error 403: Forbidden
+  retry https://whatson.melbourne.vic.gov.au/things-to-do/christmas-day-lunch-at-hophaus HTTP Error 403: Forbidden
+  retry https://whatson.melbourne.vic.gov.au/things-to-do/christmas-day-lunch-at-hophaus HTTP Error 403: Forbidden
   100 pages
-pages: 102 fetched, 556 kept
+  retry https://whatson.melbourne.vic.gov.au/things-to-do/heartfulness-meditation-and-we HTTP Error 403: Forbidden
+  retry https://whatson.melbourne.vic.gov.au/things-to-do/heartfulness-meditation-and-we HTTP Error 403: Forbidden
+  150 pages
+  retry https://whatson.melbourne.vic.gov.au/things-to-do/maestro-impro-2026 HTTP Error 403: Forbidden
+  200 pages
+  retry https://whatson.melbourne.vic.gov.au/things-to-do/wankernomics-show_4v-1_final_u HTTP Error 403: Forbidden
+  retry https://whatson.melbourne.vic.gov.au/things-to-do/asian-cinema-collective-love-l HTTP Error 403: Forbidden
+  retry https://whatson.melbourne.vic.gov.au/things-to-do/gingerbread-making-workshop HTTP Error 403: Forbidden
+  retry https://whatson.melbourne.vic.gov.au/things-to-do/gingerbread-making-workshop HTTP Error 403: Forbidden
+  250 pages
+  300 pages
+pages: 325 fetched, 548 kept
   address layers: ['open-data-platform:address', 'open-data-platform:address_main', 'open-data-platform:address_sup', 'open-data-platform:v_property_mp_address']
   using open-data-platform:address ; fields {'ufi': 817464285, 'pfi': '51566847', 'property_pfi': '1334321', 'ezi_address': '136 DAVID HILL ROAD MONBULK 3793', 'source': 'LGO', 'source_verified': '2009-12-09T00:00:00Z', 'is_primary': 'Y', 'property_status': 'A', 'geocode_feature': 'V', 'distance_related_flag': 'N', 'location_descriptor': None, 'blg_unit_type': None, 'hsa_flag': 'N', 'hsa_unit_id': None, 'blg_unit_prefix_1': None, 'blg_unit_id_1': None, 'blg_unit_suffix_1': None, 'blg_unit_prefix_2': None, 'blg_unit_id_2': None, 'blg_unit_suffix_2': None, 'floor_type': None, 'floor_prefix_1': None, 'floor_no_1': None, 'floor_suffix_1': None, 'floor_prefix_2': None, 'floor_no_2': None, 'floor_suffix_2': None, 'building_name': None, 'complex_name': None, 'house_prefix_1': None, 'house_number_1': 136, 'house_suffix_1': None, 'house_prefix_2': None, 'house_number_2': None, 'house_suffix_2': None, 'disp_prefix_1': None, 'disp_number_1': None, 'disp_suffix_1': None, 'disp_prefix_2': None, 'disp_number_2': None, 'disp_suffix_2': None, 'road_name': 'DAVID HILL', 'road_type': 'ROAD', 'road_suffix': None, 'locality_name': 'MONBULK', 'lga_code': '377', 'state': 'VIC', 'postcode': '3793', 'mesh_block': '20660530000', 'num_road_address': '136 DAVID HILL ROAD', 'num_address': '136', 'address_class': 'S', 'add_access_type': 'L', 'outside_property': 'N', 'complex_site': 'N', 'label_address': 'Y', 'feature_quality_id': None, 'pfi_created': None, 'ufi_created': '2023-12-19T02:36:12Z', 'ufi_old': 460359887, 'task_id': 417948}
-placed: Counter({'address': 178, 'near': 77, 'known': 65, 'street': 44, None: 21, 'corner': 1}) ; unplaced venues: ['-', 'APY Gallery', 'Aster Cocktail & Wine', 'Christmas River Show', 'East End', 'Eureka 89 - Dining & Events', 'Federation Wharf', 'Ludlow Bar & Dining Room', 'Melbourne River Cruises - Federation Wharf', 'Metropolis Events', 'Nona Lee Sports Centre', 'Ponyfish Island', 'Sticky Institute', 'Yamagen Melbourne']
-394 events at 167 places, 2026-12-01 to 2026-12-15
-Events page: 556 events (25 with no place, 2 outside the City), 2026-12-01 to 2026-12-31
+placed: Counter({'address': 198, 'near': 83, 'known': 68, 'street': 46, None: 23, 'corner': 1}) ; unplaced venues: ['-', 'APY Gallery', 'Aster Cocktail & Wine', 'Christmas River Show', 'East End', 'Eureka 89 - Dining & Events', 'Federation Wharf', 'Ludlow Bar & Dining Room', 'Melbourne River Cruises - Federation Wharf', 'Melbourne Skydeck', 'Metropolis Events', 'Nona Lee Sports Centre', 'Ponyfish Island', 'Sticky Institute', 'Swanston Street & Little Collins Street', 'Whitehart Bar', 'Yamagen Melbourne']
+388 events at 161 places, 2026-12-08 to 2026-12-22
+Events page: 548 events (28 with no place, 0 outside the City), 2026-12-08 to 2027-01-07

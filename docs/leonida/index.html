@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leonida Layers</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css" rel="stylesheet">
+<style>
+/* VOICE: a civic layers map, but for a sunny fictional state: confident, playful, tidy
+   IDEA: the Layers.City side panel of toggles, pointed at Leonida instead of Toronto
+   PICTURE: the map itself, full bleed, with the panel floating like a map legend
+   COLOUR and TYPE: Gulf teal water, warm sand panel, coral accent; Archivo + Inter
+   LAYOUT: map fills the screen, panel left on desktop, bottom sheet on phones */
+:root{color-scheme:light dark;--bg:light-dark(#fffaf2,#14201f);--ink:light-dark(#18302f,#eef5f2);--mut:light-dark(#5d6f6c,#9fb3ae);--line:light-dark(#e8dccb,#2b3c3a);--acc:#ff5a5f;--panel:light-dark(rgba(255,250,242,.96),rgba(20,32,31,.95))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:#2e8fb0;color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;overflow:hidden}
+#map{position:absolute;inset:0}
+.panel{position:absolute;top:12px;left:12px;bottom:12px;width:310px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 40px rgba(0,30,40,.25);display:flex;flex-direction:column;z-index:2;overflow:hidden}
+.head{padding:16px 16px 10px}
+h1{font:800 26px/1.05 Archivo,sans-serif;margin:0;letter-spacing:-.01em}
+h1 b{color:var(--acc)}
+.sub{color:var(--mut);font-size:13px;margin:4px 0 0}.sub a{color:inherit}
+.search{margin:10px 0 0;position:relative}
+.search input{width:100%;font:16px Inter,sans-serif;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:light-dark(#fff,#0f1918);color:var(--ink)}
+.search input:focus{outline:2px solid var(--acc);outline-offset:1px}
+.res{position:absolute;left:0;right:0;top:44px;background:var(--bg);border:1px solid var(--line);border-radius:10px;max-height:260px;overflow:auto;display:none;z-index:5;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.res button{display:block;width:100%;text-align:left;background:none;border:0;padding:8px 12px;font:14px Inter,sans-serif;color:var(--ink);cursor:pointer;min-height:40px}
+.res button:hover,.res button:focus{background:light-dark(#f3e9da,#203130)}
+.res small{color:var(--mut);display:block;font-size:12px}
+.body{overflow:auto;padding:0 8px 12px;flex:1}
+.sec{font:700 12px Archivo,sans-serif;color:var(--mut);margin:14px 8px 4px}
+.seg{display:flex;gap:4px;margin:0 8px;background:light-dark(#f1e6d6,#0f1918);border-radius:10px;padding:3px}
+.seg button{flex:1;border:0;background:none;font:600 13px Inter,sans-serif;color:var(--mut);padding:8px 4px;border-radius:8px;cursor:pointer;min-height:36px}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.tg{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:9px;cursor:pointer;min-height:40px;user-select:none}
+.tg:hover{background:light-dark(#f5ecdf,#1c2b2a)}
+.tg input{position:absolute;opacity:0;pointer-events:none}
+.sw{flex:none;width:30px;height:18px;border-radius:10px;background:light-dark(#d9cdbb,#3a4d4a);position:relative;transition:background .15s}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .15s}
+.tg input:checked+.sw{background:var(--c,var(--acc))}
+.tg input:checked+.sw::after{transform:translateX(12px)}
+.tg input:focus-visible+.sw{outline:2px solid var(--acc);outline-offset:2px}
+.tg .nm{flex:1}
+.tg .n{color:var(--mut);font-size:12px;font-variant-numeric:tabular-nums}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--c)}
+.foot{border-top:1px solid var(--line);padding:10px 16px;font-size:12px;color:var(--mut)}
+.foot a{color:inherit}
+.coord{position:absolute;right:12px;bottom:30px;z-index:2;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 9px;font:12px Inter,sans-serif;color:var(--mut);font-variant-numeric:tabular-nums}
+.load{position:absolute;inset:0;display:grid;place-items:center;z-index:9;background:#2e8fb0;color:#fff;font:700 20px Archivo,sans-serif;transition:opacity .4s}
+.load small{display:block;font:500 13px Inter,sans-serif;opacity:.85;margin-top:6px;text-align:center}
+.maplibregl-popup-content{background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 12px;font:14px/1.4 Inter,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.2)}
+.maplibregl-popup-tip{border-top-color:var(--bg)!important;border-bottom-color:var(--bg)!important}
+.pop b{font:700 15px Archivo,sans-serif;display:block}
+.pop .k{color:var(--mut);font-size:12px}
+.pop a{color:var(--acc);font-weight:600}
+.toggle{display:none}
+@media(max-width:700px){
+ .panel{top:auto;left:0;right:0;bottom:0;width:auto;height:46vh;border-radius:16px 16px 0 0;transition:height .2s}
+ .panel.min{height:118px}
+ .toggle{display:block;position:absolute;right:12px;top:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 10px;font:600 13px Inter,sans-serif;min-height:36px}
+ .head{position:relative}
+ .coord{bottom:auto;top:12px;right:auto;left:12px}
+}
+</style>
+</head>
+<body>
+<div class="load" id="load"><div>Loading Leonida…<small id="prog">Fetching the map</small></div></div>
+<div id="map"></div>
+<aside class="panel" id="panel">
+ <div class="head">
+  <h1>Leonida <b>Layers</b></h1>
+  <p class="sub">An explorable map of GTA VI's fictional state. An unofficial fan prototype from <a href="/">Layers.City</a>.</p>
+  <button class="toggle" id="tgl" aria-expanded="true">Layers</button>
+  <div class="search"><input id="q" type="search" placeholder="Search places and neighbourhoods" autocomplete="off" aria-label="Search"><div class="res" id="res" role="listbox"></div></div>
+ </div>
+ <div class="body" id="bd">
+  <div class="sec">Base map</div>
+  <div class="seg" role="group" aria-label="Base map">
+   <button data-base="game" aria-pressed="true">In-game map</button>
+   <button data-base="drawn" aria-pressed="false">Drawn</button>
+  </div>
+  <div class="sec">The land</div>
+  <div id="g-land"></div>
+  <div class="sec">Areas</div>
+  <div id="g-areas"></div>
+  <div class="sec">Places</div>
+  <div id="g-pts"></div>
+ </div>
+ <div class="foot">Map tiles and landmarks: <a href="https://map.gtadb.org">gtadb.org</a> (CC BY 4.0). Places: <a href="https://gta6help.com/map/data/">GTA6Help</a> with GTAVIMap by jeanropke. Land, areas and neighbourhoods were traced automatically and are rough. Leonida © Rockstar Games.</div>
+</aside>
+<div class="coord" id="coord">Leonida, game metres</div>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LAND=[
+ {id:'urban',name:'Built-up areas',c:'#9f8fc9',on:true},
+ {id:'green',name:'Woods, parks and wetlands',c:'#5fa463',on:false},
+ {id:'beach',name:'Beaches and sand',c:'#e9b85c',on:false},
+];
+const AREAS=[
+ {id:'regions',name:'Cities and counties',c:'#ff5a5f',on:true},
+ {id:'districts',name:'Neighbourhoods',c:'#2a6f97',on:false},
+];
+const PTS=[
+ {id:'landmarks',name:'Landmarks and sights',c:'#ff5a5f',on:true},
+ {id:'transit',name:'Trains, buses and ferries',c:'#2563eb',on:false},
+ {id:'driving',name:'Gas, EV charging and car care',c:'#0f9d8a',on:false},
+ {id:'food',name:'Food and drink',c:'#f08c00',on:false},
+ {id:'shops',name:'Shops',c:'#b5179e',on:false},
+ {id:'money',name:'Banks and ATMs',c:'#3f8f2f',on:false},
+ {id:'rec',name:'Sports and leisure',c:'#7048e8',on:false},
+ {id:'twins',name:'Real-world twins (Miami)',c:'#14213d',on:false},
+];
+let places=[],base='game';
+const prog=$('#prog');
+async function getJSON(u){const r=await fetch(u);if(!r.ok)throw new Error(u);return r.json()}
+const HERE=location.origin+location.pathname.replace(/[^/]*$/,'');
+function toggles(el,list,onchg){
+ el.innerHTML=list.map(t=>`<label class="tg" style="--c:${t.c}"><input type="checkbox" data-id="${t.id}" ${t.on?'checked':''}><span class="sw"></span><span class="nm">${esc(t.name)}</span><span class="n" id="n-${t.id}"></span></label>`).join('');
+ el.addEventListener('change',e=>{const i=e.target;if(i.dataset.id)onchg(i.dataset.id,i.checked)});
+}
+// game metres <-> fake lng/lat (the whole 32,768 m world is one Web Mercator world)
+function toGame(ll){const u=(ll.lng+180)/360,s=Math.sin(ll.lat*Math.PI/180),v=.5-Math.log((1+s)/(1-s))/(4*Math.PI);return [Math.round(u*32768-16384),Math.round(16384-v*32768)]}
+const map=new maplibregl.Map({container:'map',bounds:[[-105.5,-63.1],[26.7,71.5]],fitBoundsOptions:{padding:{top:20,bottom:20,left:innerWidth>700?330:20,right:20}},minZoom:1.4,maxZoom:7.6,renderWorldCopies:false,attributionControl:false,
+ maxBounds:[[-150,-80],[70,84]],
+ style:{version:8,glyphs:location.origin+'/glyphs/{fontstack}/{range}.pbf',sources:{},layers:[{id:'bg',type:'background',paint:{'background-color':'#2e8fb0'}}]}});
+map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
+map.on('mousemove',e=>{const g=toGame(e.lngLat);$('#coord').textContent=`x ${g[0].toLocaleString()} · y ${g[1].toLocaleString()} m`});
+map.on('load',async()=>{
+ try{
+  prog.textContent='Fetching land and areas';
+  const [world,districts,regions,dl,rl]=await Promise.all(['world','districts','regions','districts-lbl','regions-lbl'].map(n=>getJSON('data/'+n+'.json')));
+  prog.textContent='Fetching places';places=await getJSON('data/places.json');
+  build(world,districts,regions,dl,rl);
+  const L=$('#load');L.style.opacity=0;setTimeout(()=>L.remove(),450);
+ }catch(err){prog.textContent='Could not load: '+err.message}
+});
+function vis(id,on){if(map.getLayer(id))map.setLayoutProperty(id,'visibility',on?'visible':'none')}
+function build(world,districts,regions,dl,rl){
+ map.addSource('dl',{type:'geojson',data:dl});map.addSource('rl',{type:'geojson',data:rl});
+ map.addSource('game',{type:'raster',tiles:[HERE+'tiles/{z}/{x}/{y}.jpg'],tileSize:256,minzoom:2,maxzoom:6,bounds:[-132.19,-73.63,56.25,78.63]});
+ map.addLayer({id:'game',type:'raster',source:'game',paint:{'raster-fade-duration':150}});
+ for(const k of ['land','green','urban','beach'])map.addSource(k,{type:'geojson',data:world[k]});
+ map.addLayer({id:'land-fill',type:'fill',source:'land',layout:{visibility:'none'},paint:{'fill-color':'#f4efe3'}});
+ for(const t of LAND){
+  map.addLayer({id:t.id,type:'fill',source:t.id,layout:{visibility:t.on?'visible':'none'},paint:{'fill-color':t.c,'fill-opacity':.35,'fill-outline-color':t.c}});
+ }
+ map.addLayer({id:'coast',type:'line',source:'land',layout:{visibility:'none'},paint:{'line-color':'#1d6f8c','line-width':1}});
+ map.addSource('regions',{type:'geojson',data:regions});
+ map.addSource('districts',{type:'geojson',data:districts});
+ map.addLayer({id:'districts',type:'line',source:'districts',layout:{visibility:'none'},paint:{'line-color':'#2a6f97','line-width':1.2,'line-dasharray':[2,2]}});
+ map.addLayer({id:'districts-lbl',type:'symbol',source:'dl',minzoom:3.6,layout:{visibility:'none','text-field':['get','name'],'text-font':['Inter SemiBold'],'text-size':12,'symbol-placement':'point'},paint:{'text-color':'#123047','text-halo-color':'#fff','text-halo-width':1.6}});
+ map.addLayer({id:'regions',type:'line',source:'regions',paint:{'line-color':'#ff5a5f','line-width':['interpolate',['linear'],['zoom'],1.5,1,5,2.6],'line-opacity':.55}});
+ map.addLayer({id:'regions-lbl',type:'symbol',source:'rl',layout:{'text-field':['get','name'],'text-font':['Inter Bold'],'text-size':['interpolate',['linear'],['zoom'],1.5,10,5,15],'text-transform':'uppercase','text-letter-spacing':.06,'text-max-width':8},paint:{'text-color':'#7a1f24','text-halo-color':'#fff','text-halo-width':2}});
+ const feats=places.map((p,i)=>({type:'Feature',id:i,properties:{g:p[0],i},geometry:{type:'Point',coordinates:[p[3],p[4]]}}));
+ map.addSource('pts',{type:'geojson',data:{type:'FeatureCollection',features:feats}});
+ const counts={};places.forEach(p=>counts[p[0]]=(counts[p[0]]||0)+1);
+ for(const t of PTS){
+  map.addLayer({id:'p-'+t.id,type:'circle',source:'pts',filter:['==',['get','g'],t.id],layout:{visibility:t.on?'visible':'none'},
+   paint:{'circle-color':t.c,'circle-radius':['interpolate',['linear'],['zoom'],1.5,t.id==='twins'?1.4:2,6.5,t.id==='landmarks'?7:5.5],'circle-stroke-color':'#fff','circle-stroke-width':['interpolate',['linear'],['zoom'],1.5,.3,6.5,1.5]}});
+  map.on('click','p-'+t.id,e=>popup(e));
+  map.on('mouseenter','p-'+t.id,()=>map.getCanvas().style.cursor='pointer');
+  map.on('mouseleave','p-'+t.id,()=>map.getCanvas().style.cursor='');
+ }
+ map.addLayer({id:'lm-lbl',type:'symbol',source:'pts',minzoom:4.6,filter:['==',['get','g'],'landmarks'],layout:{'text-field':['get','n'],'text-font':['Inter SemiBold'],'text-size':11,'text-offset':[0,1],'text-anchor':'top','text-optional':true},paint:{'text-color':'#5c1418','text-halo-color':'#fff','text-halo-width':1.4}});
+ // put names on landmark features for labels
+ feats.forEach(f=>{if(f.properties.g==='landmarks')f.properties.n=places[f.properties.i][2]});
+ map.getSource('pts').setData({type:'FeatureCollection',features:feats});
+ PTS.forEach(t=>{const n=$('#n-'+t.id);if(n)n.textContent=(counts[t.id]||0).toLocaleString()});
+ $('#n-districts').textContent=districts.features.length;$('#n-regions').textContent=regions.features.length;
+ searchIndex(districts,regions);
+}
+function popup(e){
+ const f=e.features[0],p=places[f.properties.i];
+ let h=`<div class="pop"><b>${esc(p[2])}</b><span class="k">${esc(p[1])}${p[5]?' · '+esc(p[5]):''}</span>`;
+ if(p[6])h+=`<div style="margin-top:6px">Based on <strong>${esc(p[6])}</strong><br><a href="https://www.openstreetmap.org/?mlat=${encodeURIComponent(p[7])}&mlon=${encodeURIComponent(p[8])}#map=17/${encodeURIComponent(p[7])}/${encodeURIComponent(p[8])}">See the real place</a></div>`;
+ const g=toGame({lng:p[3],lat:p[4]});
+ h+=`<div class="k" style="margin-top:6px">x ${g[0]}, y ${g[1]} · ${p[9]==='gtadb'?'gtadb.org':p[9]==='gtavimap'?'GTAVIMap':'GTA6Help'}</div></div>`;
+ new maplibregl.Popup({maxWidth:'280px'}).setLngLat(f.geometry.coordinates).setHTML(h).addTo(map);
+}
+toggles($('#g-land'),LAND,(id,on)=>vis(id,on));
+toggles($('#g-areas'),AREAS,(id,on)=>{vis(id,on);vis(id+'-lbl',on)});
+toggles($('#g-pts'),PTS,(id,on)=>vis('p-'+id,on)||(id==='landmarks'&&vis('lm-lbl',on)));
+document.querySelectorAll('[data-base]').forEach(b=>b.addEventListener('click',()=>{
+ base=b.dataset.base;document.querySelectorAll('[data-base]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ const drawn=base==='drawn';vis('game',!drawn);vis('land-fill',drawn);vis('coast',drawn);
+ for(const t of LAND)if(map.getLayer(t.id))map.setPaintProperty(t.id,'fill-opacity',drawn?.85:.35);
+ map.setPaintProperty('bg','background-color',drawn?'#9fd3e3':'#2e8fb0');
+}));
+// search
+let SI=[];
+function centroid(g){let x=0,y=0,n=0;const walk=a=>typeof a[0]==='number'?(x+=a[0],y+=a[1],n++):a.forEach(walk);walk(g.coordinates);return [x/n,y/n]}
+function searchIndex(d,r){
+ SI=[...r.features.map(f=>({n:f.properties.name,k:'City or county',c:centroid(f.geometry),z:3.4})),
+  ...d.features.map(f=>({n:f.properties.name,k:'Neighbourhood · '+f.properties.region,c:centroid(f.geometry),z:4.4})),
+  ...places.filter(p=>p[0]!=='twins'&&!/^Unnamed/.test(p[2])).map(p=>({n:p[2],k:p[1]+(p[5]?' · '+p[5]:''),c:[p[3],p[4]],z:5.6}))];
+}
+const q=$('#q'),res=$('#res');
+q.addEventListener('input',()=>{
+ const s=q.value.trim().toLowerCase();if(s.length<2){res.style.display='none';return}
+ const m=SI.filter(x=>x.n.toLowerCase().includes(s)).sort((a,b)=>a.n.toLowerCase().indexOf(s)-b.n.toLowerCase().indexOf(s)).slice(0,12);
+ res.innerHTML=m.length?m.map((x,i)=>`<button data-i="${SI.indexOf(x)}">${esc(x.n)}<small>${esc(x.k)}</small></button>`).join(''):'<button disabled>No matches</button>';
+ res.style.display='block';
+});
+res.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const x=SI[+b.dataset.i];map.flyTo({center:x.c,zoom:x.z});res.style.display='none';q.blur();if(innerWidth<=700)$('#panel').classList.add('min')});
+document.addEventListener('click',e=>{if(!e.target.closest('.search'))res.style.display='none'});
+$('#tgl').addEventListener('click',()=>{const p=$('#panel');p.classList.toggle('min');$('#tgl').setAttribute('aria-expanded',!p.classList.contains('min'))});
+}
+</script>
+</body>
+</html>

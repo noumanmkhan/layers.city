@@ -1,5 +1,5 @@
 {
-"fetched": "2026-11-30T10:15",
+"fetched": "2026-12-07T10:05",
 "source": "https://secure.toronto.ca/opendata/cart/road_restrictions/v3?format=json",
 "permits": [
 {
@@ -35,6 +35,78 @@
 ]
 },
 {
+"id": "Tor-RD52026-8119",
+"street": "Bloor St W",
+"extent": "Bloor St W 25 m East of Aukland Rd to 38 m West of Hepc",
+"kind": "closed",
+"both": true,
+"start": "2026-12-08T09:00",
+"end": "2026-12-15T16:00",
+"hours": "09:00\u201316:00",
+"days": "weekdays",
+"who": "Aqua Tech Solutions Inc",
+"desc": "City Contract -- 23TR-OM-502-A2-ER - EMERGENCY REPAIRS",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.54029,
+43.64071
+],
+[
+-79.54058,
+43.64064
+],
+[
+-79.54058,
+43.64064
+],
+[
+-79.54082,
+43.64059
+],
+[
+-79.54082,
+43.64059
+],
+[
+-79.54098,
+43.64056
+],
+[
+-79.54127,
+43.64049
+]
+]
+},
+{
+"id": "Tor-RD032026-283-1",
+"street": "Yonge St",
+"extent": "Yonge St 93 m North of Gerrard St E to 120 m North of Gerrard St E",
+"kind": "closed",
+"both": true,
+"start": "2026-12-07T22:00",
+"end": "2027-01-04T05:00",
+"hours": "24h",
+"days": "daily",
+"who": "Clearway Utilities",
+"desc": "Scope of work includes new conduit/duct bank installation for the TTC.",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.38248,
+43.65989
+],
+[
+-79.38249,
+43.65991
+],
+[
+-79.38258,
+43.66012
+]
+]
+},
+{
 "id": "Tor-RD1S2026-1435",
 "street": "Birchmount Rd",
 "extent": "Birchmount Rd 15 m North of Florina Blvd to 20 m South of Rolark Dr",
@@ -63,425 +135,13 @@
 ]
 },
 {
-"id": "Tor-RD52026-6079-12",
-"street": "Adelaide St E",
-"extent": "Adelaide St E 15 m Southwest of Lower River St to 23 m Northeast of Power St",
-"kind": "closed",
-"both": true,
-"start": "2026-12-03T21:00",
-"end": "2026-12-04T05:30",
-"hours": "21:00\u201305:30",
-"days": "daily",
-"who": "PCL",
-"desc": "Closures are for Storm structure installations on Eastern Ave",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.35495,
-43.65548
-],
-[
--79.35552,
-43.65508
-],
-[
--79.35552,
-43.65508
-],
-[
--79.35562,
-43.65502
-],
-[
--79.35572,
-43.65497
-],
-[
--79.35587,
-43.6549
-],
-[
--79.35596,
-43.65488
-],
-[
--79.35607,
-43.65484
-],
-[
--79.35617,
-43.65482
-],
-[
--79.35629,
-43.65479
-],
-[
--79.3564,
-43.65477
-],
-[
--79.35653,
-43.65475
-],
-[
--79.3567,
-43.65474
-],
-[
--79.35682,
-43.65474
-],
-[
--79.35697,
-43.65474
-],
-[
--79.35697,
-43.65474
-],
-[
--79.35847,
-43.65487
-],
-[
--79.35847,
-43.65487
-],
-[
--79.35941,
-43.65495
-],
-[
--79.35941,
-43.65495
-],
-[
--79.35982,
-43.65499
-],
-[
--79.36007,
-43.655
-],
-[
--79.36028,
-43.655
-],
-[
--79.36049,
-43.65499
-],
-[
--79.36072,
-43.65496
-],
-[
--79.36072,
-43.65496
-],
-[
--79.36086,
-43.65494
-],
-[
--79.36086,
-43.65494
-],
-[
--79.36105,
-43.6549
-],
-[
--79.36105,
-43.6549
-],
-[
--79.36116,
-43.65487
-],
-[
--79.36134,
-43.65482
-],
-[
--79.36156,
-43.65475
-],
-[
--79.36177,
-43.65466
-],
-[
--79.36195,
-43.65458
-],
-[
--79.36216,
-43.65446
-],
-[
--79.36238,
-43.65431
-],
-[
--79.36253,
-43.65422
-]
-]
-},
-{
-"id": "Tor-RD52026-6079-10-1",
-"street": "Eastern Ave Diversion",
-"extent": "Eastern Ave Diversion 16 m Northeast of Dvp S Eastern Av W Ramp to Richmond St E",
-"kind": "closed",
-"both": true,
-"start": "2026-12-03T21:00",
-"end": "2026-12-04T05:30",
-"hours": "21:00\u201305:30",
-"days": "daily",
-"who": "PCL",
-"desc": "Closures are for Storm structure installations on Eastern Ave",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.35405,
-43.65613
-],
-[
--79.35422,
-43.65606
-],
-[
--79.35422,
-43.65606
-],
-[
--79.35497,
-43.65572
-],
-[
--79.35497,
-43.65572
-],
-[
--79.35585,
-43.65536
-]
-]
-},
-{
-"id": "Tor-RD52026-6079-10-2",
-"street": "Richmond St E",
-"extent": "Richmond St E at St Lawrence St to 87 m East of Cherry St",
-"kind": "closed",
-"both": true,
-"start": "2026-12-03T21:00",
-"end": "2026-12-04T05:30",
-"hours": "21:00\u201305:30",
-"days": "daily",
-"who": "PCL",
-"desc": "Closures are for Storm structure installations on Eastern Ave",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.35585,
-43.65536
-],
-[
--79.35668,
-43.65513
-],
-[
--79.35697,
-43.65506
-],
-[
--79.3573,
-43.655
-],
-[
--79.35732,
-43.655
-]
-]
-},
-{
-"id": "Tor-RD52026-6079-9-2",
-"street": "Eastern Ave Diversion",
-"extent": "Eastern Ave Diversion from Eastern Ave to Broadview Ave",
-"kind": "closed",
-"both": true,
-"start": "2026-12-03T21:00",
-"end": "2026-12-04T05:30",
-"hours": "21:00\u201305:30",
-"days": "daily",
-"who": "PCL",
-"desc": "Closures are for Storm structure installations on Eastern Ave",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.3574,
-43.65452
-],
-[
--79.35697,
-43.65474
-],
-[
--79.35697,
-43.65474
-],
-[
--79.35606,
-43.65517
-],
-[
--79.35585,
-43.65536
-],
-[
--79.35585,
-43.65536
-],
-[
--79.35497,
-43.65572
-],
-[
--79.35497,
-43.65572
-],
-[
--79.35422,
-43.65606
-],
-[
--79.35422,
-43.65606
-],
-[
--79.35343,
-43.65637
-],
-[
--79.35343,
-43.65637
-],
-[
--79.35327,
-43.65644
-],
-[
--79.35327,
-43.65644
-],
-[
--79.35322,
-43.65646
-],
-[
--79.35317,
-43.65648
-],
-[
--79.35314,
-43.6565
-],
-[
--79.35314,
-43.6565
-],
-[
--79.35294,
-43.65657
-],
-[
--79.35294,
-43.65657
-],
-[
--79.35255,
-43.65669
-],
-[
--79.35255,
-43.65669
-],
-[
--79.3525,
-43.6567
-],
-[
--79.35244,
-43.65672
-],
-[
--79.35244,
-43.65672
-],
-[
--79.35244,
-43.65672
-],
-[
--79.35211,
-43.65681
-],
-[
--79.35177,
-43.65687
-],
-[
--79.35153,
-43.65691
-],
-[
--79.35153,
-43.65691
-],
-[
--79.35116,
-43.65697
-],
-[
--79.35089,
-43.65699
-],
-[
--79.35061,
-43.657
-],
-[
--79.35032,
-43.65698
-],
-[
--79.35007,
-43.65695
-],
-[
--79.34986,
-43.65691
-],
-[
--79.34986,
-43.65691
-],
-[
--79.34889,
-43.65666
-]
-]
-},
-{
-"id": "Tor-RD52026-7882-3",
+"id": "Tor-RD52026-8029-1",
 "street": "Kipling N Gardiner C W Ramp",
 "extent": "Kipling N Gardiner C W Ramp 56 m East of Kipling Ave to 33 m North of Kipling Ave",
 "kind": "closed",
 "both": true,
-"start": "2026-12-01T23:00",
-"end": "2026-12-03T05:00",
+"start": "2026-12-07T23:00",
+"end": "2026-12-11T05:00",
 "hours": "23:00\u201305:00",
 "days": "weekdays",
 "who": "GHD Limited",
@@ -623,6 +283,30 @@
 [
 -79.52578,
 43.61848
+]
+]
+},
+{
+"id": "Tor-RD1H2026-2551-1",
+"street": "Dupont St",
+"extent": "Dupont St from Spadina Rd to Madison Ave",
+"kind": "closed",
+"both": true,
+"start": "2026-12-02T07:00",
+"end": "2027-01-31T17:00",
+"hours": "24h",
+"days": "daily",
+"who": "Entera Utility Contractors",
+"desc": "chamber rebuild",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.40709,
+43.67486
+],
+[
+-79.40591,
+43.6751
 ]
 ]
 },

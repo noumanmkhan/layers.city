@@ -4,7 +4,7 @@
   "unlisted": true,
   "title": "Hyderabad · Layers.City",
   "heading": "Hyderabad",
-  "description": "A map of Hyderabad by its revenue boundaries: the four districts and the mandals in and around the Outer Ring Road, known-as names, landmarks, PIN codes, main streets, the ORR and national highways, the Metro and the MMTS.",
+  "description": "A map of Hyderabad by its revenue boundaries: the four districts, their revenue divisions, the mandals in and around the Outer Ring Road and their revenue villages, known-as names, landmarks, PIN codes, main streets, the ORR and national highways, the Metro and the MMTS.",
   "mapLabel": "Map of Hyderabad",
   "locale": "en-IN",
   "distance": "km",
@@ -17,7 +17,7 @@
     {"name": "Himayat Sagar", "at": [17.315, 78.375], "cls": "lake-near river"},
     {"name": "Shamirpet Lake", "at": [17.6, 78.565], "cls": "lake-near river"}
   ],
-  "attribution": "Districts, mandals, lakes, roads, the Metro and the MMTS, place names: © OpenStreetMap contributors (ODbL), district and mandal lines from the Government of Telangana · PIN codes: Department of Posts, via OpenCity (2025)",
+  "attribution": "Districts, mandals, lakes, roads, the Metro and the MMTS, place names: © OpenStreetMap contributors (ODbL), district and mandal lines from the Government of Telangana · Revenue villages: Telangana Remote Sensing Applications Centre (Bhunaksha, 2022), via DataMeet · Village codes: Local Government Directory · PIN codes: Department of Posts, via OpenCity (2025)",
   "example": {"at": [17.3616, 78.4747], "name": "Charminar (example)"},
   "search": {
     "label": "Search an address or place",
@@ -31,7 +31,7 @@
     "beyond": "That spot is outside the four districts on this map.",
     "regionPill": "{region} district",
     "muniLabel": "Mandal",
-    "note": "Outside the ring road. PIN codes are shown across the four districts; elsewhere the map shows mandals without the city’s other layers.",
+    "note": "Outside the ring road. Revenue divisions, villages and PIN codes are shown across the four districts; elsewhere the map shows mandals without the city’s other layers.",
     "appNote": "Beyond the Outer Ring Road, so the city’s other layers aren’t shown here.",
     "appBeyond": "That spot is outside the four districts on this map."
   },
@@ -48,6 +48,8 @@
       {"id": "dist", "kind": "fill", "size": "major", "file": "districts", "name": "Districts", "place": "District", "note": "Hyderabad, Medchal–Malkajgiri, Ranga Reddy and Sangareddy: the four revenue districts the city spans", "on": true,
        "colors": {"Hyderabad": "--d-hyd", "Medchal–Malkajgiri": "--d-medchal", "Ranga Reddy": "--d-ranga", "Sangareddy": "--d-sanga"}},
       {"id": "mandals", "kind": "units", "file": "mandals", "name": "Mandals", "note": "The revenue units in and around the ring road, where land records, certificates and registrations are handled", "on": true, "hover": "{name} mandal · {district} district"},
+      {"id": "divisions", "kind": "patches", "file": "divisions", "cls": "rdiv", "lcls": "lbl-rdiv", "name": "Revenue divisions", "note": "The 13 groups of mandals under a Revenue Divisional Officer, between the district and the mandal", "label": "{name}", "hover": "{name} revenue division · {district} district"},
+      {"id": "villages", "kind": "patches", "file": "villages", "cls": "vil", "lcls": "lbl-vil", "name": "Revenue villages", "note": "The smallest revenue unit, where land records are kept; from zoom 12. Not yet for Hyderabad district, which has no open village map", "label": "{name}", "hover": "{name} village · {mandal} mandal"},
       {"id": "knownas", "kind": "knownas", "file": "knownas", "name": "Known-as names", "note": "HITEC City, Banjara Hills, the Old City, Dilsukhnagar…: the names people give directions by", "on": true},
       {"id": "landmarks", "kind": "landmarks", "file": "landmarks", "name": "Landmarks", "note": "Charminar, Golconda, the stations, stadiums and universities", "on": true},
       {"id": "biz", "kind": "places", "under": "landmarks", "file": "bizparks", "cat": "tw-com", "name": "Business parks", "place": "Business park", "minZoom": 12, "on": true, "hover": "{name} · {sub}", "note": "The office parks many companies share: Mindspace, Sattva Knowledge City, DLF Cybercity, Waverock…; from zoom 12"},
@@ -71,13 +73,15 @@
     "pills": [{"layer": "dist", "else": "dist"}, {"knownas": 2}],
     "facts": [
       {"label": "District", "layer": "dist", "text": "{name}"},
+      {"label": "Revenue division", "layer": "divisions", "text": "{name}", "empty": "—"},
       {"label": "Mandal", "layer": "mandals", "text": "{name}", "empty": "—"},
+      {"label": "Revenue village", "layer": "villages", "text": "{name}", "empty": "Not mapped yet"},
       {"label": "Known as", "knownas": true},
       {"label": "PIN code", "layer": "pin", "text": "{pin}[ ({office})]", "empty": "—"},
       {"label": "Municipal corporation", "layer": "dist", "text": "Not mapped yet: the official boundaries aren’t published"},
       {"label": "MLA and MP", "layer": "dist", "text": "Not mapped yet: the open constituency maps put parts of the city in the wrong seat"}
     ],
-    "outsideFacts": ["pin"],
+    "outsideFacts": ["divisions", "villages", "pin"],
     "reps": {"file": "representatives.json", "offices": [], "note": ""}
   },
  "models3d": [

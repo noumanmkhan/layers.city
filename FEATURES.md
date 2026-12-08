@@ -347,7 +347,27 @@ three corporations in February 2026) and is published only as pictures, so this 
 
 "The city" is the 35 mandals mostly inside the Outer Ring Road, coloured by the four districts they belong to
 (Hyderabad, Medchal–Malkajgiri, Ranga Reddy, Sangareddy); the regional view shows the other mandals of those districts,
-with a focus picker per district. Also: known-as names (HITEC City, the Old City, Banjara Hills…), landmarks, the big
+with a focus picker per district. Revenue divisions (13, the mandals each Revenue Divisional Officer covers, from the
+collectorates' lists) and revenue villages (about 1,330 in Ranga Reddy, Medchal–Malkajgiri and Sangareddy, from zoom 12,
+merged from Telangana's Bhunaksha cadastral parcels and matched to their Local Government Directory codes) are layers
+across the whole region, added December 3, 2026, and rows on the card. Hyderabad district has no open village map, so its
+card says "Not mapped yet" for the village. A place lookup page (`/hyderabad/lookup/`, December 4, 2026, unlisted and
+noindex; `cities/hyderabad/lookup.py`, `lookup.json`, `lookup/page.html`) answers "is this really HITEC City?": Google search
+or a tap on a Google map (a pasted coordinate or Google Maps link until a key is set) gives the district, division, mandal,
+village, LGD code, the checked colloquial name, known-as names and landmarks nearby, worked out in the browser from the
+published files. In Hyderabad district it suggests a village, marked approximate, only when an area name in Google's
+address is one of the district's 66 LGD villages. Below it, "Browse the whole tree" (December 4) fans out region ›
+district › division › mandal › village with connecting lines on wide screens and as sliding columns on phones; a lookup
+opens its branch, and a mapped village drops its pin. Its search box expands the tree as you type (the deepest unit wins
+a tie, then one inside the ORR); a name that isn't a revenue unit (Banjara Hills, HITEC City) opens the branch its
+OpenStreetMap point falls in and names the villages the checked colloquial names give for it (`lookup/places.json`:
+OSM suburbs, neighbourhoods and localities). "Look up a house number" (December 5) reads an old-city number
+(ward-block-house, 11-6-841) and finds the stretch of its block in GHMC's 2023 lists of polling stations, which name a
+locality for each stretch (`fetch_house_numbers.py` → `raw/house_numbers.json` → `lookup/house_numbers.json`); the locality,
+placed on an OSM area name, a known-as name, a 2022 ward or Nominatim inside its constituency (else at its block's nearest
+placed stretch), gives the district, division and mandal, all marked approximate. Secunderabad numbers its houses
+separately, so a block found in both asks for the PIN code. It says what's missing: Khairatabad and Secunderabad
+Cantonment (lists not online) and the towns outside Hyderabad district, which kept their own numbers. Also: known-as names (HITEC City, the Old City, Banjara Hills…), landmarks, the big
 multi-tenant business parks people give directions by (Mindspace, Sattva Knowledge City, Dallas Center…), 2025 PIN
 codes, main and collector streets, the whole ORR, the PVNR Expressway and the national highways, the Metro's three
 lines and the MMTS.
@@ -497,5 +517,6 @@ Hyderabad:
 
 - Districts and mandals (the Government of Telangana's lines), lakes, roads, the Metro, the MMTS, place names and business park sites © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL), read from Geofabrik's southern India extract.
 - PIN codes: the Department of Posts' 2025 delivery areas, via [OpenCity](https://data.opencity.in/) (public domain).
+- Revenue villages: the Telangana Remote Sensing Applications Centre's Bhunaksha cadastral map (2022), collected by DataMeet's ramSeraph/indian_cadastrals (CC0, crediting DataMeet and the Government of Telangana); village codes and names from the Local Government Directory, via ramSeraph/opendata's mirror.
 
 `cities/toronto/SOURCES.md`, `cities/chicago/SOURCES.md`, `cities/vancouver/SOURCES.md`, `cities/dallas/SOURCES.md`, `cities/nyc/SOURCES.md`, `cities/sf/SOURCES.md` and `cities/hyderabad/SOURCES.md` list the exact queries used to fetch the raw data. The data stays under its original licences.
