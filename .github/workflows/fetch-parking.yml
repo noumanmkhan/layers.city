@@ -4,7 +4,11 @@ name: Fetch parking
 # Each city's log goes in its raw/parking/ (committed either way). Commits to main once; deploy.yml and
 # refresh-fact-sheets.yml list this workflow, so its commits go live and the fact sheets follow.
 #   Toronto: Green P car parks, permit parking areas, EV chargers -> parking.geojson, permit_areas.geojson and the
-#     permit-parking share in nbhd_profiles.json.
+#     permit-parking share in nbhd_profiles.json. Parking tickets (tickets.py, DuckDB) -> tickets.geojson and each
+#     neighbourhood's tickets in nbhd_profiles.json. The ticket year is picked by the year in the CKAN resource's name
+#     ("parking-tickets-2025"), never by its place in the list: the newest year that is over, plus the one before it.
+#     The raw ticket files (about 220 MB with the address points) are downloaded each run and not committed; only
+#     tickets.geojson, raw/parking/tickets.json and raw/parking/tickets_nbhd.json are.
 #   New York: NYC DOT municipal garages and fields (placed from the hand-kept cities/nyc/parking.json), EV chargers.
 #   San Francisco: garages, permit areas and EV chargers (fetch_parking.py, parking.py), street sweeping
 #     (fetch_sweeping.py, sweeping.py) (formerly weekly in refresh-sf.yml).
@@ -22,6 +26,7 @@ on:
     paths:
       - 'cities/*/fetch_parking.py'
       - 'cities/*/parking.py'
+      - 'cities/toronto/tickets.py'
       - 'cities/nyc/parking.json'
       - 'cities/sf/fetch_sweeping.py'
       - 'cities/sf/sweeping.py'
@@ -55,7 +60,7 @@ jobs:
         if: contains(env.CITIES, ' sf ')
         with:
           node-version: 22
-      - run: pip install -q shapely
+      - run: pip install -q shapely duckdb
 
       - name: Toronto
         id: toronto
@@ -63,7 +68,7 @@ jobs:
         continue-on-error: true
         run: |
           set -o pipefail; mkdir -p cities/toronto/raw/parking
-          { python3 -u cities/toronto/fetch_parking.py && python3 -u cities/toronto/parking.py; } 2>&1 | tee cities/toronto/raw/parking/fetch.log
+          { python3 -u cities/toronto/fetch_parking.py && python3 -u cities/toronto/parking.py && python3 -u cities/toronto/tickets.py; } 2>&1 | tee cities/toronto/raw/parking/fetch.log
       - name: Chicago
         id: chicago
         if: contains(env.CITIES, ' chicago ')
@@ -112,7 +117,7 @@ jobs:
         run: |
           add() { for p in "$@"; do [ -e "$p" ] && git add "$p"; done; return 0; }
           for c in $CITIES; do add cities/$c/raw/parking docs/$c/data/parking.geojson; done
-          add docs/toronto/data/permit_areas.geojson docs/toronto/data/nbhd_profiles.json
+          add docs/toronto/data/permit_areas.geojson docs/toronto/data/nbhd_profiles.json docs/toronto/data/tickets.geojson
           case "$CITIES" in *" sf "*) add cities/sf/raw/fetch_parking.log cities/sf/raw/fetch_sweeping.log cities/sf/raw/sweeping.json docs/sf/data docs/sf/index.html;; esac
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git config user.name "github-actions[bot]"

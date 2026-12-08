@@ -15,6 +15,7 @@ python3 ferries.py           # Island and airport ferries from the City centreli
 python3 profiles.py
 [ -f raw/canopy/canopy.json ] && python3 ../../engine/canopy.py toronto   # after profiles: tree canopy per unit (fetch-canopy.yml)
 python3 parking.py            # after profiles: Green P, EV chargers, permit areas and each neighbourhood's permit share (fetch-toronto-parking.yml)
+python3 tickets.py            # after parking: parking ticket hotspots and each neighbourhood's tickets (needs duckdb; without raw/parking/tickets/ it re-applies tickets_nbhd.json)
 python3 ../../engine/facts.py toronto   # after profiles: what makes each unit stand out
 python3 ../../engine/skyscrapers.py toronto   # towers 150 m+ from raw/skyscrapers/wiki.json (fetch-skyscrapers.yml)
 python3 heritage.py
