@@ -34,6 +34,8 @@
   --bg:#F4F3EE; --panel:#FFFFFF; --ink:#23262B; --ink-2:#5D6168; --ink-3:#8A8E95; --rule:#E2E0D8; --accent:#C8102E; --accent-2:var(--accent); --focus:#2F7FD8; --scroll-thumb:rgba(35,38,43,.28);
   /* map */
   --bldg:#D3CCBE; --bldg-line:#BDB5A6;
+  /* street-level basemap (a city.json "basemap"): local streets, paths, greens and grounds under the curated layers */
+  --bm-road:#FFFFFF; --bm-road-case:#E3DDD0; --bm-label:#7A7E85; --bm-label-halo:#FFFFFF; --bm-green:#D9ECCB; --bm-hospital:#F6E4E4; --bm-school:#F3EBDA; --bm-industrial:#EFEBE3; --bm-pedestrian:#F4F1EA; --bm-beach:#F5EBCB; --bm-air:#ECE9E2; --bm-runway:#E1DDD4; --bm-pier:#FFFFFF; --bldg-tall:#DCE0E8;
   --lu-res:#E2B98A; --lu-com:#E38497; --lu-ind:#A897D6; --lu-farm:#D8CB6A; --lu-wood:#7FB86E; --lu-cem:#93B59A; --lu-quarry:#B2A898; --lu-a:.3;
   --water:#CFE7F7; --land-out:#E6E3DA; --land-out-line:#C4C0B4; --land-far:#F2F1EC; --city:#FBFAF6; --city-line:#4A4E55; --muni-label:#8E8B82; --annex:#6E7F3A;
   /* civic */
@@ -45,7 +47,7 @@
   --cost-1:#F3E3B3; --cost-2:#E2A64B; --cost-3:#A85A1E; --hty-1:#E6EEF4; --hty-2:#A9C6DE; --hty-3:#5B90BE; --hty-4:#24588A; --mix-1:#C9D9E8; --mix-2:#8AB0D2; --mix-3:#4F82B4; --mix-4:#24588A; --mix-5:#123A63;
   --com-1:#2E9C8F; --com-2:#C9CDD3; --com-3:#D9894A;
   --ten-1:#8FA7D9; --ten-2:#D8D2E6; --ten-3:#7A56A8;
-  --can-1:#EEF3E2; --can-2:#BFD8A0; --can-3:#6FA65A; --can-4:#2F6B33; --prk-0:#E6E5DF; --prk-1:#C9D6E6; --prk-2:#86A3C7; --prk-3:#3F628F; --gp:#0B8A44; --evc:#0A86B0; --permit:#4F6F99; --uni-1:#16685E; --uni-2:#3E9E8E; --uni-3:#9CCFC3; --uni-4:#E2E5E9;
+  --can-1:#EEF3E2; --can-2:#BFD8A0; --can-3:#6FA65A; --can-4:#2F6B33; --prk-0:#E6E5DF; --prk-1:#C9D6E6; --prk-2:#86A3C7; --prk-3:#3F628F; --gp:#0B8A44; --evc:#0A86B0; --tkt:#A3326E; --tk-0:#EFE7EC; --tk-1:#E2BACF; --tk-2:#C27199; --tk-3:#7E2A57; --permit:#4F6F99; --uni-1:#16685E; --uni-2:#3E9E8E; --uni-3:#9CCFC3; --uni-4:#E2E5E9;
   --drv-1:#35287F; --drv-2:#7563CF; --drv-3:#B9AEEE; --drv-4:#ECE9F8;
   --shield-toll:#1F5FA8; --go-ring:#3D4148; --go-ink:#2F4F3A;
   --lm-sports:#C8102E; --lm-park:#2E8B57; --park:#3E9B3A; --lm-music:#8E44AD; --lm-civic:#4A5A70; --lm-campus:#1F5FA8; --lm-culture:#D9730D; --in-university:#1F5FA8; --in-college:#9A5B00; --in-hospital:#C62828; --in-mosque:#15803D; --in-gurdwara:#B86E00; --in-synagogue:#3F3CBB; --in-hindu:#BE185D; --in-buddhist:#9A3412; --in-church:#5B5560; --in-otherfaith:#64748B; --in-library:#0E7490; --in-centre:#C2410C; --in-cc:#92400E; --in-elementary:#4D7C0F; --in-secondary:#1D4ED8; --in-halal:#0E7C74; --in-kosher:#7C3AED; --in-frschool:#1D4ED8; --in-immersion:#B4530A; --in-pool:#0369A1; --in-rink:#4F5BD5; --in-diamond:#A16207; --in-field:#15803D; --in-tennis:#B45309; --in-pickleball:#BE185D; --in-basketball:#C2410C; --in-skatepark:#6D28D9; --in-cricket:#4D7C0F; --in-dart:#B0307A; --in-dhistory:#9A6A12; --in-dview:#1F7A8C; --in-darts:#8B3A62; --in-dnature:#5F7D2E; --in-drec:#C2410C; --in-dfaith:#64748B;
@@ -60,6 +62,7 @@
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --tram:#F0574D; --cmp-b:#2FAE9C; --chg-1:#8D9CF2; --chg-2:#F2BE52; --chg-3:#F27A52; --chg-4:#9AA6B2; --ag:#F08AAE; --ag-e:#5CC9C9; --ag-w:#F2A65A; --bus:#6F94EC; --bike:#B4F03A; --bike-2:#6E9E2A; --bike-trail:#D9A35E; --dock:#9CCB4E; --park:#6CC25A; --bg:#15171B; --panel:#1E2126; --ink:#ECEDEF; --ink-2:#AEB2B9; --ink-3:#7E838B; --rule:#30343B; --accent:#E5364F; --focus:#6CB2FF; --scroll-thumb:rgba(236,237,239,.3);
   --bldg:#3A3E46; --bldg-line:#4A4F58;
+  --bm-road:#3A3F47; --bm-road-case:#1E2126; --bm-label:#8E939B; --bm-label-halo:#2A2D33; --bm-green:#2E3B30; --bm-hospital:#3A2F33; --bm-school:#35322C; --bm-industrial:#302F33; --bm-pedestrian:#33363C; --bm-beach:#3D3929; --bm-air:#2F3238; --bm-runway:#3A3E46; --bm-pier:#3A3F47; --bldg-tall:#4C5564;
   --lu-res:#C9925A; --lu-com:#C9566E; --lu-ind:#8A76C8; --lu-farm:#A99B3E; --lu-wood:#4E8C45; --lu-cem:#5E8466; --lu-quarry:#7F7668; --lu-a:.15;
   --water:#13283A; --land-out:#24272D; --land-out-line:#3E434B; --land-far:#1A1C20; --city:#2A2D33; --city-line:#C9CCD2; --muni-label:#7E838B; --annex:#B3C27A;
   --nbhd:#D7DADF; --nbhd-fill:#D7DADF; --ward:#B892F0; --prov:#F07AAE; --fed:#6CB2FF; --bia:#F39A45; --hd:#D2A877; --sbw:#4CC4AE; --in-university:#5FA8F5; --in-college:#E0A040; --in-hospital:#F06262; --in-mosque:#4ADE80; --in-gurdwara:#F5B53D; --in-synagogue:#9A9AF7; --in-hindu:#F472B6; --in-buddhist:#F08A5D; --in-church:#BDB7C3; --in-otherfaith:#A0AEC0; --in-library:#22D3EE; --in-centre:#FB923C; --in-cc:#FCD34D; --in-elementary:#A3E635; --in-secondary:#60A5FA; --in-halal:#3DD6C8; --in-kosher:#B794F6; --in-frschool:#7FA6F8; --in-immersion:#F0A04B; --in-pool:#38BDF8; --in-rink:#A5B4FC; --in-diamond:#E0B050; --in-field:#4ADE80; --in-tennis:#F59E0B; --in-pickleball:#F472B6; --in-basketball:#FB923C; --in-skatepark:#C4B5FD; --in-cricket:#A3E635; --in-dart:#E070B0; --in-dhistory:#D6A84E; --in-dview:#4FB3C4; --in-darts:#D07AA6; --in-dnature:#9DBB63; --in-drec:#FB923C; --in-dfaith:#A0AEC0; --cult:#ECEDEF; --cult-enclave:#F07AAE;
@@ -67,13 +70,14 @@
   --pty-red:#F0464E; --pty-blue:#5C8FE6; --pty-orange:#FF8A3D; --pty-green:#5DC152; --pty-other:#A3A7AE; --pty-vac:#6A6E76; --pty-edge:#FFFFFF; --pty-case:#111316;
   --elect:#A78BFA; --elect-edge:#C4B5FD; --elect-chip:#C4B5FD; --elect-chip-ink:#1E0B4B; --elect-card:#1E2126;
   --st:#4E545E; --st-case:#121417; --hwy:#E2B13A; --hwy-case:#0E1013; --hwy-city:#6E737B; --shield:#E2B13A; --shield-ink:#1E2126; --shield-city:#2E6B3A;
-  --station:#1E2126; --cl-closed:#FF5C6C; --cl-narrow:#F5B43C; --ev:#B38CFF; --yc:#FF8A4C; --yc-ring:#1E2126; --xs:#A9B4C0; --pill-bg:#2A2D33; --go-ring:#C9CCD2; --go-ink:#B7D7C1; --drv-1:#DCD5FF; --drv-2:#9484F0; --drv-3:#54479F; --drv-4:#2D2943; --cost-1:#6B5A2E; --cost-2:#B07A2C; --cost-3:#E0A060; --com-1:#2A8C80; --com-2:#5A606A; --com-3:#C47A3E; --ten-1:#5B86D6; --ten-2:#474A52; --ten-3:#B48CF0; --can-1:#30352C; --can-2:#3F6A3B; --can-3:#6FAE5E; --can-4:#B9E3A0; --prk-0:#2C2F35; --prk-1:#33465E; --prk-2:#5578A6; --prk-3:#A8C4E8; --gp:#3CC27A; --evc:#3CC3EA; --permit:#93B2DA; --uni-1:#6EE0CB; --uni-2:#2FA392; --uni-3:#1D6A61; --uni-4:#34373E; --hty-1:#2C333C; --hty-2:#2F5272; --hty-3:#4C86BA; --hty-4:#9CC8EE; --mix-1:#34506B; --mix-2:#4C78A3; --mix-3:#78A8D6; --mix-4:#B6D6F2; --mix-5:#E4F0FB;
+  --station:#1E2126; --cl-closed:#FF5C6C; --cl-narrow:#F5B43C; --ev:#B38CFF; --yc:#FF8A4C; --yc-ring:#1E2126; --xs:#A9B4C0; --pill-bg:#2A2D33; --go-ring:#C9CCD2; --go-ink:#B7D7C1; --drv-1:#DCD5FF; --drv-2:#9484F0; --drv-3:#54479F; --drv-4:#2D2943; --cost-1:#6B5A2E; --cost-2:#B07A2C; --cost-3:#E0A060; --com-1:#2A8C80; --com-2:#5A606A; --com-3:#C47A3E; --ten-1:#5B86D6; --ten-2:#474A52; --ten-3:#B48CF0; --can-1:#30352C; --can-2:#3F6A3B; --can-3:#6FAE5E; --can-4:#B9E3A0; --prk-0:#2C2F35; --prk-1:#33465E; --prk-2:#5578A6; --prk-3:#A8C4E8; --gp:#3CC27A; --evc:#3CC3EA; --tkt:#EE86BE; --tk-0:#2E2A2D; --tk-1:#553447; --tk-2:#99507A; --tk-3:#E99CC4; --permit:#93B2DA; --uni-1:#6EE0CB; --uni-2:#2FA392; --uni-3:#1D6A61; --uni-4:#34373E; --hty-1:#2C333C; --hty-2:#2F5272; --hty-3:#4C86BA; --hty-4:#9CC8EE; --mix-1:#34506B; --mix-2:#4C78A3; --mix-3:#78A8D6; --mix-4:#B6D6F2; --mix-5:#E4F0FB;
   --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.45);
   color-scheme:dark;
 }}
 :root[data-theme="dark"]{
   --tram:#F0574D; --cmp-b:#2FAE9C; --chg-1:#8D9CF2; --chg-2:#F2BE52; --chg-3:#F27A52; --chg-4:#9AA6B2; --ag:#F08AAE; --ag-e:#5CC9C9; --ag-w:#F2A65A; --bus:#6F94EC; --bike:#B4F03A; --bike-2:#6E9E2A; --bike-trail:#D9A35E; --dock:#9CCB4E; --park:#6CC25A; --bg:#15171B; --panel:#1E2126; --ink:#ECEDEF; --ink-2:#AEB2B9; --ink-3:#7E838B; --rule:#30343B; --accent:#E5364F; --focus:#6CB2FF; --scroll-thumb:rgba(236,237,239,.3);
   --bldg:#3A3E46; --bldg-line:#4A4F58;
+  --bm-road:#3A3F47; --bm-road-case:#1E2126; --bm-label:#8E939B; --bm-label-halo:#2A2D33; --bm-green:#2E3B30; --bm-hospital:#3A2F33; --bm-school:#35322C; --bm-industrial:#302F33; --bm-pedestrian:#33363C; --bm-beach:#3D3929; --bm-air:#2F3238; --bm-runway:#3A3E46; --bm-pier:#3A3F47; --bldg-tall:#4C5564;
   --lu-res:#C9925A; --lu-com:#C9566E; --lu-ind:#8A76C8; --lu-farm:#A99B3E; --lu-wood:#4E8C45; --lu-cem:#5E8466; --lu-quarry:#7F7668; --lu-a:.15;
   --water:#13283A; --land-out:#24272D; --land-out-line:#3E434B; --land-far:#1A1C20; --city:#2A2D33; --city-line:#C9CCD2; --muni-label:#7E838B; --annex:#B3C27A;
   --nbhd:#D7DADF; --nbhd-fill:#D7DADF; --ward:#B892F0; --prov:#F07AAE; --fed:#6CB2FF; --bia:#F39A45; --hd:#D2A877; --sbw:#4CC4AE; --in-university:#5FA8F5; --in-college:#E0A040; --in-hospital:#F06262; --in-mosque:#4ADE80; --in-gurdwara:#F5B53D; --in-synagogue:#9A9AF7; --in-hindu:#F472B6; --in-buddhist:#F08A5D; --in-church:#BDB7C3; --in-otherfaith:#A0AEC0; --in-library:#22D3EE; --in-centre:#FB923C; --in-cc:#FCD34D; --in-elementary:#A3E635; --in-secondary:#60A5FA; --in-halal:#3DD6C8; --in-kosher:#B794F6; --in-frschool:#7FA6F8; --in-immersion:#F0A04B; --in-pool:#38BDF8; --in-rink:#A5B4FC; --in-diamond:#E0B050; --in-field:#4ADE80; --in-tennis:#F59E0B; --in-pickleball:#F472B6; --in-basketball:#FB923C; --in-skatepark:#C4B5FD; --in-cricket:#A3E635; --in-dart:#E070B0; --in-dhistory:#D6A84E; --in-dview:#4FB3C4; --in-darts:#D07AA6; --in-dnature:#9DBB63; --in-drec:#FB923C; --in-dfaith:#A0AEC0; --cult:#ECEDEF; --cult-enclave:#F07AAE;
@@ -81,7 +85,7 @@
   --pty-red:#F0464E; --pty-blue:#5C8FE6; --pty-orange:#FF8A3D; --pty-green:#5DC152; --pty-other:#A3A7AE; --pty-vac:#6A6E76; --pty-edge:#FFFFFF; --pty-case:#111316;
   --elect:#A78BFA; --elect-edge:#C4B5FD; --elect-chip:#C4B5FD; --elect-chip-ink:#1E0B4B; --elect-card:#1E2126;
   --st:#4E545E; --st-case:#121417; --hwy:#E2B13A; --hwy-case:#0E1013; --hwy-city:#6E737B; --shield:#E2B13A; --shield-ink:#1E2126; --shield-city:#2E6B3A;
-  --station:#1E2126; --cl-closed:#FF5C6C; --cl-narrow:#F5B43C; --ev:#B38CFF; --yc:#FF8A4C; --yc-ring:#1E2126; --xs:#A9B4C0; --pill-bg:#2A2D33; --go-ring:#C9CCD2; --go-ink:#B7D7C1; --drv-1:#DCD5FF; --drv-2:#9484F0; --drv-3:#54479F; --drv-4:#2D2943; --cost-1:#6B5A2E; --cost-2:#B07A2C; --cost-3:#E0A060; --com-1:#2A8C80; --com-2:#5A606A; --com-3:#C47A3E; --ten-1:#5B86D6; --ten-2:#474A52; --ten-3:#B48CF0; --can-1:#30352C; --can-2:#3F6A3B; --can-3:#6FAE5E; --can-4:#B9E3A0; --prk-0:#2C2F35; --prk-1:#33465E; --prk-2:#5578A6; --prk-3:#A8C4E8; --gp:#3CC27A; --evc:#3CC3EA; --permit:#93B2DA; --uni-1:#6EE0CB; --uni-2:#2FA392; --uni-3:#1D6A61; --uni-4:#34373E; --hty-1:#2C333C; --hty-2:#2F5272; --hty-3:#4C86BA; --hty-4:#9CC8EE; --mix-1:#34506B; --mix-2:#4C78A3; --mix-3:#78A8D6; --mix-4:#B6D6F2; --mix-5:#E4F0FB;
+  --station:#1E2126; --cl-closed:#FF5C6C; --cl-narrow:#F5B43C; --ev:#B38CFF; --yc:#FF8A4C; --yc-ring:#1E2126; --xs:#A9B4C0; --pill-bg:#2A2D33; --go-ring:#C9CCD2; --go-ink:#B7D7C1; --drv-1:#DCD5FF; --drv-2:#9484F0; --drv-3:#54479F; --drv-4:#2D2943; --cost-1:#6B5A2E; --cost-2:#B07A2C; --cost-3:#E0A060; --com-1:#2A8C80; --com-2:#5A606A; --com-3:#C47A3E; --ten-1:#5B86D6; --ten-2:#474A52; --ten-3:#B48CF0; --can-1:#30352C; --can-2:#3F6A3B; --can-3:#6FAE5E; --can-4:#B9E3A0; --prk-0:#2C2F35; --prk-1:#33465E; --prk-2:#5578A6; --prk-3:#A8C4E8; --gp:#3CC27A; --evc:#3CC3EA; --tkt:#EE86BE; --tk-0:#2E2A2D; --tk-1:#553447; --tk-2:#99507A; --tk-3:#E99CC4; --permit:#93B2DA; --uni-1:#6EE0CB; --uni-2:#2FA392; --uni-3:#1D6A61; --uni-4:#34373E; --hty-1:#2C333C; --hty-2:#2F5272; --hty-3:#4C86BA; --hty-4:#9CC8EE; --mix-1:#34506B; --mix-2:#4C78A3; --mix-3:#78A8D6; --mix-4:#B6D6F2; --mix-5:#E4F0FB;
   --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.45);
   color-scheme:dark;
 }
@@ -863,6 +867,15 @@ dl.facts dd{margin:0;font-weight:500;min-width:0}
 #map.z15 .sp.charger svg{display:block;position:absolute;inset:0;margin:auto;width:70%;height:70%;fill:var(--evc)}
 #map.z15 .sp.charger.c-dc svg{fill:#fff}
 #map.z15 .sp.charger.off svg{fill:var(--ink-3)}
+/* Parking ticket hotspots (mark "ticket"): dots sized by tickets, filled on the street, ringed on private property,
+   rounded squares at City lots and parks. */
+.sp.ticket{border-radius:50%;border-color:var(--tkt);background:color-mix(in srgb,var(--tkt) 72%,transparent);border-width:1px}
+.sp.ticket.c-pp{background:color-mix(in srgb,var(--city) 70%,transparent);border-width:1.5px}
+.sp.ticket.c-cl{border-radius:2px}
+.sp.ticket.z-1{width:5px;height:5px}.sp.ticket.z-2{width:7px;height:7px}.sp.ticket.z-3{width:10px;height:10px}.sp.ticket.z-4{width:14px;height:14px}
+#map.z14 .sp.ticket{border-width:1.5px}#map.z14 .sp.ticket.c-pp{border-width:2px}
+#map.z14 .sp.ticket.z-1{width:7px;height:7px}#map.z14 .sp.ticket.z-2{width:10px;height:10px}#map.z14 .sp.ticket.z-3{width:14px;height:14px}#map.z14 .sp.ticket.z-4{width:19px;height:19px}
+#map.z16 .sp.ticket.z-1{width:9px;height:9px}#map.z16 .sp.ticket.z-2{width:13px;height:13px}#map.z16 .sp.ticket.z-3{width:18px;height:18px}#map.z16 .sp.ticket.z-4{width:24px;height:24px}
 .sp-pop small .sp,.chips .sp,.sw .sp{position:static;transform:none;display:inline-block;flex:none;margin-right:6px;vertical-align:-1px;width:9px;height:9px;border-width:2px}
 .sw .sp{margin:0;width:11px;height:11px}
 .sp-pop small{display:flex;align-items:center}
@@ -1389,7 +1402,7 @@ function zoomRange(p){
 const steps = (pairs, k = 1) => typeof pairs === 'number' ? pairs * k : ['step', ['zoom'], pairs[0][1] * k, ...pairs.slice(1).flatMap(([z, w]) => [LZ(z), w * k])];
 
 /* ---------- panes and layers ---------- */
-const PANES = ['base', 'fill', 'streets', 'badges', 'lines', 'civic', 'hwy', 'pfdim', 'rail', 'mask', 'focus', 'hwytop', 'transit', 'evcourse', 'pfdim2', 'pfline', 'stlbl', 'pts', 'sym', 'pin'];
+const PANES = ['base', 'bm', 'fill', 'streets', 'badges', 'lines', 'civic', 'hwy', 'pfdim', 'rail', 'mask', 'focus', 'hwytop', 'transit', 'evcourse', 'pfdim2', 'pfline', 'stlbl', 'pts', 'sym', 'pin'];
 const symRank = new Map();   // sym layer id -> rank (0 = placed first)
 const layerPane = new Map();
 let nextId = 0;
@@ -2121,6 +2134,7 @@ map.fitBounds(CITY_BOUNDS, Object.assign({animate: false}, wide() ? {paddingTopL
 map.setMaxBounds(L.latLngBounds(CITY.view.max));  // the region plus a margin
 
 const layers = {}; const data = {layers: {}};
+const LAYER_HOOKS = [];   // run after any layer is turned on or off
 const get = f => fetch(DATA + (f.includes('.') ? f : f + '.geojson')).then(r => { if (!r.ok) throw new Error(f); return r.json(); });
 
 // The zoom classes (z9 … z16) stay on #map for the HTML around it; the GPU layers sampled them already.
@@ -2750,6 +2764,19 @@ const KINDS = {
     styled(id, () => ({paint: {'fill-color': byZoom(P, v => v.fill, 'rgba(0,0,0,0)'), 'fill-opacity': byZoom(P, v => v.fill ? (v.disp ? 1 : 0) * v.op * v.fo : 0, 0),
       'fill-outline-color': byZoom(P, v => v.stroke || v.fill, 'rgba(0,0,0,0)')}}));
     g.ids.push(id);
+    // it.extrude: in 3D (the 3D button) the same outlines rise to their height (Overture's h in metres, or floors × 3.2 m, else 6 m),
+    // pale and cooler the taller they are (--bldg to --bldg-tall). Drawn in the base pane, so every curated line, fill
+    // and name still draws over them; flat again whenever a shaded view is on (a lens, the election view, a focus).
+    if (!it.extrude) return g;
+    const id3 = uid('bld3'), H = ['coalesce', ['get', 'h'], ['case', ['has', 'f'], ['*', ['to-number', ['get', 'f'], 2], 3.2], 6]];
+    addL({id: id3, type: 'fill-extrusion', source: src, 'source-layer': it.layer || 'buildings', minzoom: LZ(it.minZoom || 15), layout: {visibility: 'none'},
+      paint: {'fill-extrusion-base': 0, 'fill-extrusion-height': H, 'fill-extrusion-opacity': .9, 'fill-extrusion-vertical-gradient': true}}, 'base');
+    styled(id3, () => { const v = n => colour(getComputedStyle(document.documentElement).getPropertyValue(n).trim());
+      return {paint: {'fill-extrusion-color': ['interpolate', ['linear'], H, 0, v('--bldg') || '#D3CCBE', 150, v('--bldg-tall') || v('--bldg') || '#DCE0E8']}}; });
+    const sync3 = () => { const c = map.getContainer().classList, shaded = c.contains('elect') || c.contains('pfocus') || c.contains('focused') ||
+      LAYERS.some(x => (x.kind === 'lens' || x.kind === 'suburbs') && state[x.id]);
+      if (gl.getLayer(id3)) gl.setLayoutProperty(id3, 'visibility', g.live() && c.contains('is3d') && !shaded ? 'visible' : 'none'); };
+    g.on('add remove', sync3); BAKERS.add(sync3); LAYER_HOOKS.push(sync3);
     return g;
   },
   // Land use (OpenStreetMap): what the land is used for, a faint tint per class under everything else, so the region
@@ -2786,13 +2813,15 @@ const KINDS = {
   },
   // Parking spots (car parks and EV chargers) from one shared points file (it.file, e.g. parking.geojson), the layer's own
   // ones picked by p.c === it.cat. it.mark is "lot" (a square: filled for a garage, outlined for a surface lot, sized
-  // by spaces) or "charger" (a dot: filled with a heavier ring where DC fast charging is, ringed where Level 2 only;
-  // grey and dashed when listed as temporarily unavailable). Shown from it.minZoom. Chips (it.classes) narrow it by class.
+  // by spaces), "charger" (a dot: filled with a heavier ring where DC fast charging is, ringed where Level 2 only;
+  // grey and dashed when listed as temporarily unavailable) or "ticket" (a ticket hotspot: a dot sized by tickets,
+  // filled on the street, ringed on private property, a rounded square at City lots and parks). Shown from it.minZoom.
+  // Chips (it.classes) narrow it by class.
   spots: it => {
     const g = grp(), items = new Map(), minZ = it.minZoom || 12;
     const make = f => { const p = f.properties, at = ll(f.geometry.coordinates), c = spotClass(it, p);
       return box(at, 'sp ' + it.mark + ' c-' + c + ' z-' + spotSize(it, p) + (p.off ? ' off' : '') + (p.tes ? ' tes' : ''), {inner: it.mark === 'charger' ? BOLT : '',
-        sort: c === 'dc' || c === 'g' ? 0 : 1, hover: esc(spotTip(it, p)), tap: () => spotPopup(it, p, at)}); };
+        sort: it.mark === 'ticket' ? -p.k : c === 'dc' || c === 'g' ? 0 : 1, hover: esc(spotTip(it, p)), tap: () => spotPopup(it, p, at)}); };
     const draw = () => {
       const D = loaded[it.file];
       if (!map.hasLayer(g) || !D) return;
@@ -3221,7 +3250,9 @@ function endedPopup(it, p, latlng){
    surface, cap spaces, h clearance (m), ttc 1 for a transit commuter lot, and where given a address, h24 or hrs
    hours, note (a closure the operator announces). Chargers: n name, a address, l1, l2, dc
    ports, kw fastest DC power, net network, h24 1 for 24 hours (else hrs as listed), fee, tes 1 Tesla only, off 1
-   temporarily unavailable, conf the listing's last confirmed date. asof is keyed by cat. Text lives on the layer (city.json). */
+   temporarily unavailable, conf the listing's last confirmed date. Ticket hotspots: n address, pl place name, k tickets,
+   t class (st street, pp private property, cl City lots and parks), i top infractions [[words, tickets]], r rank in the
+   city (top 100); the file's top-level year is the tickets' year. asof is keyed by cat. Text lives on the layer (city.json). */
 const SPOTS = LAYERS.filter(it => it.kind === 'spots');
 const BOLT = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7 1 2.5 7H6l-1 4 4.5-6H6z"/></svg>';
 const spotPick = {};   // layer id -> Set of classes shown (none: all)
@@ -3234,17 +3265,19 @@ function ensureSpots(it){
       const n = document.querySelector('label[for="lyr-' + s.id + '"] .tx > span'), c = (d.count || {});
       const ctx = {n: (c[s.countKey || s.cat] || 0).toLocaleString(CITY.locale)};
       Object.entries(c).forEach(([k, v]) => { ctx[k] = Number(v).toLocaleString(CITY.locale); });
+      if (d.year) ctx.year = d.year;
       if (n) n.textContent = fill(s.countNote, ctx);
     });
     return d;
   }).catch(() => { spotFiles[it.file] = null; return null; }));
 }
-const spotClass = (it, p) => it.mark === 'lot' ? (p.t === 'g' ? 'g' : 's') : (p.dc ? 'dc' : 'l2');
+const spotClass = (it, p) => it.mark === 'lot' ? (p.t === 'g' ? 'g' : 's') : it.mark === 'ticket' ? p.t : (p.dc ? 'dc' : 'l2');
 const spotPorts = p => (p.l1 || 0) + (p.l2 || 0) + (p.dc || 0);
-const spotSize = (it, p) => it.mark === 'lot' ? (!p.cap || p.cap < 100 ? 1 : p.cap < 400 ? 2 : 3) : (spotPorts(p) <= 2 ? 1 : spotPorts(p) <= 8 ? 2 : 3);
+const spotSize = (it, p) => it.mark === 'ticket' ? (p.k < 300 ? 1 : p.k < 1000 ? 2 : p.k < 3000 ? 3 : 4) : it.mark === 'lot' ? (!p.cap || p.cap < 100 ? 1 : p.cap < 400 ? 2 : 3) : (spotPorts(p) <= 2 ? 1 : spotPorts(p) <= 8 ? 2 : 3);
 const plural = (n, [one, many]) => fill(n === 1 ? one : many, {n: n.toLocaleString(CITY.locale)});
 function spotTip(it, p){
   if (it.mark === 'lot') return p.n + (p.cap ? ' · ' + plural(p.cap, it.spacesText) : '');
+  if (it.mark === 'ticket') return (p.pl ? p.pl + ', ' : '') + p.n + ' · ' + plural(p.k, it.ticketText);
   return p.n + ' · ' + [p.dc && it.dcLabel + ' ' + p.dc, p.l2 && it.l2Label + ' ' + p.l2].filter(Boolean).join(', ') + (p.off ? ' · ' + it.offText : '');
 }
 function spotPopup(it, p, latlng){
@@ -3258,6 +3291,11 @@ function spotPopup(it, p, latlng){
     if (p.a) rows.push([it.addressLabel, p.a]);
     if (p.h24 || p.hrs) rows.push([it.hoursLabel, p.h24 ? it.h24Text : p.hrs]);
     if (p.note) rows.push([it.noteLabel, p.note]);
+  } else if (it.mark === 'ticket'){
+    kind = it.typeText[c];
+    if (p.pl) rows.push([it.placeLabel, p.pl]);
+    rows.push([fill(it.countLabel, {year: D.year}), plural(p.k, it.ticketText) + (p.r ? ' · ' + fill(it.rankText, {r: p.r}) : '')]);
+    (p.i || []).forEach(([w, n], j) => rows.push([j ? '' : it.topLabel, w + ' · ' + n.toLocaleString(CITY.locale)]));
   } else {
     kind = p.dc && p.l2 ? it.bothText : it.typeText[c];
     if (p.dc) rows.push([it.dcLabel, plural(p.dc, it.portText) + (p.kw ? ' · ' + fill(it.kwText, {kw: p.kw}) : '')]);
@@ -3271,7 +3309,7 @@ function spotPopup(it, p, latlng){
     if (p.tes) rows.push([it.accessLabel, it.teslaText]);
     if (p.off) rows.push([it.statusLabel, it.offText]);
   }
-  const fine = fill(it.fine || '', {date: D.asof && D.asof[it.cat] ? niceDate(D.asof[it.cat], true) : '', conf: p.conf ? niceDate(p.conf, true) : ''});
+  const fine = fill(it.fine || '', {date: D.asof && D.asof[it.cat] && !D.year ? niceDate(D.asof[it.cat], true) : '', year: D.year || '', conf: p.conf ? niceDate(p.conf, true) : ''});
   lpopup({className: 'info-pop sp-pop', maxWidth: 300, autoPanPadding: [24, 24]}).setLatLng(latlng).setContent(
     '<b>' + esc(p.n) + '</b><small><i class="sp ' + it.mark + ' c-' + c + ' z-1' + (p.off ? ' off' : '') + '"></i>' + esc(kind) + '</small>' +
     rows.map(([k, v]) => '<div class="kv"><span>' + esc(k) + '</span><span>' + esc(v) + '</span></div>').join('') +
@@ -3914,6 +3952,7 @@ function setLayer(id, on){
   const lyr = layers[id]; if (!lyr) return;
   if (on) { lyr.addTo(map); } else { map.removeLayer(lyr); }
   if (METRO && id === METRO.id) syncStnNames();
+  LAYER_HOOKS.forEach(f => f());
   if (kindOf(id) === 'towers'){ const box = document.getElementById('twkey-' + id); if (box) box.hidden = !on; }
   if (kindOf(id) === 'landuse'){ const box = document.getElementById('lukey-' + id); if (box) box.hidden = !on; }
   if (kindOf(id) === 'buses'){ document.getElementById('busbox').hidden = !on; drawBusBox(); }
@@ -4602,6 +4641,7 @@ function cardOf(latlng, title, muniName){
     if (r.sweep) return sweepRow(x, y);
     if (r.heritageBuilding) return heritageRow(r, x, y, title);
     if (r.knownas) return [r.label, near.length ? near.map(a => a[0].properties.name).join(', ') : '—'];
+    if (r.profile) return profileRow(r, hits);
     if (r.boards){ const it = LAYERS.find(l => l.id === r.boards), bh = hits[r.boards] || {};
       const t = it.boards.filter(([b]) => bh[b]).map(([b]) => fill(r.text, boardCtx(it, bh[b]))).join(' · ');
       return [r.label, t || r.empty || '—']; }
@@ -4631,6 +4671,16 @@ function cardOf(latlng, title, muniName){
                ['cls', (CLC && CLC.title) || 'Road closures', closuresHere(x, y)],
                ['chg', (CC && CC.title) || 'Changing nearby', changesHere(x, y)],
                ['reps', 'Representatives', representatives(hits)]]};
+}
+/* A Boundaries row read from the spot's unit (neighbourhood) profile: r.profile {field, text, none, numbers}. The text
+   fills from the profile's own fields plus {name} (the unit) and {of} (how many units have the field); fields listed in numbers (default
+   the field) get thousands separators. E.g. "8,214 parking tickets in Roncesvalles in 2025 (#41 of 158)". */
+function profileRow(r, hits){
+  const P = r.profile, u = UNITS && hits[UNITS.id], d = u && data.profiles ? data.profiles[String(u.properties.code)] : null;
+  if (!d || d[P.field] == null) return P.skipEmpty ? null : [r.label, r.empty || '—'];
+  const ctx = Object.assign({}, d, {name: u.properties.name, of: Object.values(data.profiles).filter(q => q && q[P.field] != null).length});
+  (P.numbers || [P.field]).forEach(k => { if (typeof d[k] === 'number') ctx[k] = d[k].toLocaleString(CITY.locale); });
+  return [r.label, fill(d[P.field] ? P.text : (P.none || P.text), ctx)];
 }
 function coverLine(C, hits){
   const u = UNITS && hits[UNITS.id], d = u && data.profiles ? data.profiles[String(u.properties.code)] : null;
@@ -6397,6 +6447,84 @@ function stampTitle(canvas, name, sub){
   ctx.fillStyle = ink2; ctx.font = '500 ' + small + 'px ' + font; ctx.fillText(sub, x + pad, y + pad + big + 14 * s + small * .82, maxW);
 }
 
+/* ---------- Street-level basemap (city.json "basemap"; dev experiment) ----------
+   A Protomaps vector basemap (a PMTiles extract the Worker serves from R2 at /tiles/) adds what the curated layers
+   leave out at street zoom: local and service streets, paths and their names, ponds, streams and slips, runway and pier
+   shapes, and the green and land-use detail under the Parks and Land use layers. Everything the curated map draws
+   itself (land and shoreline, highways, main and collector streets, rail, boundaries, buildings, every place name)
+   stays ours alone. It sits in its own pane ("bm"), just above the city's land and below every curated layer, and its
+   street names at the bottom of "sym", so every name of ours wins. It fades in between basemap.from and basemap.full
+   (site zooms, 14 and 15), so the city and regional views keep the curated look. Its greens follow the Parks layer and
+   its land-use tints the Land use layer: off, they go too. Colours come from the CSS (--bm-* and --water), so a theme
+   switch repaints it like everything else. basemap: {url, from, full, credit}. */
+const BASEMAP = CITY.basemap;
+const BM_LIB = 'https://cdn.jsdelivr.net/npm/@protomaps/basemaps@5.7.2/dist/esm/index.js';
+const BM_FONT = {'Noto Sans Regular': 'Inter Regular', 'Noto Sans Medium': 'Inter Medium', 'Noto Sans Italic': 'Inter Medium Italic', 'Noto Sans Bold': 'Inter SemiBold'};
+// The Protomaps layers drawn, and the kind of curated layer each one follows (null: always shown with the basemap).
+const BM_KEEP = {
+  water: null, water_stream: null, water_river: null, landuse_pier: null, roads_pier: null,
+  landuse_park: 'parks', landuse_urban_green: 'parks', landuse_zoo: 'parks',
+  landuse_hospital: 'landuse', landuse_industrial: 'landuse', landuse_school: 'landuse', landuse_beach: 'landuse', landuse_pedestrian: 'landuse',
+  landuse_aerodrome: 'landuse', landuse_runway: 'landuse', roads_runway: 'landuse', roads_taxiway: 'landuse',
+  roads_minor_service_casing: null, roads_minor_casing: null, roads_other: null, roads_minor_service: null, roads_minor: null,
+  roads_bridges_other_casing: null, roads_bridges_minor_casing: null, roads_bridges_other: null, roads_bridges_minor: null,
+  roads_labels_minor: null,
+};
+let bmReady = Promise.resolve();
+function bmFlavour(pm){
+  const cs = getComputedStyle(document.documentElement), v = (n, d) => colour(cs.getPropertyValue(n).trim()) || d;
+  const green = v('--bm-green', '#D9ECCB'), road = v('--bm-road', '#FFFFFF'), cas = v('--bm-road-case', '#E3DDD0');
+  return Object.assign({}, pm.namedFlavor('light'), {
+    water: v('--water', '#CFE7F7'),
+    park_a: green, park_b: green, wood_a: green, wood_b: green, scrub_a: green, scrub_b: green, zoo: green,
+    hospital: v('--bm-hospital', '#F6E4E4'), school: v('--bm-school', '#F3EBDA'), industrial: v('--bm-industrial', '#EFEBE3'),
+    pedestrian: v('--bm-pedestrian', '#F4F1EA'), beach: v('--bm-beach', '#F5EBCB'), sand: v('--bm-beach', '#F5EBCB'),
+    aerodrome: v('--bm-air', '#ECE9E2'), runway: v('--bm-runway', '#E1DDD4'), pier: v('--bm-pier', '#FFFFFF'),
+    other: road, minor_service: road, minor_a: road, minor_b: road, bridges_other: road, bridges_minor: road,
+    minor_service_casing: cas, minor_casing: cas, bridges_other_casing: cas, bridges_minor_casing: cas,
+    roads_label_minor: v('--bm-label', '#7A7E85'), roads_label_minor_halo: v('--bm-label-halo', '#FFFFFF')});
+}
+// Fade a layer in between two MapLibre zooms, keeping its own opacity where that is a plain number.
+function bmFade(def, z0, z1){
+  const key = {fill: 'fill-opacity', line: 'line-opacity', symbol: 'text-opacity'}[def.type];
+  if (!key) return;
+  let own = def.paint && def.paint[key];
+  // A zoom ramp of its own (parks fade in at low zoom): by street zoom it has reached its last value, so ramp to that.
+  if (Array.isArray(own) && own[0] === 'interpolate' && JSON.stringify(own[2]) === '["zoom"]' && typeof own[own.length - 1] === 'number') own = own[own.length - 1];
+  if (own != null && typeof own !== 'number'){ def.minzoom = Math.max(def.minzoom || 0, z1); return; }
+  def.paint = Object.assign({}, def.paint, {[key]: ['interpolate', ['linear'], ['zoom'], z0, 0, z1, own == null ? 1 : own]});
+}
+function buildBasemap(){
+  if (!BASEMAP || typeof pmtiles === 'undefined') return;
+  if (!window._pmt){ window._pmt = new pmtiles.Protocol(); maplibregl.addProtocol('pmtiles', window._pmt.tile); }
+  const z0 = LZ(BASEMAP.from || 14), z1 = LZ(BASEMAP.full || 15);
+  bmReady = import(BM_LIB).then(pm => {
+    gl.addSource('bm', {type: 'vector', url: 'pmtiles://' + location.origin + BASEMAP.url, attribution: BASEMAP.credit || ''});
+    const make = () => pm.layers('bm', bmFlavour(pm), {lang: (CITY.locale || 'en').slice(0, 2)}).filter(l => l.id in BM_KEEP);
+    const follow = {};   // kind -> layer ids that go with that curated layer
+    make().forEach(l => {
+      const kind = BM_KEEP[l.id], owner = kind && byKind(kind);
+      if (kind && !owner) return;   // a city without that layer: leave the class out
+      l.id = 'bm:' + l.id;
+      if (l.id === 'bm:roads_labels_minor') l.filter = ['all', ['in', ['get', 'kind'], ['literal', ['minor_road', 'other', 'path']]], ['!', ['has', 'is_tunnel']]];
+      if (l.type === 'symbol' && l.layout && l.layout['text-font']) l.layout['text-font'] = l.layout['text-font'].map(f => BM_FONT[f] || 'Inter Regular');
+      bmFade(l, z0, z1);
+      if (kind){ hidden(l); (follow[kind] = follow[kind] || []).push(l.id); }
+      // Street names go at the top of the hwy pane, not in sym: under the region mask and the focus dims (which wash
+      // them out with the streets they name) and placed after every name of ours (MapLibre places top layers first).
+      if (l.type === 'symbol') addL(l, 'hwy'); else addL(l, 'bm');
+    });
+    // Each tied class joins its curated layer's group, so the layer's toggle (and every view or preset that sets it)
+    // shows and hides it too.
+    Object.entries(follow).forEach(([kind, ids]) => { const g = layers[byKind(kind).id]; if (g && g.addLayer) g.addLayer(grp(ids)); });
+    // Colours from the CSS: repainted whenever they change (a theme switch).
+    let was = '';
+    BAKERS.add(() => { const ls = make(), key = JSON.stringify(ls.map(l => l.paint)); if (key === was) return; was = key;
+      ls.forEach(l => { const id = 'bm:' + l.id; if (!gl.getLayer(id)) return;
+        Object.entries(l.paint || {}).forEach(([k, val]) => { if (!/opacity$/.test(k)) gl.setPaintProperty(id, k, val); }); }); });
+  }).catch(e => console.warn('basemap', e));
+}
+
 /* ---------- load ---------- */
 renderEmpty('Loading map data…');
 const files = ['base', 'regions'].concat(CITY.maskWater ? [CITY.maskWater] : []);
@@ -6429,6 +6557,7 @@ Promise.all(files.map(f => get(f).catch(e => { if (OPTIONAL.has(f)) return {type
   const annex = base.features.filter(f => f.properties.kind === 'annex');
   if (annex.length && data.footprint) data.footprint = {type: 'FeatureCollection', features: data.footprint.features.concat(annex)};
   buildBase(base, loaded.regions);
+  buildBasemap();
   indexPlaces(base);
   buildFocusUI();
   // City-only mode: cover every other municipality and the land beyond the region (water stays visible).
