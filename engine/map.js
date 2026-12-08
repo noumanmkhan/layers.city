@@ -787,13 +787,15 @@ const KINDS = {
   },
   // Parking spots (car parks and EV chargers) from one shared points file (it.file, e.g. parking.geojson), the layer's own
   // ones picked by p.c === it.cat. it.mark is "lot" (a square: filled for a garage, outlined for a surface lot, sized
-  // by spaces) or "charger" (a dot: filled with a heavier ring where DC fast charging is, ringed where Level 2 only;
-  // grey and dashed when listed as temporarily unavailable). Shown from it.minZoom. Chips (it.classes) narrow it by class.
+  // by spaces), "charger" (a dot: filled with a heavier ring where DC fast charging is, ringed where Level 2 only;
+  // grey and dashed when listed as temporarily unavailable) or "ticket" (a ticket hotspot: a dot sized by tickets,
+  // filled on the street, ringed on private property, a rounded square at City lots and parks). Shown from it.minZoom.
+  // Chips (it.classes) narrow it by class.
   spots: it => {
     const g = grp(), items = new Map(), minZ = it.minZoom || 12;
     const make = f => { const p = f.properties, at = ll(f.geometry.coordinates), c = spotClass(it, p);
       return box(at, 'sp ' + it.mark + ' c-' + c + ' z-' + spotSize(it, p) + (p.off ? ' off' : '') + (p.tes ? ' tes' : ''), {inner: it.mark === 'charger' ? BOLT : '',
-        sort: c === 'dc' || c === 'g' ? 0 : 1, hover: esc(spotTip(it, p)), tap: () => spotPopup(it, p, at)}); };
+        sort: it.mark === 'ticket' ? -p.k : c === 'dc' || c === 'g' ? 0 : 1, hover: esc(spotTip(it, p)), tap: () => spotPopup(it, p, at)}); };
     const draw = () => {
       const D = loaded[it.file];
       if (!map.hasLayer(g) || !D) return;
@@ -1222,7 +1224,9 @@ function endedPopup(it, p, latlng){
    surface, cap spaces, h clearance (m), ttc 1 for a transit commuter lot, and where given a address, h24 or hrs
    hours, note (a closure the operator announces). Chargers: n name, a address, l1, l2, dc
    ports, kw fastest DC power, net network, h24 1 for 24 hours (else hrs as listed), fee, tes 1 Tesla only, off 1
-   temporarily unavailable, conf the listing's last confirmed date. asof is keyed by cat. Text lives on the layer (city.json). */
+   temporarily unavailable, conf the listing's last confirmed date. Ticket hotspots: n address, pl place name, k tickets,
+   t class (st street, pp private property, cl City lots and parks), i top infractions [[words, tickets]], r rank in the
+   city (top 100); the file's top-level year is the tickets' year. asof is keyed by cat. Text lives on the layer (city.json). */
 const SPOTS = LAYERS.filter(it => it.kind === 'spots');
 const BOLT = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7 1 2.5 7H6l-1 4 4.5-6H6z"/></svg>';
 const spotPick = {};   // layer id -> Set of classes shown (none: all)
@@ -1235,17 +1239,19 @@ function ensureSpots(it){
       const n = document.querySelector('label[for="lyr-' + s.id + '"] .tx > span'), c = (d.count || {});
       const ctx = {n: (c[s.countKey || s.cat] || 0).toLocaleString(CITY.locale)};
       Object.entries(c).forEach(([k, v]) => { ctx[k] = Number(v).toLocaleString(CITY.locale); });
+      if (d.year) ctx.year = d.year;
       if (n) n.textContent = fill(s.countNote, ctx);
     });
     return d;
   }).catch(() => { spotFiles[it.file] = null; return null; }));
 }
-const spotClass = (it, p) => it.mark === 'lot' ? (p.t === 'g' ? 'g' : 's') : (p.dc ? 'dc' : 'l2');
+const spotClass = (it, p) => it.mark === 'lot' ? (p.t === 'g' ? 'g' : 's') : it.mark === 'ticket' ? p.t : (p.dc ? 'dc' : 'l2');
 const spotPorts = p => (p.l1 || 0) + (p.l2 || 0) + (p.dc || 0);
-const spotSize = (it, p) => it.mark === 'lot' ? (!p.cap || p.cap < 100 ? 1 : p.cap < 400 ? 2 : 3) : (spotPorts(p) <= 2 ? 1 : spotPorts(p) <= 8 ? 2 : 3);
+const spotSize = (it, p) => it.mark === 'ticket' ? (p.k < 300 ? 1 : p.k < 1000 ? 2 : p.k < 3000 ? 3 : 4) : it.mark === 'lot' ? (!p.cap || p.cap < 100 ? 1 : p.cap < 400 ? 2 : 3) : (spotPorts(p) <= 2 ? 1 : spotPorts(p) <= 8 ? 2 : 3);
 const plural = (n, [one, many]) => fill(n === 1 ? one : many, {n: n.toLocaleString(CITY.locale)});
 function spotTip(it, p){
   if (it.mark === 'lot') return p.n + (p.cap ? ' · ' + plural(p.cap, it.spacesText) : '');
+  if (it.mark === 'ticket') return (p.pl ? p.pl + ', ' : '') + p.n + ' · ' + plural(p.k, it.ticketText);
   return p.n + ' · ' + [p.dc && it.dcLabel + ' ' + p.dc, p.l2 && it.l2Label + ' ' + p.l2].filter(Boolean).join(', ') + (p.off ? ' · ' + it.offText : '');
 }
 function spotPopup(it, p, latlng){
@@ -1259,6 +1265,11 @@ function spotPopup(it, p, latlng){
     if (p.a) rows.push([it.addressLabel, p.a]);
     if (p.h24 || p.hrs) rows.push([it.hoursLabel, p.h24 ? it.h24Text : p.hrs]);
     if (p.note) rows.push([it.noteLabel, p.note]);
+  } else if (it.mark === 'ticket'){
+    kind = it.typeText[c];
+    if (p.pl) rows.push([it.placeLabel, p.pl]);
+    rows.push([fill(it.countLabel, {year: D.year}), plural(p.k, it.ticketText) + (p.r ? ' · ' + fill(it.rankText, {r: p.r}) : '')]);
+    (p.i || []).forEach(([w, n], j) => rows.push([j ? '' : it.topLabel, w + ' · ' + n.toLocaleString(CITY.locale)]));
   } else {
     kind = p.dc && p.l2 ? it.bothText : it.typeText[c];
     if (p.dc) rows.push([it.dcLabel, plural(p.dc, it.portText) + (p.kw ? ' · ' + fill(it.kwText, {kw: p.kw}) : '')]);
@@ -1272,7 +1283,7 @@ function spotPopup(it, p, latlng){
     if (p.tes) rows.push([it.accessLabel, it.teslaText]);
     if (p.off) rows.push([it.statusLabel, it.offText]);
   }
-  const fine = fill(it.fine || '', {date: D.asof && D.asof[it.cat] ? niceDate(D.asof[it.cat], true) : '', conf: p.conf ? niceDate(p.conf, true) : ''});
+  const fine = fill(it.fine || '', {date: D.asof && D.asof[it.cat] && !D.year ? niceDate(D.asof[it.cat], true) : '', year: D.year || '', conf: p.conf ? niceDate(p.conf, true) : ''});
   lpopup({className: 'info-pop sp-pop', maxWidth: 300, autoPanPadding: [24, 24]}).setLatLng(latlng).setContent(
     '<b>' + esc(p.n) + '</b><small><i class="sp ' + it.mark + ' c-' + c + ' z-1' + (p.off ? ' off' : '') + '"></i>' + esc(kind) + '</small>' +
     rows.map(([k, v]) => '<div class="kv"><span>' + esc(k) + '</span><span>' + esc(v) + '</span></div>').join('') +
@@ -2603,6 +2614,7 @@ function cardOf(latlng, title, muniName){
     if (r.sweep) return sweepRow(x, y);
     if (r.heritageBuilding) return heritageRow(r, x, y, title);
     if (r.knownas) return [r.label, near.length ? near.map(a => a[0].properties.name).join(', ') : '—'];
+    if (r.profile) return profileRow(r, hits);
     if (r.boards){ const it = LAYERS.find(l => l.id === r.boards), bh = hits[r.boards] || {};
       const t = it.boards.filter(([b]) => bh[b]).map(([b]) => fill(r.text, boardCtx(it, bh[b]))).join(' · ');
       return [r.label, t || r.empty || '—']; }
@@ -2632,6 +2644,16 @@ function cardOf(latlng, title, muniName){
                ['cls', (CLC && CLC.title) || 'Road closures', closuresHere(x, y)],
                ['chg', (CC && CC.title) || 'Changing nearby', changesHere(x, y)],
                ['reps', 'Representatives', representatives(hits)]]};
+}
+/* A Boundaries row read from the spot's unit (neighbourhood) profile: r.profile {field, text, none, numbers}. The text
+   fills from the profile's own fields plus {name} (the unit) and {of} (how many units have the field); fields listed in numbers (default
+   the field) get thousands separators. E.g. "8,214 parking tickets in Roncesvalles in 2025 (#41 of 158)". */
+function profileRow(r, hits){
+  const P = r.profile, u = UNITS && hits[UNITS.id], d = u && data.profiles ? data.profiles[String(u.properties.code)] : null;
+  if (!d || d[P.field] == null) return P.skipEmpty ? null : [r.label, r.empty || '—'];
+  const ctx = Object.assign({}, d, {name: u.properties.name, of: Object.values(data.profiles).filter(q => q && q[P.field] != null).length});
+  (P.numbers || [P.field]).forEach(k => { if (typeof d[k] === 'number') ctx[k] = d[k].toLocaleString(CITY.locale); });
+  return [r.label, fill(d[P.field] ? P.text : (P.none || P.text), ctx)];
 }
 function coverLine(C, hits){
   const u = UNITS && hits[UNITS.id], d = u && data.profiles ? data.profiles[String(u.properties.code)] : null;
