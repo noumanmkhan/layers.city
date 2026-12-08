@@ -1,39 +1,7 @@
 {
-"fetched": "2026-12-07T10:05",
+"fetched": "2026-12-08T10:25",
 "source": "https://secure.toronto.ca/opendata/cart/road_restrictions/v3?format=json",
 "permits": [
-{
-"id": "Tor-RD1H2026-2518-5",
-"street": "Yonge St",
-"extent": "Yonge St 25 m South of Scrivener Sq to 23 m South of Marlborough Ave",
-"kind": "closed",
-"both": true,
-"start": "2026-11-25T07:00",
-"end": "2026-12-23T16:30",
-"hours": "07:00\u201316:30",
-"days": "weekdays",
-"who": "Powerline Plus Ltd",
-"desc": "Installation of duct banks through open cut excavation.",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.39088,
-43.68029
-],
-[
--79.39073,
-43.6799
-],
-[
--79.39073,
-43.6799
-],
-[
--79.39065,
-43.6797
-]
-]
-},
 {
 "id": "Tor-RD52026-8119",
 "street": "Bloor St W",
@@ -79,58 +47,34 @@
 ]
 },
 {
-"id": "Tor-RD032026-283-1",
+"id": "Tor-RD1H2026-2518-5",
 "street": "Yonge St",
-"extent": "Yonge St 93 m North of Gerrard St E to 120 m North of Gerrard St E",
+"extent": "Yonge St 25 m South of Scrivener Sq to 23 m South of Marlborough Ave",
 "kind": "closed",
 "both": true,
-"start": "2026-12-07T22:00",
-"end": "2027-01-04T05:00",
-"hours": "24h",
-"days": "daily",
-"who": "Clearway Utilities",
-"desc": "Scope of work includes new conduit/duct bank installation for the TTC.",
+"start": "2026-11-25T07:00",
+"end": "2026-12-23T16:30",
+"hours": "07:00\u201316:30",
+"days": "weekdays",
+"who": "Powerline Plus Ltd",
+"desc": "Installation of duct banks through open cut excavation.",
 "roadClass": "Major Arterial Road",
 "coords": [
 [
--79.38248,
-43.65989
+-79.39088,
+43.68029
 ],
 [
--79.38249,
-43.65991
+-79.39073,
+43.6799
 ],
 [
--79.38258,
-43.66012
-]
-]
-},
-{
-"id": "Tor-RD1S2026-1435",
-"street": "Birchmount Rd",
-"extent": "Birchmount Rd 15 m North of Florina Blvd to 20 m South of Rolark Dr",
-"kind": "closed",
-"both": true,
-"start": "2026-12-03T08:00",
-"end": "2026-12-11T17:00",
-"hours": "24h",
-"days": "daily",
-"who": "Sora Group Inc.",
-"desc": "We are doing a bus pad relocation and developer sidewalk. Thank you",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.29196,
-43.76697
+-79.39073,
+43.6799
 ],
 [
--79.29202,
-43.76713
-],
-[
--79.29218,
-43.76746
+-79.39065,
+43.6797
 ]
 ]
 },
@@ -283,6 +227,94 @@
 [
 -79.52578,
 43.61848
+]
+]
+},
+{
+"id": "Tor-RD032026-283-1",
+"street": "Yonge St",
+"extent": "Yonge St 93 m North of Gerrard St E to 120 m North of Gerrard St E",
+"kind": "closed",
+"both": true,
+"start": "2026-12-07T22:00",
+"end": "2027-01-04T05:00",
+"hours": "24h",
+"days": "daily",
+"who": "Clearway Utilities",
+"desc": "Scope of work includes new conduit/duct bank installation for the TTC.",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.38248,
+43.65989
+],
+[
+-79.38249,
+43.65991
+],
+[
+-79.38258,
+43.66012
+]
+]
+},
+{
+"id": "Tor-RD52026-7990",
+"street": "Bay St N Gardiner Xy Ramp",
+"extent": "Bay St N Gardiner Xy Ramp 15 m North of Bay St to Gardiner E Lower Jarvis Ramp",
+"kind": "closed",
+"both": false,
+"start": "2026-12-08T23:59",
+"end": "2026-12-09T05:00",
+"hours": "23:59\u201305:00",
+"days": "daily",
+"who": "Doug Dixon & Associates Inc.",
+"desc": "Hammer sounding of underside of FG Gardiner Expressway",
+"roadClass": "Expressway Ramp",
+"coords": [
+[
+-79.37765,
+43.64279
+],
+[
+-79.37765,
+43.64281
+],
+[
+-79.37762,
+43.64293
+],
+[
+-79.37759,
+43.64301
+]
+]
+},
+{
+"id": "Tor-RD1S2026-1435",
+"street": "Birchmount Rd",
+"extent": "Birchmount Rd 15 m North of Florina Blvd to 20 m South of Rolark Dr",
+"kind": "closed",
+"both": true,
+"start": "2026-12-03T08:00",
+"end": "2026-12-11T17:00",
+"hours": "24h",
+"days": "daily",
+"who": "Sora Group Inc.",
+"desc": "We are doing a bus pad relocation and developer sidewalk. Thank you",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.29196,
+43.76697
+],
+[
+-79.29202,
+43.76713
+],
+[
+-79.29218,
+43.76746
 ]
 ]
 },
