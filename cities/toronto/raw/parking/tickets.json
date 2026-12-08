@@ -1,0 +1,1430 @@
+{
+ "year": 2025,
+ "previousYear": 2024,
+ "tickets": 2051175,
+ "ticketsPrevious": 2147159,
+ "setFines": 164705020,
+ "setFinesNote": "Sum of SET_FINE_AMOUNT as listed (some private-property rows list 0); an estimate, not money collected.",
+ "byClass": {
+  "pp": 408251,
+  "st": 1512315,
+  "cl": 130609
+ },
+ "classCodes": {
+  "pp": [
+   "3",
+   "347",
+   "355"
+  ],
+  "cl": [
+   "4",
+   "250",
+   "257",
+   "307",
+   "312",
+   "313",
+   "314"
+  ]
+ },
+ "placed": 2006089,
+ "placedShare": 0.978,
+ "placedHow": {
+  "address": 1798288,
+  "intersection": 135053,
+  "nearest number": 59210,
+  "no such address": 36970,
+  "no such intersection": 4201,
+  "street with no number": 599,
+  "no location": 242,
+  "ambiguous, settled by nearby tickets": 13538,
+  "ambiguous": 3074
+ },
+ "inPermitAreas": 821057,
+ "inPermitAreasShareOfPlaced": 0.4093,
+ "streetInPermitAreas": 712441,
+ "streetInPermitAreasShareOfPlacedStreet": 0.4796,
+ "topUnplaced": [
+  [
+   "170 PRINCESS BLVD",
+   2205,
+   "no such address"
+  ],
+  [
+   "125 PRINCESS BLVD",
+   1413,
+   "no such address"
+  ],
+  [
+   "10 PARKDALE RD",
+   878,
+   "no such address"
+  ],
+  [
+   "EASTERN AVE",
+   595,
+   "no such intersection"
+  ],
+  [
+   "21 PIPER ST",
+   543,
+   "no such address"
+  ],
+  [
+   "50 NEILL RD",
+   461,
+   "no such address"
+  ],
+  [
+   "139 CHURCH ST",
+   458,
+   "ambiguous"
+  ],
+  [
+   "1105 WILSON AVE",
+   411,
+   "no such address"
+  ],
+  [
+   "20 NEILL RD",
+   360,
+   "no such address"
+  ],
+  [
+   "2 BERTI ST",
+   345,
+   "no such address"
+  ],
+  [
+   "99 JOHN ST",
+   343,
+   "ambiguous"
+  ],
+  [
+   "11 GRENVIEW BLVD",
+   333,
+   "no such address"
+  ],
+  [
+   "2 COOPER ST",
+   332,
+   "no such address"
+  ],
+  [
+   "1 COWBELL LANE",
+   326,
+   "no such address"
+  ],
+  [
+   "695 LANDSDOWNE AVE",
+   325,
+   "no such address"
+  ],
+  [
+   "RAMSDEN PARK RD",
+   323,
+   "no such intersection"
+  ],
+  [
+   "1 LOMBARD ST",
+   301,
+   "no such address"
+  ],
+  [
+   "275 CHERRY ST",
+   252,
+   "no such address"
+  ],
+  [
+   "",
+   242,
+   "no location"
+  ],
+  [
+   "21 ARMOURY ST",
+   233,
+   "no such address"
+  ],
+  [
+   "76 PEARL ST",
+   214,
+   "no such address"
+  ],
+  [
+   "1780 CONNOR DR",
+   213,
+   "no such address"
+  ],
+  [
+   "342 PRINCE EDWARD DR",
+   195,
+   "no such address"
+  ],
+  [
+   "67 ARCY ST",
+   173,
+   "no such address"
+  ],
+  [
+   "500 TRETHEWEY DR",
+   147,
+   "no such address"
+  ],
+  [
+   "1401 CONNOR DR",
+   139,
+   "no such address"
+  ],
+  [
+   "2 BALMUTO ST",
+   136,
+   "no such address"
+  ],
+  [
+   "172 JOHN ST",
+   136,
+   "ambiguous"
+  ],
+  [
+   "2 SETTLERS RD",
+   119,
+   "no such address"
+  ],
+  [
+   "458 CALLAGHAN LANE",
+   110,
+   "no such address"
+  ]
+ ],
+ "topInfractions": [
+  {
+   "code": "3",
+   "description": "PARK ON PRIVATE PROPERTY",
+   "plain": "Parked on private property without permission",
+   "tickets": 387901,
+   "share": 0.1891,
+   "setFines": 29091375
+  },
+  {
+   "code": "5",
+   "description": "PARK-SIGNED HWY-PROHIBIT DY/TM",
+   "plain": "Parked in a no-parking time",
+   "tickets": 286967,
+   "share": 0.1399,
+   "setFines": 18652465
+  },
+  {
+   "code": "29",
+   "description": "PARK PROHIBITED TIME NO PERMIT",
+   "plain": "Parked overnight without a permit",
+   "tickets": 273337,
+   "share": 0.1333,
+   "setFines": 12300165
+  },
+  {
+   "code": "207",
+   "description": "PARK MACHINE-REQD FEE NOT PAID",
+   "plain": "Pay-and-display fee not paid",
+   "tickets": 270929,
+   "share": 0.1321,
+   "setFines": 13546450
+  },
+  {
+   "code": "9",
+   "description": "STOP-SIGNED HWY-PROHIBIT TM/DY",
+   "plain": "Stopped in a no-stopping time",
+   "tickets": 144105,
+   "share": 0.0703,
+   "setFines": 17292120
+  },
+  {
+   "code": "2",
+   "description": "PARK - LONGER THAN 3 HOURS",
+   "plain": "Parked over 3 hours",
+   "tickets": 139059,
+   "share": 0.0678,
+   "setFines": 5562360
+  },
+  {
+   "code": "403",
+   "description": "STOP-SIGNED HIGHWAY-RUSH HOUR",
+   "plain": "Stopped in a rush-hour route",
+   "tickets": 75710,
+   "share": 0.0369,
+   "setFines": 16999710
+  },
+  {
+   "code": "312",
+   "description": "PARKING MACH-NOT USED/NO FEE",
+   "plain": "Lot pay machine not used",
+   "tickets": 63705,
+   "share": 0.0311,
+   "setFines": 4777875
+  },
+  {
+   "code": "8",
+   "description": "STAND VEH.-PROHIBIT TIME/DAY",
+   "plain": "Standing in a no-standing time",
+   "tickets": 61154,
+   "share": 0.0298,
+   "setFines": 7338480
+  },
+  {
+   "code": "4",
+   "description": "PARK ON MUNICIPAL PROPERTY",
+   "plain": "Parked on City property contrary to signs",
+   "tickets": 47810,
+   "share": 0.0233,
+   "setFines": 3584850
+  },
+  {
+   "code": "6",
+   "description": "PARK-SIGNED HWY-EXC PERMT TIME",
+   "plain": "Parked without a permit in a permit time",
+   "tickets": 40185,
+   "share": 0.0196,
+   "setFines": 2009100
+  },
+  {
+   "code": "15",
+   "description": "PARK-WITHIN 3M OF FIRE HYDRANT",
+   "plain": "Within 3 m of a fire hydrant",
+   "tickets": 28941,
+   "share": 0.0141,
+   "setFines": 3617625
+  },
+  {
+   "code": "28",
+   "description": "PARK-N.YORK 2AM-6AM DEC1-MAR31",
+   "plain": "Overnight on a North York street, Dec–Mar",
+   "tickets": 27003,
+   "share": 0.0132,
+   "setFines": 1350150
+  },
+  {
+   "code": "415",
+   "description": "PARK COMMERC LOAD ZONE NOT LDG",
+   "plain": "Commercial loading zone, not loading",
+   "tickets": 21592,
+   "share": 0.0105,
+   "setFines": 1079600
+  },
+  {
+   "code": "347",
+   "description": "PARK IN A FIRE ROUTE",
+   "plain": "Parked in a fire route",
+   "tickets": 15691,
+   "share": 0.0076,
+   "setFines": 3922750
+  }
+ ],
+ "topLocations": [
+  {
+   "rank": 1,
+   "tickets": 31730,
+   "address": "4700 Keele St",
+   "place": "York University-Keele Campus",
+   "class": "pp",
+   "classTickets": {
+    "pp": 31724,
+    "st": 6
+   },
+   "top": [
+    [
+     "3",
+     "PARK ON PRIVATE PROPERTY",
+     31329
+    ],
+    [
+     "347",
+     "PARK IN A FIRE ROUTE",
+     219
+    ],
+    [
+     "355",
+     "PARK IN ACCESSIBLE NO PERMIT",
+     176
+    ]
+   ],
+   "written": [
+    [
+     "4700 KEELE ST",
+     31694
+    ],
+    [
+     "4700  KEELE ST",
+     11
+    ],
+    [
+     "4700 KEELE  ST",
+     8
+    ],
+    [
+     "4700 KEELE ST.",
+     6
+    ]
+   ],
+   "neighbourhood": "York University Heights"
+  },
+  {
+   "rank": 2,
+   "tickets": 5763,
+   "address": "1750 Finch Ave E",
+   "place": null,
+   "class": "pp",
+   "classTickets": {
+    "pp": 5754,
+    "cl": 2,
+    "st": 7
+   },
+   "top": [
+    [
+     "3",
+     "PARK ON PRIVATE PROPERTY",
+     5738
+    ],
+    [
+     "355",
+     "PARK IN ACCESSIBLE NO PERMIT",
+     16
+    ],
+    [
+     "357",
+     "PARK ACCESSIBLE NOT DROP OFF",
+     6
+    ]
+   ],
+   "written": [
+    [
+     "1750 FINCH AVE EAST",
+     4930
+    ],
+    [
+     "1750 FINCH AVE E",
+     804
+    ],
+    [
+     "1750 FINCH AVENUE EAST",
+     28
+    ],
+    [
+     "1750 FINCH AV EAST",
+     1
+    ]
+   ],
+   "neighbourhood": "Hillcrest Village"
+  },
+  {
+   "rank": 3,
+   "tickets": 5178,
+   "address": "2075 Bayview Ave",
+   "place": "Sunnybrook Hosp, Ambulance  57",
+   "class": "pp",
+   "classTickets": {
+    "pp": 5178
+   },
+   "top": [
+    [
+     "3",
+     "PARK ON PRIVATE PROPERTY",
+     5177
+    ],
+    [
+     "347",
+     "PARK IN A FIRE ROUTE",
+     1
+    ]
+   ],
+   "written": [
+    [
+     "2075 BAYVIEW AVE",
+     5160
+    ],
+    [
+     "2075 BAYVIEW  AVE",
+     10
+    ],
+    [
+     "2075 BAYVIEW AV",
+     8
+    ]
+   ],
+   "neighbourhood": "Bridle Path-Sunnybrook-York Mills"
+  },
+  {
+   "rank": 4,
+   "tickets": 4590,
+   "address": "18 Hendon Ave",
+   "place": "TTC commuter parking",
+   "class": "cl",
+   "classTickets": {
+    "cl": 4554,
+    "st": 12,
+    "pp": 24
+   },
+   "top": [
+    [
+     "4",
+     "PARK ON MUNICIPAL PROPERTY",
+     4219
+    ],
+    [
+     "312",
+     "PARKING MACH-NOT USED/NO FEE",
+     335
+    ],
+    [
+     "355",
+     "PARK IN ACCESSIBLE NO PERMIT",
+     24
+    ]
+   ],
+   "written": [
+    [
+     "18 HENDON AVENUE",
+     4580
+    ],
+    [
+     "18 HENDON AVE",
+     10
+    ]
+   ],
+   "neighbourhood": "Newtonbrook West"
+  },
+  {
+   "rank": 5,
+   "tickets": 4188,
+   "address": "400 Munster Ave",
+   "place": "TPA Carpark 801",
+   "class": "cl",
+   "classTickets": {
+    "pp": 72,
+    "cl": 4103,
+    "st": 13
+   },
+   "top": [
+    [
+     "4",
+     "PARK ON MUNICIPAL PROPERTY",
+     3810
+    ],
+    [
+     "312",
+     "PARKING MACH-NOT USED/NO FEE",
+     292
+    ],
+    [
+     "3",
+     "PARK ON PRIVATE PROPERTY",
+     61
+    ]
+   ],
+   "written": [
+    [
+     "400 MUNSTER AVENUE",
+     4183
+    ],
+    [
+     "400 MUNSTER AVE",
+     5
+    ]
+   ],
+   "neighbourhood": "Etobicoke City Centre"
+  },
+  {
+   "rank": 6,
+   "tickets": 3921,
+   "address": "1 Brimley Rd S",
+   "place": "Bluffer's Park",
+   "class": "cl",
+   "classTickets": {
+    "cl": 3724,
+    "st": 32,
+    "pp": 165
+   },
+   "top": [
+    [
+     "312",
+     "PARKING MACH-NOT USED/NO FEE",
+     2341
+    ],
+    [
+     "257",
+     "PARK CONTRARY POSTED CONDITION",
+     1140
+    ],
+    [
+     "250",
+     "PARK IN PARK NOT IN DESIG AREA",
+     220
+    ]
+   ],
+   "written": [
+    [
+     "1 BRIMLEY ROAD SOUTH",
+     2393
+    ],
+    [
+     "1 BRIMLEY RD S",
+     1524
+    ],
+    [
+     "1 ,., BRIMLEY RD S",
+     2
+    ],
+    [
+     "1 BRIMLEY ROAD S",
+     1
+    ]
+   ],
+   "neighbourhood": "Cliffcrest"
+  },
+  {
+   "rank": 7,
+   "tickets": 3839,
+   "address": "31 Parliament St",
+   "place": null,
+   "class": "cl",
+   "classTickets": {
+    "cl": 3794,
+    "pp": 44,
+    "st": 1
+   },
+   "top": [
+    [
+     "4",
+     "PARK ON MUNICIPAL PROPERTY",
+     3793
+    ],
+    [
+     "3",
+     "PARK ON PRIVATE PROPERTY",
+     28
+    ],
+    [
+     "347",
+     "PARK IN A FIRE ROUTE",
+     9
+    ]
+   ],
+   "written": [
+    [
+     "31 A PARLIAMENT STREET",
+     3837
+    ],
+    [
+     "31 PARLIAMENT STREET",
+     1
+    ],
+    [
+     "31 PARLIAMENT ST",
+     1
+    ]
+   ],
+   "neighbourhood": "St Lawrence-East Bayfront-The Islands"
+  },
+  {
+   "rank": 8,
+   "tickets": 3429,
+   "address": "81 Bay St",
+   "place": null,
+   "class": "st",
+   "classTickets": {
+    "st": 3425,
+    "pp": 4
+   },
+   "top": [
+    [
+     "384",
+     "STOP VEH OTR THN BCYCL-BYCL LN",
+     3276
+    ],
+    [
+     "9",
+     "STOP-SIGNED HWY-PROHIBIT TM/DY",
+     112
+    ],
+    [
+     "337",
+     "PARK - ON BOULEVARD",
+     12
+    ]
+   ],
+   "written": [
+    [
+     "81 BAY ST",
+     3429
+    ]
+   ],
+   "neighbourhood": "St Lawrence-East Bayfront-The Islands"
+  },
+  {
+   "rank": 9,
+   "tickets": 3208,
+   "address": "2225 Lake Shore Blvd W",
+   "place": "Humber Bay Park West",
+   "class": "cl",
+   "classTickets": {
+    "cl": 3184,
+    "pp": 4,
+    "st": 20
+   },
+   "top": [
+    [
+     "257",
+     "PARK CONTRARY POSTED CONDITION",
+     1375
+    ],
+    [
+     "312",
+     "PARKING MACH-NOT USED/NO FEE",
+     1369
+    ],
+    [
+     "250",
+     "PARK IN PARK NOT IN DESIG AREA",
+     439
+    ]
+   ],
+   "written": [
+    [
+     "2225 LAKE SHORE BLVD W",
+     1822
+    ],
+    [
+     "2225 LAKE SHORE BLVD. WEST",
+     1378
+    ],
+    [
+     "2225 LAKESHORE BLVD WEST",
+     3
+    ],
+    [
+     "2225 LAKE SHORE BLVD WEST",
+     3
+    ]
+   ],
+   "neighbourhood": "Humber Bay Shores"
+  },
+  {
+   "rank": 10,
+   "tickets": 3133,
+   "address": "1675 Lake Shore Blvd E",
+   "place": "Woodbine Beach Park",
+   "class": "cl",
+   "classTickets": {
+    "pp": 19,
+    "st": 89,
+    "cl": 3025
+   },
+   "top": [
+    [
+     "312",
+     "PARKING MACH-NOT USED/NO FEE",
+     1957
+    ],
+    [
+     "250",
+     "PARK IN PARK NOT IN DESIG AREA",
+     562
+    ],
+    [
+     "257",
+     "PARK CONTRARY POSTED CONDITION",
+     496
+    ]
+   ],
+   "written": [
+    [
+     "1675 LAKE SHORE BLVD. EAST",
+     1986
+    ],
+    [
+     "1675 LAKE SHORE BLVD E",
+     1147
+    ]
+   ],
+   "neighbourhood": "South Riverdale"
+  },
+  {
+   "rank": 11,
+   "tickets": 3068,
+   "address": "100 Ethennonnhawahstihnen' Lane",
+   "place": "Ethennonnhawahstihnen' Community Recreation Centre and Library",
+   "class": "st",
+   "classTickets": {
+    "st": 1723,
+    "pp": 6,
+    "cl": 1339
+   },
+   "top": [
+    [
+     "337",
+     "PARK - ON BOULEVARD",
+     1613
+    ],
+    [
+     "312",
+     "PARKING MACH-NOT USED/NO FEE",
+     1320
+    ],
+    [
+     "5",
+     "PARK-SIGNED HWY-PROHIBIT DY/TM",
+     32
+    ]
+   ],
+   "written": [
+    [
+     "100 ETHENNONNHAWAHSTIHNEN' LANE",
+     1705
+    ],
+    [
+     "100 ETHENNONNHAWAHSTIHNEN' LN",
+     1363
+    ]
+   ],
+   "neighbourhood": "Bayview Village"
+  },
+  {
+   "rank": 12,
+   "tickets": 3038,
+   "address": "160 Marine Parade Dr",
+   "place": null,
+   "class": "st",
+   "classTickets": {
+    "st": 3035,
+    "cl": 3
+   },
+   "top": [
+    [
+     "9",
+     "STOP-SIGNED HWY-PROHIBIT TM/DY",
+     2538
+    ],
+    [
+     "207",
+     "PARK MACHINE-REQD FEE NOT PAID",
+     495
+    ],
+    [
+     "250",
+     "PARK IN PARK NOT IN DESIG AREA",
+     2
+    ]
+   ],
+   "written": [
+    [
+     "160 MARINE PARADE DR",
+     3031
+    ],
+    [
+     "160 K MARINE PARADE DR",
+     6
+    ],
+    [
+     "160 MARINE PARADE DRIVE",
+     1
+    ]
+   ],
+   "neighbourhood": "Humber Bay Shores"
+  },
+  {
+   "rank": 13,
+   "tickets": 2974,
+   "address": "15 Marine Parade Dr",
+   "place": "Humber Bay Shores Park",
+   "class": "st",
+   "classTickets": {
+    "pp": 3,
+    "st": 2831,
+    "cl": 140
+   },
+   "top": [
+    [
+     "207",
+     "PARK MACHINE-REQD FEE NOT PAID",
+     2118
+    ],
+    [
+     "9",
+     "STOP-SIGNED HWY-PROHIBIT TM/DY",
+     688
+    ],
+    [
+     "312",
+     "PARKING MACH-NOT USED/NO FEE",
+     92
+    ]
+   ],
+   "written": [
+    [
+     "15 MARINE PARADE DR",
+     2848
+    ],
+    [
+     "15 MARINE PARADE DRIVE",
+     126
+    ]
+   ],
+   "neighbourhood": "Humber Bay Shores"
+  },
+  {
+   "rank": 14,
+   "tickets": 2767,
+   "address": "2001 Lake Shore Blvd W",
+   "place": "Sir Casimir Gzowski Park",
+   "class": "cl",
+   "classTickets": {
+    "cl": 2748,
+    "st": 19
+   },
+   "top": [
+    [
+     "312",
+     "PARKING MACH-NOT USED/NO FEE",
+     2090
+    ],
+    [
+     "257",
+     "PARK CONTRARY POSTED CONDITION",
+     637
+    ],
+    [
+     "307",
+     "PARK VEHICLE OUTSIDE OF SPACE",
+     14
+    ]
+   ],
+   "written": [
+    [
+     "2001 LAKE SHORE BOULEVARD WEST",
+     2122
+    ],
+    [
+     "2001 LAKE SHORE BLVD W",
+     645
+    ]
+   ],
+   "neighbourhood": "South Parkdale"
+  },
+  {
+   "rank": 15,
+   "tickets": 2656,
+   "address": "890 Willowdale Ave",
+   "place": "TTC commuter parking",
+   "class": "cl",
+   "classTickets": {
+    "cl": 2639,
+    "st": 11,
+    "pp": 6
+   },
+   "top": [
+    [
+     "4",
+     "PARK ON MUNICIPAL PROPERTY",
+     2494
+    ],
+    [
+     "312",
+     "PARKING MACH-NOT USED/NO FEE",
+     144
+    ],
+    [
+     "355",
+     "PARK IN ACCESSIBLE NO PERMIT",
+     6
+    ]
+   ],
+   "written": [
+    [
+     "890 WILLOWDALE AVENUE",
+     2649
+    ],
+    [
+     "890 WILLOWDALE AVE",
+     7
+    ]
+   ],
+   "neighbourhood": "Newtonbrook East"
+  },
+  {
+   "rank": 16,
+   "tickets": 2542,
+   "address": "70 Distillery Lane",
+   "place": null,
+   "class": "cl",
+   "classTickets": {
+    "cl": 2488,
+    "pp": 54
+   },
+   "top": [
+    [
+     "4",
+     "PARK ON MUNICIPAL PROPERTY",
+     2476
+    ],
+    [
+     "3",
+     "PARK ON PRIVATE PROPERTY",
+     28
+    ],
+    [
+     "347",
+     "PARK IN A FIRE ROUTE",
+     26
+    ]
+   ],
+   "written": [
+    [
+     "70 DISTILLERY LANE",
+     2542
+    ]
+   ],
+   "neighbourhood": "St Lawrence-East Bayfront-The Islands"
+  },
+  {
+   "rank": 17,
+   "tickets": 2492,
+   "address": "115 Danforth Ave",
+   "place": null,
+   "class": "st",
+   "classTickets": {
+    "st": 2492
+   },
+   "top": [
+    [
+     "207",
+     "PARK MACHINE-REQD FEE NOT PAID",
+     1298
+    ],
+    [
+     "415",
+     "PARK COMMERC LOAD ZONE NOT LDG",
+     384
+    ],
+    [
+     "9",
+     "STOP-SIGNED HWY-PROHIBIT TM/DY",
+     379
+    ]
+   ],
+   "written": [
+    [
+     "115 DANFORTH AVE",
+     2481
+    ],
+    [
+     "115 , DANFORTH AVE",
+     11
+    ]
+   ],
+   "neighbourhood": "North Riverdale"
+  },
+  {
+   "rank": 18,
+   "tickets": 2380,
+   "address": "6 Nunavut Rd",
+   "place": "TPA Carpark 853",
+   "class": "cl",
+   "classTickets": {
+    "pp": 15,
+    "cl": 2362,
+    "st": 3
+   },
+   "top": [
+    [
+     "4",
+     "PARK ON MUNICIPAL PROPERTY",
+     2327
+    ],
+    [
+     "312",
+     "PARKING MACH-NOT USED/NO FEE",
+     35
+    ],
+    [
+     "355",
+     "PARK IN ACCESSIBLE NO PERMIT",
+     15
+    ]
+   ],
+   "written": [
+    [
+     "6 NUNAVUT ROAD",
+     2354
+    ],
+    [
+     "6 NUNAVUT RD",
+     26
+    ]
+   ],
+   "neighbourhood": "Fort York-Liberty Village"
+  },
+  {
+   "rank": 19,
+   "tickets": 2205,
+   "address": "170 Princess Blvd",
+   "placed": false,
+   "why": "no such address"
+  },
+  {
+   "rank": 20,
+   "tickets": 2080,
+   "address": "241 Jarvis St",
+   "place": null,
+   "class": "pp",
+   "classTickets": {
+    "st": 1,
+    "pp": 2079
+   },
+   "top": [
+    [
+     "3",
+     "PARK ON PRIVATE PROPERTY",
+     2075
+    ],
+    [
+     "355",
+     "PARK IN ACCESSIBLE NO PERMIT",
+     4
+    ],
+    [
+     "5",
+     "PARK-SIGNED HWY-PROHIBIT DY/TM",
+     1
+    ]
+   ],
+   "written": [
+    [
+     "241 JARVIS ST",
+     2080
+    ]
+   ],
+   "neighbourhood": "Moss Park"
+  },
+  {
+   "rank": 21,
+   "tickets": 1987,
+   "address": "100 Cooperage St",
+   "place": null,
+   "class": "cl",
+   "classTickets": {
+    "st": 28,
+    "pp": 73,
+    "cl": 1886
+   },
+   "top": [
+    [
+     "4",
+     "PARK ON MUNICIPAL PROPERTY",
+     1884
+    ],
+    [
+     "3",
+     "PARK ON PRIVATE PROPERTY",
+     58
+    ],
+    [
+     "355",
+     "PARK IN ACCESSIBLE NO PERMIT",
+     15
+    ]
+   ],
+   "written": [
+    [
+     "100 COOPERAGE ST.",
+     1930
+    ],
+    [
+     "100 COOPERAGE ST",
+     57
+    ]
+   ],
+   "neighbourhood": "St Lawrence-East Bayfront-The Islands"
+  },
+  {
+   "rank": 22,
+   "tickets": 1968,
+   "address": "Nursewood Rd at Queen St E",
+   "place": null,
+   "class": "st",
+   "classTickets": {
+    "st": 1968
+   },
+   "top": [
+    [
+     "29",
+     "PARK PROHIBITED TIME NO PERMIT",
+     1902
+    ],
+    [
+     "9",
+     "STOP-SIGNED HWY-PROHIBIT TM/DY",
+     53
+    ],
+    [
+     "5",
+     "PARK-SIGNED HWY-PROHIBIT DY/TM",
+     12
+    ]
+   ],
+   "written": [
+    [
+     "NURSEWOOD RD",
+     1956
+    ],
+    [
+     "QUEEN ST E",
+     12
+    ]
+   ],
+   "neighbourhood": "Birchcliffe-Cliffside"
+  },
+  {
+   "rank": 23,
+   "tickets": 1956,
+   "address": "576 Front St W",
+   "place": null,
+   "class": "pp",
+   "classTickets": {
+    "st": 230,
+    "pp": 1726
+   },
+   "top": [
+    [
+     "3",
+     "PARK ON PRIVATE PROPERTY",
+     1721
+    ],
+    [
+     "9",
+     "STOP-SIGNED HWY-PROHIBIT TM/DY",
+     161
+    ],
+    [
+     "5",
+     "PARK-SIGNED HWY-PROHIBIT DY/TM",
+     39
+    ]
+   ],
+   "written": [
+    [
+     "576 FRONT ST W",
+     1955
+    ],
+    [
+     "576 A FRONT ST W",
+     1
+    ]
+   ],
+   "neighbourhood": "Wellington Place"
+  },
+  {
+   "rank": 24,
+   "tickets": 1912,
+   "address": "34 Hanna Ave",
+   "place": null,
+   "class": "cl",
+   "classTickets": {
+    "st": 60,
+    "cl": 1832,
+    "pp": 20
+   },
+   "top": [
+    [
+     "312",
+     "PARKING MACH-NOT USED/NO FEE",
+     1570
+    ],
+    [
+     "313",
+     "PARK-FAIL TO ACTIVATE MACHINE",
+     207
+    ],
+    [
+     "5",
+     "PARK-SIGNED HWY-PROHIBIT DY/TM",
+     29
+    ]
+   ],
+   "written": [
+    [
+     "34 HANNA AVE.",
+     1860
+    ],
+    [
+     "34 HANNA AVE",
+     52
+    ]
+   ],
+   "neighbourhood": "Fort York-Liberty Village"
+  },
+  {
+   "rank": 25,
+   "tickets": 1777,
+   "address": "50 Charles St E",
+   "place": null,
+   "class": "st",
+   "classTickets": {
+    "st": 1776,
+    "pp": 1
+   },
+   "top": [
+    [
+     "9",
+     "STOP-SIGNED HWY-PROHIBIT TM/DY",
+     1748
+    ],
+    [
+     "5",
+     "PARK-SIGNED HWY-PROHIBIT DY/TM",
+     17
+    ],
+    [
+     "207",
+     "PARK MACHINE-REQD FEE NOT PAID",
+     5
+    ]
+   ],
+   "written": [
+    [
+     "50 CHARLES ST E",
+     1775
+    ],
+    [
+     "50 L CHARLES ST E",
+     2
+    ]
+   ],
+   "neighbourhood": "Church-Wellesley"
+  }
+ ],
+ "topNeighbourhoods": [
+  {
+   "rank": 1,
+   "name": "Wellington Place",
+   "tickets": 81401,
+   "per1k": 3183
+  },
+  {
+   "rank": 2,
+   "name": "Annex",
+   "tickets": 73799,
+   "per1k": 2519
+  },
+  {
+   "rank": 3,
+   "name": "Downtown Yonge East",
+   "tickets": 69465,
+   "per1k": 3925
+  },
+  {
+   "rank": 4,
+   "name": "Kensington-Chinatown",
+   "tickets": 69430,
+   "per1k": 3832
+  },
+  {
+   "rank": 5,
+   "name": "Yonge-Bay Corridor",
+   "tickets": 58354,
+   "per1k": 4615
+  },
+  {
+   "rank": 6,
+   "name": "Trinity-Bellwoods",
+   "tickets": 58353,
+   "per1k": 3785
+  },
+  {
+   "rank": 7,
+   "name": "St Lawrence-East Bayfront-The Islands",
+   "tickets": 57341,
+   "per1k": 1833
+  },
+  {
+   "rank": 8,
+   "name": "York University Heights",
+   "tickets": 52364,
+   "per1k": 1853
+  },
+  {
+   "rank": 9,
+   "name": "South Riverdale",
+   "tickets": 48595,
+   "per1k": 1747
+  },
+  {
+   "rank": 10,
+   "name": "Moss Park",
+   "tickets": 39718,
+   "per1k": 1848
+  }
+ ],
+ "topNeighbourhoodsPer1k": [
+  {
+   "rank": 12,
+   "name": "University",
+   "tickets": 34880,
+   "per1k": 5420
+  },
+  {
+   "rank": 5,
+   "name": "Yonge-Bay Corridor",
+   "tickets": 58354,
+   "per1k": 4615
+  },
+  {
+   "rank": 3,
+   "name": "Downtown Yonge East",
+   "tickets": 69465,
+   "per1k": 3925
+  },
+  {
+   "rank": 4,
+   "name": "Kensington-Chinatown",
+   "tickets": 69430,
+   "per1k": 3832
+  },
+  {
+   "rank": 6,
+   "name": "Trinity-Bellwoods",
+   "tickets": 58353,
+   "per1k": 3785
+  },
+  {
+   "rank": 1,
+   "name": "Wellington Place",
+   "tickets": 81401,
+   "per1k": 3183
+  },
+  {
+   "rank": 2,
+   "name": "Annex",
+   "tickets": 73799,
+   "per1k": 2519
+  },
+  {
+   "rank": 17,
+   "name": "Palmerston-Little Italy",
+   "tickets": 25945,
+   "per1k": 1978
+  },
+  {
+   "rank": 27,
+   "name": "North Riverdale",
+   "tickets": 21425,
+   "per1k": 1898
+  },
+  {
+   "rank": 20,
+   "name": "Corso Italia-Davenport",
+   "tickets": 24685,
+   "per1k": 1870
+  }
+ ],
+ "mapped": {
+  "places": 1478,
+  "minTickets": 100
+ }
+}

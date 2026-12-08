@@ -7,6 +7,11 @@
 > maps each old id to its category. Nearby rows (`card.nearby.nearest`) now name `"layer:category"`
 > (`"worship:mosque"`) instead of the old layer id. The data files and feature `cat` values are unchanged.
 
+> **December 8, 2026 (on dev):** Toronto: parking tickets. A new file `docs/toronto/data/tickets.geojson` (section 3),
+> a `spots` layer `tickets` with a third `mark`, `ticket`, in the Driving group, profile fields `tickets`, `ticketYear`,
+> `ticketRank`, `ticketsPer1k` and `ticketBand` (section 7), a `tickets` lens, and a card row kind `profile` (section 5,
+> the "Parking tickets" row). Additive; no schema change.
+
 > **November 21, 2026:** Toronto: road cameras, three new files in `docs/toronto/data/cameras/` (`rlc.json`,
 > `ase.json`, `meta.json`, section 3) and two new layer kinds, `yearly` (id `rlc`) and `ended` (id `ase`), in Toronto's
 > Parking & Charging group, renamed "Driving" (section 4). The group title is display only; ids are unchanged. Additive; no schema change.
@@ -211,6 +216,7 @@ All coordinates are WGS84. GeoJSON positions are `[longitude, latitude]`; most o
 | `cbds.geojson` | San Francisco only (October 31, 2026): the City's Community Benefit Districts, its business improvement districts (16, from OEWD via DataSF), a `patches` layer `cbd` in Places: `name` ("Union Square", "Castro/Upper Market"), `kind` `CBD` or `BID`, `since` (the year it was set up, when known), `lp`. A card row "Benefit district" (`empty` "None") and a pill. The `cultural` patches layer now sets `cls` and `lcls` (own colour in `city.css`). San Francisco also has `collectors.geojson` and a `coll` layer, `construction.geojson` and a `build` layer, and regional bus routes in `transit.json` / `transit_routes.geojson` with mode `regional` (a `regional` layer `regbus`), all in the other cities' shapes (October 31). Additive. |
 | `divisions.geojson`, `villages.geojson` | Hyderabad only (unlisted, December 3, 2026). Revenue divisions: a `patches` layer `divisions` (`name` "Rajendranagar", `district`, `mandals` (how many), `lp`), 13 across the four districts. Revenue villages: a `patches` layer `villages` (`name` "Khajaguda", `mandal`, `district`, `division`, `lgd` (the Local Government Directory village code, or null for 19 not matched), `lp` on the main piece only), in Ranga Reddy, Medchal–Malkajgiri and Sangareddy; a village crossing a mandal line is one feature per mandal, so a name can repeat. Both set `cls`/`lcls` (colours in `city.css`) and are in `card.outsideFacts`. Card rows "Revenue division" (`empty` "—") and "Revenue village" (`empty` "Not mapped yet": Hyderabad district has no village map). Additive. |
 | `tech_hq.geojson` | San Francisco only (unlisted, October 30, 2026): technology headquarters across the nine counties, a `places` layer `tech` (`cat` `chips`, `hardware`, `software`, `internet` or `ai`; `name`, `sub` "Chips · NVDA · Santa Clara", `a` the address, optional `y` year founded). The layer sets `wide: true`: its icons show from zoom 9 and names from 11 (other places layers: 11 and 14). Nothing about size or value is published; the inclusion rule is in `cities/sf/tech_hq.json`. Additive. |
+| `tickets.geojson` | Toronto only (on dev, December 8, 2026). Parking ticket hotspots for a `spots` layer (id `tickets`, `mark` `ticket`, `cat` `tk`), loaded when it is first turned on. Built by `cities/toronto/tickets.py` from the City's Parking Tickets open data for the newest full year (picked by the year in the resource name) and placed on the City's Address Points and Centreline Intersections. Top level `year` (the tickets' year), `asof` {`tk`: the year as a string} and `count` {`tickets` all tickets that year, `spots` points in the file, `year`}. One point per place with 100 or more tickets, the busiest 1,500 at most: `c` `tk`, `n` the address in the City's spelling ("1 Brimley Rd S") or "A at B" for a street and cross street, `pl` a place name from the Address Points ("Bluffer's Park"), `k` tickets that year, `t` class by most of its tickets (`st` street, `pp` private property: codes 3, 347, 355; `cl` City lots and parks: codes 4, 250, 257, 307, 312, 313, 314), `i` the top three infractions [[plain words, tickets]], `r` rank in the city (top 100 only; unplaced addresses take ranks too, so ranks can skip). Locations are as written on the ticket; about 2% of tickets can't be placed. Tickets are not people: never "drivers caught". |
 | `permit_areas.geojson` | Toronto only (on dev). The City's on-street permit parking areas (a `patches` layer, id `permit`): `name` (the area code, "12B"), `lp`. Top level `asof`. A permit area is where residents may buy a permit for the signed streets inside it; not every street in an area has permit parking. |
 
 Properties that appear on many features: `name`, `lp` (a label point, `[lon, lat]`), `code`
@@ -492,6 +498,11 @@ first matching feature in file order wins.
    - `cover` (Toronto's Permit parking row): a second line under the value, from the spot's unit's
      profile field `cover.field` (a percentage): `cover.text` with `{pct}` and `{name}` (the unit's name), or
      `cover.none` when the figure is 0. No second line when the unit has no profile or no figure.
+   - `profile` (Toronto's Parking tickets row, December 8, 2026; no `layer`): the row's value comes from the spot's
+     unit's profile: `profile.text` (or `profile.none` when `profile.field` is 0) filled from that profile's fields,
+     plus `{name}` (the unit's name) and `{of}` (how many units' profiles have `profile.field`, 158 in Toronto).
+     Fields listed in `profile.numbers` (default `[field]`) get thousands separators. No profile or no figure:
+     `empty`, or `—`. E.g. "25,037 parking tickets in Rosedale-Moore Park in 2025 (#18 of 158)".
 7. **Standout** (optional line under the pills): if the unit's profile has `facts`, show the first
    one as "{profile name}: {text, first letter lower-cased}" followed by its `value` in smaller
    type. Section 7.
@@ -730,6 +741,7 @@ Keyed by unit code as a string (`"71"`). Fields:
 | `langMulti` | Toronto only: % naming two or more languages equally. |
 | `canopy`, `canopyBand` | Tree canopy: % of the unit's land under tree cover (water left out), from ESA WorldCover 2021 (10 m), and its band `c1`–`c4` (cuts in `cities/<city>/canopy.json`; tier labels in the `canopy` lens). Missing when not fetched. |
 | `permit`, `permitBand` | Toronto only (on dev): % of the unit's land inside an on-street permit parking area, and its band `p0` (none), `p1` (under 25%), `p2` (25–75%), `p3` (75% or more); tier labels in the `permit` lens. Built by `cities/toronto/parking.py`. A description of the place, not of the people; not used in `facts`. |
+| `tickets`, `ticketYear`, `ticketRank`, `ticketsPer1k`, `ticketBand` | Toronto only (on dev, December 8, 2026): parking tickets placed in the unit in `ticketYear` (streets, private property and City lots), its rank among the 158 (1 = most), per 1,000 residents (for reference; the lens doesn't use it), and the lens band on the count: `t0` under 4,000, `t1` 4,000–8,000, `t2` 8,000–15,000, `t3` 15,000 or more (tier labels in the `tickets` lens). Built by `cities/toronto/tickets.py`. A description of the place, not of the people who live there: most tickets land on visitors' cars. Not used in `facts`. |
 | `ages` | 5 shares (%) of residents by age, in the order of `card.living.ages.bands` (under 15, 15–24, 25–44, 45–64, 65+). Card only. |
 | `recent` | Recent immigrants, % of residents: Toronto, immigrated to Canada 2016–2021 (2021 Census, of everyone in private households); Chicago, born abroad and entered the US in the ACS's latest period (of everyone). Demographic: card only, never a lens, filter or fact. |
 | `recentSince` | Chicago only: that period in words ("2010 or later"). |

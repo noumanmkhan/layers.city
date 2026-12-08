@@ -14,8 +14,15 @@ back whole, so a failed source keeps its last copy.
   The API moved from developer.nrel.gov to developer.nlr.gov when the lab was renamed; both are tried.
   NLR_API_KEY (a repository secret) is used if set, else the shared DEMO_KEY (enough for one call a month).
 
+- tickets/: parking tickets (CKAN parking-tickets, one zip per year), for tickets.py. The newest year is picked by
+  the year in the resource's name ("parking-tickets-2025"), never by its place in the list, plus the year before it
+  for a comparison. A year counts only once it is over (the City posts a year's file the following spring). With
+  the City's Address Points (CSV, EPSG:4326) and Centreline Intersections (CSV) to place them. Kept exactly as
+  downloaded, gitignored (about 250 MB). A file already there at the size CKAN lists isn't downloaded again.
+  `fetch_parking.py --tickets` fetches only these.
+
 Green P's own website has a car park API, but it is not published as open data, so it isn't used."""
-import json, os, time, urllib.parse, urllib.request
+import json, os, re, sys, time, urllib.parse, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.environ.get('PARKING_OUT') or os.path.join(HERE, 'raw', 'parking')
@@ -43,12 +50,58 @@ def save(name, obj):
     ok.append(name)
 
 
+def download(url, path, size=None, tries=4):
+    """Stream url to path (via a .part file), skipped when the file is already there at the listed size."""
+    if os.path.exists(path) and size and os.path.getsize(path) == int(size):
+        print('  have', os.path.basename(path)); return True
+    for attempt in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=600) as r, open(path + '.part', 'wb') as f:
+                while True:
+                    b = r.read(1 << 20)
+                    if not b: break
+                    f.write(b)
+            os.replace(path + '.part', path)
+            print('  got', os.path.basename(path), os.path.getsize(path) // 1000000, 'MB')
+            return True
+        except Exception as e:
+            print('  retry', attempt + 1, url[:110], str(e)[:120], flush=True)
+            time.sleep(15 * (attempt + 1))
+    return False
+
+
+def tickets():
+    """Parking tickets: the newest full year by the year in the resource name, and the year before."""
+    out = os.path.join(OUT, 'tickets'); os.makedirs(out, exist_ok=True)
+    pk = (get(CKAN + 'package_show?id=parking-tickets') or {}).get('result', {})
+    years = {}
+    for r in pk.get('resources', []):
+        m = re.fullmatch(r'parking-tickets-(\d{4})', (r.get('name') or '').strip().lower())
+        if m and int(m.group(1)) < int(time.strftime('%Y')): years[int(m.group(1))] = r
+    if not years: print('  no yearly ticket files in parking-tickets'); return False
+    want = sorted(years)[-2:]
+    print('Parking tickets: years on CKAN', min(years), '-', max(years), '; using', want)
+    good = all(download(years[y]['url'], os.path.join(out, f'parking-tickets-{y}.zip'), years[y].get('size')) for y in want)
+    src = [('address-points-municipal-toronto-one-address-repository', lambda r: (r.get('format') or '').upper() == 'CSV' and '4326' in r['name'], 'address-points-4326.csv'),
+           ('intersection-file-city-of-toronto', lambda r: (r.get('format') or '').upper() == 'CSV' and '4326' in r['name'], 'centreline-intersection-4326.csv')]
+    for package, pick, name in src:
+        r = resource(package, pick)
+        good = bool(r and download(r['url'], os.path.join(out, name), r.get('size'))) and good
+    json.dump({'years': want, 'files': {y: years[y]['name'] for y in want}, 'modified': {y: years[y].get('last_modified') for y in want},
+               'fetched': time.strftime('%Y-%m-%d')}, open(os.path.join(out, 'meta.json'), 'w'), indent=1)
+    if good: ok.append('tickets')
+    return good
+
+
 def resource(package, pick):
     pk = get(CKAN + 'package_show?id=' + package)
     for r in (pk or {}).get('result', {}).get('resources', []):
         if pick(r): return r
     print('  no matching resource in', package)
 
+
+if '--tickets' in sys.argv:
+    raise SystemExit(0 if tickets() else 'tickets: a download failed')
 
 # ---- Green P (City open data, 2019)
 r = resource('green-p-parking', lambda r: (r.get('format') or '').upper() == 'JSON' and '2019' in r.get('name', ''))
@@ -120,6 +173,9 @@ for host in ('developer.nlr.gov', 'developer.nrel.gov'):
                               'ontario': ev.get('total_results'), 'fuel_stations': st})
         print('AFDC EV stations:', len(st), 'in the box, of', ev.get('total_results'), 'in Ontario')
         break
+
+# ---- Parking tickets (last: the biggest downloads)
+tickets()
 
 print('Saved:', ', '.join(ok) or 'nothing')
 if not ok: raise SystemExit('no source answered')
