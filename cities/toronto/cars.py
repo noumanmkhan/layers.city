@@ -134,6 +134,16 @@ reel['freeParking'] = {
     'restOfToronto': share([f'PD {i} of Toronto' for i in range(2, 17)]),
     **{m.lower(): share([m]) for m in ('Mississauga', 'Vaughan', 'Markham', 'Brampton')}}
 
+lic = table('pd1_workers_by_home_pd_licence_2022.txt')   # Person table: pd_hhld x driver_lic, pd_emp In 1
+def licence(rows):
+    y = sum(lic[r]["Has a driver's licence"] for r in rows); n = sum(lic[r]["Does not have a driver's licence"] for r in rows)
+    return {'licencePct': round(100 * y / (y + n), 1), 'workers': round(sum(sum(lic[r].values()) for r in rows))}
+torPd = [r for r in lic if r.endswith('of Toronto')]
+reel['pd1Licence'] = {'note': "Downtown (PD 1) workers with a driver's licence, by where they live: Has / (Has + Does not have). TTS 2022 Person table, driver_lic by pd_hhld, pd_emp In 1.",
+                      'all': licence(list(lic)), 'liveInPd1': licence(['PD 1 of Toronto']),
+                      'liveRestOfToronto': licence([r for r in torPd if r != 'PD 1 of Toronto']),
+                      'liveOutsideToronto': licence([r for r in lic if r not in torPd])}
+
 def hourly(name):
     t = table(name); out = Counter()
     for k, v in t.items():
