@@ -1,12 +1,20 @@
 Green P: 252 car parks
-  retry 1 https://overpass-api.de/api/interpreter HTTP Error 502: Bad Gateway
-  retry 1 https://overpass.kumi.systems/api/interpreter Expecting value: line 1 column 1 (char 0)
-  retry 1 https://overpass.private.coffee/api/interpreter Expecting value: line 1 column 1 (char 0)
-Green P in OpenStreetMap: 159
+Green P in OpenStreetMap: 162
 Permit areas: 97
 City EV chargers: 82
-AFDC EV stations: 1171 in the box, of 4691 in Ontario
-Saved: greenp.json, greenp_osm.json, permit_areas.geojson, ev_city.geojson, ev_afdc.json
-Green P: 252 lots (32 garages), 35,759 spaces; 150 have a Toronto Parking Authority car park in OpenStreetMap within 150 m (159 there)
-EV: 593 public charging points (580 from AFDC, 13 City-operated it lacks); 2,814 Level 2 ports, 275 DC fast ports at 74 sites; 40 Tesla-only; 16 temporarily unavailable; left out {'outside the city': 254, 'restricted': 27, 'private': 58}
+AFDC EV stations: 1172 in the box, of 4695 in Ontario
+Parking tickets: years on CKAN 2008 - 2025 ; using [2024, 2025]
+  got parking-tickets-2024.zip 27 MB
+  got parking-tickets-2025.zip 26 MB
+  got address-points-4326.csv 183 MB
+  got centreline-intersection-4326.csv 11 MB
+Saved: greenp.json, greenp_osm.json, permit_areas.geojson, ev_city.geojson, ev_afdc.json, tickets
+Green P: 252 lots (32 garages), 35,759 spaces; 150 have a Toronto Parking Authority car park in OpenStreetMap within 150 m (162 there)
+EV: 593 public charging points (580 from AFDC, 13 City-operated it lacks); 2,814 Level 2 ports, 275 DC fast ports at 74 sites; 40 Tesla-only; 15 temporarily unavailable; left out {'outside the city': 255, 'restricted': 27, 'private': 58}
 Permit areas: 97; neighbourhoods by share: {'p0': 104, 'p1': 14, 'p2': 16, 'p3': 24}
+Tickets: 2,051,175 in 2025, 2,147,159 in 2024
+Address points: 524,891 at 521,787 addresses; intersections: 32,639 street pairs
+Placed 2,006,089 of 2,051,175 tickets (97.8%): address 1,798,288 (87.7%), intersection 135,053 (6.6%), nearest number 59,210 (2.9%), no such address 36,970 (1.8%), ambiguous, settled by nearby tickets 13,538 (0.7%), no such intersection 4,201 (0.2%), ambiguous 3,074 (0.1%), street with no number 599 (0.0%), no location 242 (0.0%)
+Map: 1478 places with 100+ tickets (730,084 tickets); classes {'pp': 461, 'cl': 143, 'st': 874}
+Top location: 4700 Keele St 31,730; in permit areas 40.9% of placed tickets (48.0% of placed street tickets)
+Neighbourhoods by ticketBand: {'t0': 36, 't1': 48, 't2': 37, 't3': 37}

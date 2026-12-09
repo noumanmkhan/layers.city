@@ -1,4 +1,22 @@
-Chicago: 24 permits matched the query; 19 kept; 0 without a usable location
-Chicago events: 35 special-event permit rows; 33 closures kept from 16 events; left out: {'season-long permit': 1, 'cancelled or incomplete': 1} ; 1 drawn along their street
-chicago closures: 11 kept of 19 · dropped {'dates': 0, 'existing line': 0, 'local lane work': 8} · by project {'Red Line Extension': 11} · closed 10 · on arterials 2
-chicago: 27 special-event closures in 17 events: Christkindlmarket (4, 2026-11-19T00:00 to 2026-12-24T23:59); Block party on Blue Island Ave (1, 2026-12-11T00:00 to 2026-12-11T23:59); TBOX (4, 2026-12-12T00:00 to 2026-12-12T23:59); RANDOLPH STREET MARKET (3, 2026-12-12T00:00 to 2026-12-13T23:59); Ditka Dash (2, 2026-12-12T00:00 to 2026-12-12T23:59); Rogers Park Winter Markets (2, 2026-12-12T00:00 to 2026-12-12T23:59); Block party on Winona St (1, 2026-12-12T00:00 to 2026-12-12T23:59); Block party on Avalon Ave (1, 2026-12-12T00:00 to 2026-12-12T23:59); Block party on Sacramento Ave (1, 2026-12-12T00:00 to 2026-12-12T23:59); Block party on 21st Pl (1, 2026-12-12T00:00 to 2026-12-12T23:59); Winter Celebration (1, 2026-12-13T00:00 to 2026-12-13T23:59); Block party on 23rd St (1, 2026-12-14T00:00 to 2026-12-14T23:59); Block party on Lawndale Ave (1, 2026-12-15T00:00 to 2026-12-15T23:59); Coca Cola Caravan at McDonalds (1, 2026-12-17T00:00 to 2026-12-17T23:59); Block party on Iowa St (1, 2026-12-19T00:00 to 2026-12-19T23:59); Bears Tailgate and Winter Fest (1, 2026-12-19T00:00 to 2026-12-20T23:59); Block party on 21st Pl (1, 2026-12-19T00:00 to 2026-12-19T23:59)
+Traceback (most recent call last):
+  File "/home/runner/work/layers.city/layers.city/cities/chicago/fetch_closures.py", line 37, in <module>
+    rows = json.load(urllib.request.urlopen(req, timeout=180))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 521, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 630, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 559, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 639, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 503: Service Unavailable
