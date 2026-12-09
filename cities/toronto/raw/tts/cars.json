@@ -72,6 +72,257 @@
    "workers": 231249
   }
  },
+ "workTripsByHome": {
+  "note": "Toronto residents' trips to their usual workplace by where they live. TTS 2022 Trip table, mode_prime by pd_hhld, purp_dest2022 In 10, region_hhld In 1.",
+  "byPd": {
+   "PD 1 of Toronto": {
+    "trips": 89651,
+    "drivePct": 18.2,
+    "byCarPct": 19.8,
+    "transitWalkBikePct": 78.8,
+    "walkBikePct": 47.1
+   },
+   "PD 2 of Toronto": {
+    "trips": 51419,
+    "drivePct": 27.5,
+    "byCarPct": 30.8,
+    "transitWalkBikePct": 67.4,
+    "walkBikePct": 29.0
+   },
+   "PD 3 of Toronto": {
+    "trips": 59716,
+    "drivePct": 48.7,
+    "byCarPct": 53.5,
+    "transitWalkBikePct": 45.5,
+    "walkBikePct": 9.8
+   },
+   "PD 4 of Toronto": {
+    "trips": 54699,
+    "drivePct": 41.9,
+    "byCarPct": 45.2,
+    "transitWalkBikePct": 54.0,
+    "walkBikePct": 15.1
+   },
+   "PD 5 of Toronto": {
+    "trips": 25983,
+    "drivePct": 59.1,
+    "byCarPct": 68.2,
+    "transitWalkBikePct": 30.6,
+    "walkBikePct": 5.5
+   },
+   "PD 6 of Toronto": {
+    "trips": 49974,
+    "drivePct": 35.9,
+    "byCarPct": 39.2,
+    "transitWalkBikePct": 59.5,
+    "walkBikePct": 21.1
+   },
+   "PD 7 of Toronto": {
+    "trips": 20159,
+    "drivePct": 63.7,
+    "byCarPct": 67.8,
+    "transitWalkBikePct": 30.5,
+    "walkBikePct": 8.2
+   },
+   "PD 8 of Toronto": {
+    "trips": 47553,
+    "drivePct": 59.8,
+    "byCarPct": 65.0,
+    "transitWalkBikePct": 33.3,
+    "walkBikePct": 5.1
+   },
+   "PD 9 of Toronto": {
+    "trips": 24046,
+    "drivePct": 62.9,
+    "byCarPct": 71.8,
+    "transitWalkBikePct": 27.2,
+    "walkBikePct": 2.2
+   },
+   "PD 10 of Toronto": {
+    "trips": 39631,
+    "drivePct": 54.4,
+    "byCarPct": 62.5,
+    "transitWalkBikePct": 36.7,
+    "walkBikePct": 5.7
+   },
+   "PD 11 of Toronto": {
+    "trips": 47660,
+    "drivePct": 49.8,
+    "byCarPct": 56.1,
+    "transitWalkBikePct": 43.0,
+    "walkBikePct": 5.8
+   },
+   "PD 12 of Toronto": {
+    "trips": 18368,
+    "drivePct": 58.9,
+    "byCarPct": 66.7,
+    "transitWalkBikePct": 32.8,
+    "walkBikePct": 4.0
+   },
+   "PD 13 of Toronto": {
+    "trips": 52388,
+    "drivePct": 54.9,
+    "byCarPct": 64.8,
+    "transitWalkBikePct": 34.7,
+    "walkBikePct": 2.8
+   },
+   "PD 14 of Toronto": {
+    "trips": 12639,
+    "drivePct": 59.3,
+    "byCarPct": 67.8,
+    "transitWalkBikePct": 31.0,
+    "walkBikePct": 3.8
+   },
+   "PD 15 of Toronto": {
+    "trips": 17911,
+    "drivePct": 64.8,
+    "byCarPct": 73.4,
+    "transitWalkBikePct": 26.0,
+    "walkBikePct": 3.0
+   },
+   "PD 16 of Toronto": {
+    "trips": 49530,
+    "drivePct": 66.4,
+    "byCarPct": 75.5,
+    "transitWalkBikePct": 23.5,
+    "walkBikePct": 2.5
+   }
+  },
+  "byGroup": {
+   "Downtown (PD 1)": {
+    "trips": 89651,
+    "drivePct": 18.2,
+    "byCarPct": 19.8,
+    "transitWalkBikePct": 78.8,
+    "walkBikePct": 47.1
+   },
+   "Old city around downtown (PD 2, 4, 6)": {
+    "trips": 156092,
+    "drivePct": 35.2,
+    "byCarPct": 38.6,
+    "transitWalkBikePct": 60.2,
+    "walkBikePct": 21.6
+   },
+   "North York (PD 5, 10-12)": {
+    "trips": 131642,
+    "drivePct": 54.3,
+    "byCarPct": 61.9,
+    "transitWalkBikePct": 37.2,
+    "walkBikePct": 5.5
+   },
+   "Etobicoke (PD 7-9)": {
+    "trips": 91758,
+    "drivePct": 61.5,
+    "byCarPct": 67.4,
+    "transitWalkBikePct": 31.1,
+    "walkBikePct": 5.0
+   },
+   "Scarborough (PD 13-16)": {
+    "trips": 132468,
+    "drivePct": 60.9,
+    "byCarPct": 70.2,
+    "transitWalkBikePct": 29.0,
+    "walkBikePct": 2.8
+   }
+  },
+  "toronto": {
+   "trips": 661327,
+   "drivePct": 46.7,
+   "byCarPct": 52.4,
+   "transitWalkBikePct": 46.5,
+   "walkBikePct": 14.7
+  }
+ },
+ "workTripsIntoPd1": {
+  "note": "Trips to a usual workplace downtown (PD 1) by where the worker lives. TTS 2022 Trip table, mode_prime by pd_hhld, pd_dest In 1, purp_dest2022 In 10.",
+  "all": {
+   "trips": 292282,
+   "drivePct": 22.9,
+   "byCarPct": 25.5,
+   "transitWalkBikePct": 73.4,
+   "walkBikePct": 20.9
+  },
+  "liveInPd1": {
+   "trips": 61019,
+   "drivePct": 4.5,
+   "byCarPct": 5.6,
+   "transitWalkBikePct": 92.9,
+   "walkBikePct": 64.1
+  },
+  "liveRestOfToronto": {
+   "trips": 155191,
+   "drivePct": 20.7,
+   "byCarPct": 23.5,
+   "transitWalkBikePct": 75.2,
+   "walkBikePct": 13.2
+  },
+  "liveOutsideToronto": {
+   "trips": 76072,
+   "drivePct": 42.3,
+   "byCarPct": 45.8,
+   "transitWalkBikePct": 54.0,
+   "walkBikePct": 2.0
+  },
+  "vaughan": {
+   "trips": 7991,
+   "drivePct": 29.4,
+   "byCarPct": 31.3,
+   "transitWalkBikePct": 67.8,
+   "walkBikePct": 1.0
+  },
+  "mississauga": {
+   "trips": 12096,
+   "drivePct": 41.9,
+   "byCarPct": 46.4,
+   "transitWalkBikePct": 53.4,
+   "walkBikePct": 1.7
+  },
+  "markham": {
+   "trips": 7198,
+   "drivePct": 38.4,
+   "byCarPct": 46.5,
+   "transitWalkBikePct": 53.2,
+   "walkBikePct": 1.7
+  },
+  "brampton": {
+   "trips": 7754,
+   "drivePct": 55.7,
+   "byCarPct": 58.4,
+   "transitWalkBikePct": 41.6,
+   "walkBikePct": 0.0
+  },
+  "richmond hill": {
+   "trips": 4386,
+   "drivePct": 43.9,
+   "byCarPct": 48.1,
+   "transitWalkBikePct": 51.6,
+   "walkBikePct": 4.0
+  },
+  "oakville": {
+   "trips": 3902,
+   "drivePct": 25.6,
+   "byCarPct": 27.2,
+   "transitWalkBikePct": 72.8,
+   "walkBikePct": 0.6
+  }
+ },
+ "freeParkVsMode": {
+  "note": "Trips to a usual workplace downtown (PD 1) by whether the worker has free parking there. TTS 2022 Trip table, mode_prime by free_park, pd_dest In 1, purp_dest2022 In 10. An association, not a cause.",
+  "yes": {
+   "trips": 40933,
+   "drivePct": 47.6,
+   "byCarPct": 49.9,
+   "transitWalkBikePct": 48.9,
+   "walkBikePct": 18.2
+  },
+  "no": {
+   "trips": 223209,
+   "drivePct": 20.7,
+   "byCarPct": 23.4,
+   "transitWalkBikePct": 75.7,
+   "walkBikePct": 20.5
+  }
+ },
  "downtownCars": {
   "at13": 68814,
   "peakHour": 13,
@@ -109,6 +360,40 @@
   "garages": 18,
   "spaces": 11694,
   "source": "parking.geojson Green P (City list, 2019) inside PD 1"
+ },
+ "greenpOccupancy": {
+  "quarter": "2026 Q3",
+  "citywide": {
+   "carParks": 154,
+   "spaces": 16092,
+   "peakOccupancyPct": 41,
+   "carParks85plus": 20
+  },
+  "pd1": {
+   "carParks": 32,
+   "spaces": 8274,
+   "peakOccupancyPct": 36,
+   "carParks85plus": 7
+  },
+  "note": "City of Toronto Open Data 'Parking Occupancy' (Toronto Parking Authority): car parks with counts, average daily peak occupancy, weighted by spaces. Placed with the 2019 Green P list by car park number; car parks not on that list are counted citywide only.",
+  "source": "raw/parking/supply/occupancy.csv"
+ },
+ "frontYardLicences": {
+  "licences": 18038,
+  "spaces": 18893,
+  "byType": {
+   "Widened Driveway": 3473,
+   "Front Yard": 14421,
+   "Boulevard Parking": 144
+  },
+  "source": "City of Toronto Open Data 'Residential Front Yard Parking': homes licensed to park on the front yard, a widened driveway or the boulevard"
+ },
+ "tpaInventory": {
+  "onStreetSpaces": 21677,
+  "offStreetSpaces": 41000,
+  "offStreetLocations": 307,
+  "onStreetAdded2024": 750,
+  "source": "Toronto Parking Authority 2024 Budget Notes (City of Toronto, backgroundfile-241938): \"21,677 on-street, and over 41,000 off-street parking spaces at 307 locations\"; TPA 2024 Annual Report: 750 new on-street spaces in 2024. No downtown split is published."
  },
  "registered2025": {
   "passengerFitActive": 1220898,

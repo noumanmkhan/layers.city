@@ -7,6 +7,8 @@ Inputs (cities/toronto/raw/):
   motorcycles, uninsured vehicles and car share left out), filter region_hhld In 1 (City of Toronto). Kept as exported.
 - tts/zones2022/: DMG's 2022 traffic zone shapefile (tts2022_v1_1_shapefile.zip from dmg.utoronto.ca, survey boundary
   files; NAD83 UTM 17N). Large, gitignored: download it again if missing.
+- tts/work_trips_*_2022.txt: Trip table, trips to the usual place of work (purp_dest2022 In 10) by mode: by home PD
+  (Toronto residents), into PD 1 by home PD (whole survey area), and into PD 1 by free parking at work.
 - tts/workers_free_park_by_pd_2022.txt: Person table 2022, row pd_emp x column free_park (municipalities outside
   Toronto come as whole rows: Mississauga, Vaughan, ...).
 - tts/trips_into_pd1_by_hour_mode_2022.txt, trips_out_of_pd1_by_hour_mode_2022.txt: Trip table, made for the
@@ -144,6 +146,33 @@ reel['pd1Licence'] = {'note': "Downtown (PD 1) workers with a driver's licence, 
                       'liveRestOfToronto': licence([r for r in torPd if r != 'PD 1 of Toronto']),
                       'liveOutsideToronto': licence([r for r in lic if r not in torPd])}
 
+# ---- Who drives to work (TTS 2022 Trip table, purp_dest2022 In 10: trips to the usual place of work)
+NONCAR = ('Transit excluding GO rail', 'Cycle', 'E-scooter', 'GO rail only', 'Joint GO rail and local transit', 'Walk')
+def modes(t, rows):
+    tot = sum(sum(t[r].values()) for r in rows); g = lambda cols: sum(t[r].get(c, 0) for r in rows for c in cols)
+    return {'trips': round(tot), 'drivePct': round(100 * g(['Auto driver']) / tot, 1),
+            'byCarPct': round(100 * g(['Auto driver', 'Auto passenger']) / tot, 1),
+            'transitWalkBikePct': round(100 * g(NONCAR) / tot, 1),
+            'walkBikePct': round(100 * g(['Walk', 'Cycle', 'E-scooter']) / tot, 1)}
+# Planning districts that lie wholly in one former city (zone shapefile Mun_name); PDs 2, 3, 4 and 6 mix several.
+GROUPS = {'Downtown (PD 1)': [1], 'Old city around downtown (PD 2, 4, 6)': [2, 4, 6], 'North York (PD 5, 10-12)': [5, 10, 11, 12],
+          'Etobicoke (PD 7-9)': [7, 8, 9], 'Scarborough (PD 13-16)': [13, 14, 15, 16]}
+a1 = table('work_trips_by_home_pd_mode_2022.txt')
+reel['workTripsByHome'] = {'note': 'Toronto residents\' trips to their usual workplace by where they live. TTS 2022 Trip table, mode_prime by pd_hhld, purp_dest2022 In 10, region_hhld In 1.',
+    'byPd': {r: modes(a1, [r]) for r in a1},
+    'byGroup': {g: modes(a1, ['PD %d of Toronto' % n for n in pds]) for g, pds in GROUPS.items()},
+    'toronto': modes(a1, list(a1))}
+a2 = table('work_trips_into_pd1_by_home_mode_2022.txt')
+tor2 = [r for r in a2 if r.endswith('of Toronto')]
+reel['workTripsIntoPd1'] = {'note': 'Trips to a usual workplace downtown (PD 1) by where the worker lives. TTS 2022 Trip table, mode_prime by pd_hhld, pd_dest In 1, purp_dest2022 In 10.',
+    'all': modes(a2, list(a2)), 'liveInPd1': modes(a2, ['PD 1 of Toronto']),
+    'liveRestOfToronto': modes(a2, [r for r in tor2 if r != 'PD 1 of Toronto']),
+    'liveOutsideToronto': modes(a2, [r for r in a2 if r not in tor2]),
+    **{m.lower(): modes(a2, [m]) for m in ('Vaughan', 'Mississauga', 'Markham', 'Brampton', 'Richmond Hill', 'Oakville') if m in a2}}
+b = table('work_trips_into_pd1_by_free_park_mode_2022.txt')
+reel['freeParkVsMode'] = {'note': 'Trips to a usual workplace downtown (PD 1) by whether the worker has free parking there. TTS 2022 Trip table, mode_prime by free_park, pd_dest In 1, purp_dest2022 In 10. An association, not a cause.',
+    'yes': modes(b, ['Yes']), 'no': modes(b, ['No'])}
+
 def hourly(name):
     t = table(name); out = Counter()
     for k, v in t.items():
@@ -164,6 +193,27 @@ PD1 = unary_union([_s(f['geometry']) for f in pdg if f['properties']['PD_no'] ==
 lots = [f for f in gp if f['properties'].get('c') == 'gp' and PD1.contains(Point(f['geometry']['coordinates']))]
 reel['greenpPd1'] = {'lots': len(lots), 'garages': sum(f['properties']['t'] == 'g' for f in lots),
                      'spaces': sum(f['properties']['cap'] for f in lots), 'source': 'parking.geojson Green P (City list, 2019) inside PD 1'}
+
+# ---- Parking supply (raw/parking/supply/)
+SUP = os.path.join(RAW, 'parking', 'supply')
+occ = list(csv.DictReader(open(os.path.join(SUP, 'occupancy.csv'), encoding='utf-8-sig')))
+lastq = max((r['Year'], r['Quarter']) for r in occ)
+gpos = {'CP' + f['properties']['id']: f['geometry']['coordinates'] for f in gp if f['properties'].get('c') == 'gp'}
+def occsum(rows):
+    w = [(float(r['Total Available Spaces'] or 0), float(r['Average Daily Peak Occupancy %'].strip('%'))) for r in rows if r['Average Daily Peak Occupancy %'].strip('%')]
+    return {'carParks': len(rows), 'spaces': round(sum(float(r['Total Available Spaces'] or 0) for r in rows)),
+            'peakOccupancyPct': round(sum(a * b for a, b in w) / sum(a for a, _ in w)), 'carParks85plus': sum(1 for _, o in w if o >= 85)}
+cur = [r for r in occ if (r['Year'], r['Quarter']) == lastq]
+reel['greenpOccupancy'] = {'quarter': ' '.join(lastq), 'citywide': occsum(cur),
+    'pd1': occsum([r for r in cur if r['Car Park Number'] in gpos and PD1.contains(Point(gpos[r['Car Park Number']]))]),
+    'note': "City of Toronto Open Data 'Parking Occupancy' (Toronto Parking Authority): car parks with counts, average daily peak occupancy, weighted by spaces. Placed with the 2019 Green P list by car park number; car parks not on that list are counted citywide only.",
+    'source': 'raw/parking/supply/occupancy.csv'}
+fy = list(csv.DictReader(open(os.path.join(SUP, 'front_yard.csv'), encoding='utf-8-sig')))
+reel['frontYardLicences'] = {'licences': len(fy), 'spaces': round(sum(float(r['LICENSED_SPACES'] or 0) for r in fy)),
+    'byType': dict(Counter(r['PARKING_TYPE'] for r in fy)),
+    'source': "City of Toronto Open Data 'Residential Front Yard Parking': homes licensed to park on the front yard, a widened driveway or the boulevard"}
+reel['tpaInventory'] = {'onStreetSpaces': 21677, 'offStreetSpaces': 41000, 'offStreetLocations': 307, 'onStreetAdded2024': 750,
+    'source': 'Toronto Parking Authority 2024 Budget Notes (City of Toronto, backgroundfile-241938): "21,677 on-street, and over 41,000 off-street parking spaces at 307 locations"; TPA 2024 Annual Report: 750 new on-street spaces in 2024. No downtown split is published.'}
 
 vz = os.path.join(RAW, 'vehicles', '2025_vps.zip')
 old = os.path.join(TTS, 'cars.json')
