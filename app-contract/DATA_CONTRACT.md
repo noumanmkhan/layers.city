@@ -7,6 +7,9 @@
 > maps each old id to its category. Nearby rows (`card.nearby.nearest`) now name `"layer:category"`
 > (`"worship:mosque"`) instead of the old layer id. The data files and feature `cat` values are unchanged.
 
+> **December 9, 2026 (on dev):** Toronto: cars per household. Profile fields `cars`, `carsTxt`, `noCar`, `twoCars` and
+> `carsBand` (section 7), a `cars` lens, and a "Cars per home" card row (kind `profile`). Additive; no schema change.
+
 > **December 8, 2026 (on main):** Toronto: parking tickets. A new file `docs/toronto/data/tickets.geojson` (section 3),
 > a `spots` layer `tickets` with a third `mark`, `ticket`, in the Driving group, profile fields `tickets`, `ticketYear`,
 > `ticketRank`, `ticketsPer1k` and `ticketBand` (section 7), a `tickets` lens, and a card row kind `profile` (section 5,
@@ -742,6 +745,7 @@ Keyed by unit code as a string (`"71"`). Fields:
 | `canopy`, `canopyBand` | Tree canopy: % of the unit's land under tree cover (water left out), from ESA WorldCover 2021 (10 m), and its band `c1`–`c4` (cuts in `cities/<city>/canopy.json`; tier labels in the `canopy` lens). Missing when not fetched. |
 | `permit`, `permitBand` | Toronto only (on dev): % of the unit's land inside an on-street permit parking area, and its band `p0` (none), `p1` (under 25%), `p2` (25–75%), `p3` (75% or more); tier labels in the `permit` lens. Built by `cities/toronto/parking.py`. A description of the place, not of the people; not used in `facts`. |
 | `tickets`, `ticketYear`, `ticketRank`, `ticketsPer1k`, `ticketBand` | Toronto only (on main, December 8, 2026): parking tickets placed in the unit in `ticketYear` (streets, private property and City lots), its rank among the 158 (1 = most), per 1,000 residents (for reference; the lens doesn't use it), and the lens band on the count: `t0` under 4,000, `t1` 4,000–8,000, `t2` 8,000–15,000, `t3` 15,000 or more (tier labels in the `tickets` lens). Built by `cities/toronto/tickets.py`. A description of the place, not of the people who live there: most tickets land on visitors' cars. Not used in `facts`. |
+| `cars`, `carsTxt`, `noCar`, `twoCars`, `carsBand` | Toronto only (on dev, December 9, 2026): vehicles per household from the Transportation Tomorrow Survey 2022 (households by 2022 traffic zone, spread over the units by area), as a number to 1 decimal and as text ("1.0"); % of households with no vehicle and with 2 or more; lens band `k0` under 0.6, `k1` 0.6–0.9, `k2` 0.9–1.2, `k3` 1.2 or more (tier labels in the `cars` lens). Built by `cities/toronto/cars.py`. Survey estimates; not used in `facts`. |
 | `ages` | 5 shares (%) of residents by age, in the order of `card.living.ages.bands` (under 15, 15–24, 25–44, 45–64, 65+). Card only. |
 | `recent` | Recent immigrants, % of residents: Toronto, immigrated to Canada 2016–2021 (2021 Census, of everyone in private households); Chicago, born abroad and entered the US in the ACS's latest period (of everyone). Demographic: card only, never a lens, filter or fact. |
 | `recentSince` | Chicago only: that period in words ("2010 or later"). |
