@@ -1,0 +1,99 @@
+{
+ "toronto": {
+  "households": 1171015,
+  "vehicles": 1160700,
+  "carsPerHome": 0.99,
+  "noCarPct": 28.2,
+  "twoPlusPct": 22.1,
+  "source": "TTS 2022 Household table, n_vehicle by tts22_hhld, region_hhld 1"
+ },
+ "pd1": {
+  "households": 187599,
+  "carsPerHome": 0.51,
+  "noCarPct": 55.0,
+  "twoPlusPct": 5.3,
+  "source": "same table, zones in PD 1 (downtown)"
+ },
+ "freeParking": {
+  "note": "Share of workers with a usual workplace who have free parking there: Yes / (Yes + No); Unknown and Not applicable left out. TTS 2022 Person table, free_park by pd_emp.",
+  "pd1": {
+   "freePct": 11.9,
+   "yes": 68311,
+   "no": 506155,
+   "workers": 676870
+  },
+  "restOfToronto": {
+   "freePct": 67.5,
+   "yes": 453640,
+   "no": 218178,
+   "workers": 930144
+  },
+  "mississauga": {
+   "freePct": 89.5,
+   "yes": 322881,
+   "no": 38073,
+   "workers": 437157
+  },
+  "vaughan": {
+   "freePct": 92.8,
+   "yes": 135333,
+   "no": 10476,
+   "workers": 177177
+  },
+  "markham": {
+   "freePct": 94.4,
+   "yes": 118634,
+   "no": 6990,
+   "workers": 160670
+  },
+  "brampton": {
+   "freePct": 91.5,
+   "yes": 126424,
+   "no": 11758,
+   "workers": 193197
+  }
+ },
+ "downtownCars": {
+  "at13": 68814,
+  "peakHour": 13,
+  "peak": 68814,
+  "byHour": {
+   "5": 2204,
+   "6": 9934,
+   "7": 23377,
+   "8": 40785,
+   "9": 53739,
+   "10": 62387,
+   "11": 66650,
+   "12": 68122,
+   "13": 68814,
+   "14": 67273,
+   "15": 62208,
+   "16": 52632,
+   "17": 40197,
+   "18": 28051,
+   "19": 19657,
+   "20": 14911,
+   "21": 12149,
+   "22": 9352,
+   "23": 5138,
+   "24": 1667,
+   "25": -24,
+   "26": -455,
+   "27": -1055,
+   "28": -1557
+  },
+  "note": "Auto-driver trips into PD 1 from elsewhere minus auto-driver trips out, from 4 a.m. (TTS 2022 Trip table, start_time x mode_prime). Cars driven in, not cars of downtown residents."
+ },
+ "greenpPd1": {
+  "lots": 58,
+  "garages": 18,
+  "spaces": 11694,
+  "source": "parking.geojson Green P (City list, 2019) inside PD 1"
+ },
+ "registered2025": {
+  "passengerFitActive": 1220898,
+  "passengerAllStatuses": 4378364,
+  "source": "Ontario vehicle population 2025, Report 3, county METRO TORONTO (the City), class PASSENGER, status FIT-ACTIVE"
+ }
+}
