@@ -1,28 +1,148 @@
 {
-"fetched": "2026-12-09T12:51",
+"fetched": "2026-12-10T14:32",
 "source": "https://secure.toronto.ca/opendata/cart/road_restrictions/v3?format=json",
 "permits": [
 {
-"id": "Tor-RD042026-1567",
-"street": "Kings Park Blvd",
-"extent": "Kings Park Blvd from Pape Ave to Ln E Pape N Sammon",
+"id": "Tor-RD042026-1544",
+"street": "Overlea Blvd",
+"extent": "Overlea Blvd 83 m Northeast of Millwood Rd to 19 m Northeast of Millwood Rd",
 "kind": "narrowed",
 "both": false,
-"start": "2026-12-10T08:00",
-"end": "2026-12-10T12:00",
-"hours": "08:00\u201312:00",
+"start": "2026-12-16T21:00",
+"end": "2026-12-17T04:00",
+"hours": "21:00\u201304:00",
 "days": "daily",
-"who": "GIP Construction Engineering (GCE)",
-"desc": "Installation of Ground Monitoring Point (GMP) for settlement monitoring for the construction of Sammon Station.",
-"roadClass": "Local Road",
+"who": "Trillium Guideway Partners",
+"desc": "Ontario Line Elevated Guideway and Stations: The scope of work for the contract includes: three kilometres of an elevated guideway; five elevated stations (Riverside-Leslieville, Gerrard, Thorncliffe Park, Flemington Park, Science Centre); and two emergency egress buildings. Additionally, there are interfaces with the Maintenance and Storage Facility; Eglinton Crosstown LRT Line 5; and other sections/contracts of the Ontario Line project.",
+"roadClass": "Major Arterial Road",
 "coords": [
 [
--79.3472,
-43.68514
+-79.35233,
+43.70256
 ],
 [
--79.34669,
-43.68524
+-79.35237,
+43.70253
+],
+[
+-79.35254,
+43.70233
+],
+[
+-79.35266,
+43.70217
+],
+[
+-79.35273,
+43.70207
+]
+]
+},
+{
+"id": "Tor-RD042026-1590",
+"street": "Overlea Blvd",
+"extent": "Overlea Blvd 47 m Northeast of Millwood Rd to 82 m Northeast of Millwood Rd",
+"kind": "narrowed",
+"both": false,
+"start": "2026-12-16T07:00",
+"end": "2026-12-17T17:00",
+"hours": "07:00\u201317:00",
+"days": "daily",
+"who": "Trillium Guideway Partners",
+"desc": "Ontario Line Elevated Guideway and Stations",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.35256,
+43.70229
+],
+[
+-79.35254,
+43.70233
+],
+[
+-79.35237,
+43.70253
+],
+[
+-79.35234,
+43.70256
+]
+]
+},
+{
+"id": "Tor-RD042026-1580",
+"street": "McCowan Rd",
+"extent": "McCowan Rd at Meldazy Dr to 80 m North of Meldazy Dr",
+"kind": "narrowed",
+"both": false,
+"start": "2026-12-14T07:00",
+"end": "2026-12-18T19:00",
+"hours": "24h",
+"days": "daily",
+"who": "Scarborough Transit Connect",
+"desc": "Civil works Traffic Stage",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.24821,
+43.76348
+],
+[
+-79.24789,
+43.76267
+]
+]
+},
+{
+"id": "Tor-RD042026-1558-2",
+"street": "University Ave",
+"extent": "University Ave 13 m North of Richmond St W to 12 m South of Queen St W",
+"kind": "narrowed",
+"both": false,
+"start": "2026-12-09T21:00",
+"end": "2026-12-15T05:00",
+"hours": null,
+"days": null,
+"who": "Ontario Transit Group",
+"desc": "Investigation of TTC structure in University Ave. area, north of Queen St. W. Investigation requires full closure of the road. Nightly, 9:00am to 5:00am. Crew to set up closure at 11:00pm or later on any evening with events (large concerts, sporting events).",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.38634,
+43.6502
+],
+[
+-79.38659,
+43.65075
+]
+]
+},
+{
+"id": "Tor-RD042026-1558-1",
+"street": "University Ave",
+"extent": "University Ave 25 m North of Queen St W to 93 m South of Armoury St",
+"kind": "narrowed",
+"both": false,
+"start": "2026-12-09T21:00",
+"end": "2026-12-15T05:00",
+"hours": null,
+"days": null,
+"who": "Ontario Transit Group",
+"desc": "Investigation of TTC structure in University Ave. area, north of Queen St. W. Investigation requires full closure of the road. Nightly, 9:00am to 5:00am. Crew to set up closure at 11:00pm or later on any evening with events (large concerts, sporting events).",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.38672,
+43.65107
+],
+[
+-79.387,
+43.65176
+],
+[
+-79.38724,
+43.6523
 ]
 ]
 },
@@ -75,86 +195,6 @@
 ]
 },
 {
-"id": "Tor-RD042026-1571",
-"street": "Langley Ave",
-"extent": "Langley Ave from Ln W Pape S Langley to Pape Ave",
-"kind": "narrowed",
-"both": false,
-"start": "2026-12-10T08:00",
-"end": "2026-12-11T17:00",
-"hours": "08:00\u201317:00",
-"days": "daily",
-"who": "GIP Construction Engineering (GCE)",
-"desc": "Installation of Deep Monitoring Point for settlement monitoring.",
-"roadClass": "Local Road",
-"coords": [
-[
--79.34185,
-43.67013
-],
-[
--79.34131,
-43.67025
-]
-]
-},
-{
-"id": "Tor-RD042026-1583",
-"street": "Danforth Ave",
-"extent": "Danforth Ave from Pape Ave to Eaton Ave",
-"kind": "closed",
-"both": true,
-"start": "2026-12-13T22:00",
-"end": "2026-12-14T06:00",
-"hours": "24h",
-"days": "daily",
-"who": "GREEN INFRASTRUCTURE PARTNERS INC.",
-"desc": "Danforth Ave between Pape and Eaton Ave for accessing 3 \u00d8450 mm Comb sewer manholes for CCTV.",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.34484,
-43.67895
-],
-[
--79.34437,
-43.67905
-],
-[
--79.34437,
-43.67905
-],
-[
--79.34308,
-43.6793
-]
-]
-},
-{
-"id": "Tor-RD042026-1561-2",
-"street": "Commonwealth Ave",
-"extent": "Commonwealth Ave 25 m South of Eglinton Ave E to Eglinton Ave E",
-"kind": "closed",
-"both": true,
-"start": "2026-12-07T09:00",
-"end": "2026-12-18T16:00",
-"hours": "09:00\u201316:00",
-"days": "daily",
-"who": "STRABAG Inc.",
-"desc": "Hydro pole relocation for future installation of gantry crane.",
-"roadClass": "Local Road",
-"coords": [
-[
--79.25675,
-43.73459
-],
-[
--79.25684,
-43.73481
-]
-]
-},
-{
 "id": "Tor-RD042026-1561-1",
 "street": "Eglinton Ave E",
 "extent": "Eglinton Ave E 12 m East of Midland Ave to Commonwealth Ave",
@@ -183,46 +223,26 @@
 ]
 },
 {
-"id": "Tor-RDAR2024-3900-1",
-"street": "Ln S Queen W Spadina",
-"extent": "Ln S Queen W Spadina 19m West of Spadina Ave",
-"kind": "narrowed",
-"both": false,
-"start": "2026-01-01T09:00",
-"end": "2027-07-31T16:00",
+"id": "Tor-RD042026-1561-2",
+"street": "Commonwealth Ave",
+"extent": "Commonwealth Ave 25 m South of Eglinton Ave E to Eglinton Ave E",
+"kind": "closed",
+"both": true,
+"start": "2026-12-07T09:00",
+"end": "2026-12-18T16:00",
 "hours": "09:00\u201316:00",
 "days": "daily",
-"who": "Ontario Transit Group",
-"desc": "Extension/reissue of previously submitted RoDARS (using old method) with new permit for the EB curb lane closure during working, non-peak hours adjacent to OTG's Queen-Spadina Station South Shaft location. Closure utilized Monday - Friday, sometimes Sat. for piling activities/station works.",
-"roadClass": "Major Arterial Road",
+"who": "STRABAG Inc.",
+"desc": "Hydro pole relocation for future installation of gantry crane.",
+"roadClass": "Local Road",
 "coords": [
 [
--79.39661,
-43.64828
-]
-]
-},
-{
-"id": "Tor-RDAR2024-3900-2",
-"street": "Queen St W",
-"extent": "Queen St W from Cameron St to Spadina Ave",
-"kind": "narrowed",
-"both": false,
-"start": "2026-01-01T09:00",
-"end": "2027-07-31T16:00",
-"hours": "09:00\u201316:00",
-"days": "daily",
-"who": "Ontario Transit Group",
-"desc": "Extension/reissue of previously submitted RoDARS (using old method) with new permit for the EB curb lane closure during working, non-peak hours adjacent to OTG's Queen-Spadina Station South Shaft location. Closure utilized Monday - Friday, sometimes Sat. for piling activities/station works.",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.39741,
-43.64854
+-79.25675,
+43.73459
 ],
 [
--79.39638,
-43.64877
+-79.25684,
+43.73481
 ]
 ]
 },
@@ -251,6 +271,54 @@
 ]
 },
 {
+"id": "Tor-RD042026-1581-3-1",
+"street": "Overlea Blvd",
+"extent": "Overlea Blvd 15 m Southwest of Thorncliffe Park Dr to Thorncliffe Park Dr",
+"kind": "narrowed",
+"both": false,
+"start": "2026-12-10T09:00",
+"end": "2026-12-11T16:00",
+"hours": "24h",
+"days": "daily",
+"who": "Green Infrastructure Prtners Inc",
+"desc": "The project consists of deficiency and closeout work along Overlea Boulevard and the Thorncliffe Park Drive area, including the abandonment of an existing valve chamber at the southwest corner of the Thorncliffe Park Drive and Overlea Boulevard intersection, uncovering an existing manhole located in the median in front of the Petro-Canada entrance at 8 Thorncliffe Park Drive, and completing crosswalk and line painting deficiency corrections at the Overlea Boulevard intersections with Leaside Park Drive and Millwood Road.",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.34996,
+43.70493
+],
+[
+-79.34984,
+43.70504
+]
+]
+},
+{
+"id": "Tor-RD042026-1581-3-2",
+"street": "Thorncliffe Park Dr",
+"extent": "Thorncliffe Park Dr at Overlea Blvd to 22 m Southeast of Overlea Blvd",
+"kind": "narrowed",
+"both": false,
+"start": "2026-12-10T09:00",
+"end": "2026-12-11T16:00",
+"hours": "24h",
+"days": "daily",
+"who": "Green Infrastructure Prtners Inc",
+"desc": "The project consists of deficiency and closeout work along Overlea Boulevard and the Thorncliffe Park Drive area, including the abandonment of an existing valve chamber at the southwest corner of the Thorncliffe Park Drive and Overlea Boulevard intersection, uncovering an existing manhole located in the median in front of the Petro-Canada entrance at 8 Thorncliffe Park Drive, and completing crosswalk and line painting deficiency corrections at the Overlea Boulevard intersections with Leaside Park Drive and Millwood Road.",
+"roadClass": "Local Road",
+"coords": [
+[
+-79.34984,
+43.70504
+],
+[
+-79.34963,
+43.70491
+]
+]
+},
+{
 "id": "Tor-RD042026-1441",
 "street": "Eglinton Ave W",
 "extent": "Eglinton Ave W 19 m West of Islington Ave to 155 m West of Islington Ave",
@@ -271,6 +339,78 @@
 [
 -79.54086,
 43.67943
+]
+]
+},
+{
+"id": "Tor-RDAR2024-3900-2",
+"street": "Queen St W",
+"extent": "Queen St W from Cameron St to Spadina Ave",
+"kind": "narrowed",
+"both": false,
+"start": "2026-01-01T09:00",
+"end": "2027-07-31T16:00",
+"hours": "09:00\u201316:00",
+"days": "daily",
+"who": "Ontario Transit Group",
+"desc": "Extension/reissue of previously submitted RoDARS (using old method) with new permit for the EB curb lane closure during working, non-peak hours adjacent to OTG's Queen-Spadina Station South Shaft location. Closure utilized Monday - Friday, sometimes Sat. for piling activities/station works.",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.39741,
+43.64854
+],
+[
+-79.39638,
+43.64877
+]
+]
+},
+{
+"id": "Tor-RD042026-1581-1",
+"street": "Overlea Blvd",
+"extent": "Overlea Blvd 24 m Northeast of Leaside Park Dr to 30 m Northeast of Leaside Park Dr",
+"kind": "narrowed",
+"both": false,
+"start": "2026-12-10T09:00",
+"end": "2026-12-11T16:00",
+"hours": "24h",
+"days": "daily",
+"who": "Green Infrastructure Prtners Inc",
+"desc": "The project consists of deficiency and closeout work along Overlea Boulevard and the Thorncliffe Park Drive area, including the abandonment of an existing valve chamber at the southwest corner of the Thorncliffe Park Drive and Overlea Boulevard intersection, uncovering an existing manhole located in the median in front of the Petro-Canada entrance at 8 Thorncliffe Park Drive, and completing crosswalk and line painting deficiency corrections at the Overlea Boulevard intersections with Leaside Park Drive and Millwood Road.",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.35149,
+43.70345
+],
+[
+-79.35144,
+43.7035
+]
+]
+},
+{
+"id": "Tor-RD042026-1581-2",
+"street": "Overlea Blvd",
+"extent": "Overlea Blvd 66 m Northeast of Thorncliffe Park Dr to 55 m Northeast of Thorncliffe Park Dr",
+"kind": "narrowed",
+"both": false,
+"start": "2026-12-10T09:00",
+"end": "2026-12-11T16:00",
+"hours": "24h",
+"days": "daily",
+"who": "Green Infrastructure Prtners Inc",
+"desc": "The project consists of deficiency and closeout work along Overlea Boulevard and the Thorncliffe Park Drive area, including the abandonment of an existing valve chamber at the southwest corner of the Thorncliffe Park Drive and Overlea Boulevard intersection, uncovering an existing manhole located in the median in front of the Petro-Canada entrance at 8 Thorncliffe Park Drive, and completing crosswalk and line painting deficiency corrections at the Overlea Boulevard intersections with Leaside Park Drive and Millwood Road.",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.34935,
+43.70551
+],
+[
+-79.34944,
+43.70543
 ]
 ]
 },
@@ -303,6 +443,50 @@
 ]
 },
 {
+"id": "Tor-RDAR2024-3900-1",
+"street": "Ln S Queen W Spadina",
+"extent": "Ln S Queen W Spadina 19m West of Spadina Ave",
+"kind": "narrowed",
+"both": false,
+"start": "2026-01-01T09:00",
+"end": "2027-07-31T16:00",
+"hours": "09:00\u201316:00",
+"days": "daily",
+"who": "Ontario Transit Group",
+"desc": "Extension/reissue of previously submitted RoDARS (using old method) with new permit for the EB curb lane closure during working, non-peak hours adjacent to OTG's Queen-Spadina Station South Shaft location. Closure utilized Monday - Friday, sometimes Sat. for piling activities/station works.",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.39661,
+43.64828
+]
+]
+},
+{
+"id": "Tor-RD042026-1571",
+"street": "Langley Ave",
+"extent": "Langley Ave from Ln W Pape S Langley to Pape Ave",
+"kind": "narrowed",
+"both": false,
+"start": "2026-12-10T08:00",
+"end": "2026-12-11T17:00",
+"hours": "08:00\u201317:00",
+"days": "daily",
+"who": "GIP Construction Engineering (GCE)",
+"desc": "Installation of Deep Monitoring Point for settlement monitoring.",
+"roadClass": "Local Road",
+"coords": [
+[
+-79.34185,
+43.67013
+],
+[
+-79.34131,
+43.67025
+]
+]
+},
+{
 "id": "Tor-RD042026-1478",
 "street": "Old Weston Rd",
 "extent": "Old Weston Rd from Ln N Davenport E Old Weston to Davenport Rd",
@@ -323,34 +507,6 @@
 [
 -79.46232,
 43.67104
-]
-]
-},
-{
-"id": "Tor-RD042026-1560-1",
-"street": "Eglinton Ave W",
-"extent": "Eglinton Ave W 196 m West of Islington Ave to 150 m East of Bemersyde Dr",
-"kind": "narrowed",
-"both": false,
-"start": "2026-12-07T23:00",
-"end": "2026-12-24T07:00",
-"hours": "23:00\u201307:00",
-"days": "weekdays",
-"who": "Trillium Rail Partners",
-"desc": "Geotechnical Borehole Investigation",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.54134,
-43.67933
-],
-[
--79.54201,
-43.67918
-],
-[
--79.54308,
-43.67894
 ]
 ]
 },
@@ -419,6 +575,34 @@
 ]
 },
 {
+"id": "Tor-RD042026-1560-1",
+"street": "Eglinton Ave W",
+"extent": "Eglinton Ave W 196 m West of Islington Ave to 150 m East of Bemersyde Dr",
+"kind": "narrowed",
+"both": false,
+"start": "2026-12-07T23:00",
+"end": "2026-12-24T07:00",
+"hours": "23:00\u201307:00",
+"days": "weekdays",
+"who": "Trillium Rail Partners",
+"desc": "Geotechnical Borehole Investigation",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.54134,
+43.67933
+],
+[
+-79.54201,
+43.67918
+],
+[
+-79.54308,
+43.67894
+]
+]
+},
+{
 "id": "Tor-RD042026-1519-1",
 "street": "Ln W St Helens S Dora",
 "extent": "Ln W St Helens S Dora from Dora Ave to Dublin St",
@@ -471,6 +655,182 @@
 [
 -79.44334,
 43.65515
+]
+]
+},
+{
+"id": "Tor-RD042026-1572-2",
+"street": "Gowan Ave",
+"extent": "Gowan Ave at Ln W Pape S Cosburn to 11 m West of Pape Ave",
+"kind": "narrowed",
+"both": false,
+"start": "2026-12-09T21:00",
+"end": "2026-12-11T05:00",
+"hours": "21:00\u201305:00",
+"days": "daily",
+"who": "GIP Construction Engineering (GCE)",
+"desc": "Automation of Geotechnical Monitoring Points.",
+"roadClass": "Local Road",
+"coords": [
+[
+-79.34905,
+43.68834
+],
+[
+-79.3486,
+43.68843
+]
+]
+},
+{
+"id": "Tor-RD042026-1573",
+"street": "Pape Ave",
+"extent": "Pape Ave 44 m South of Gowan Ave to Gowan Ave",
+"kind": "narrowed",
+"both": false,
+"start": "2026-12-09T21:00",
+"end": "2026-12-11T05:00",
+"hours": "21:00\u201305:00",
+"days": "daily",
+"who": "GIP Construction Engineering (GCE)",
+"desc": "Automation of Previously Installed Geotechnical Monitoring Points.",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.34832,
+43.68808
+],
+[
+-79.34847,
+43.68846
+]
+]
+},
+{
+"id": "Tor-RD042026-1574-1",
+"street": "Gamble Ave",
+"extent": "Gamble Ave 39 m West of Pape Ave to 11 m West of Pape Ave",
+"kind": "narrowed",
+"both": false,
+"start": "2026-12-09T21:00",
+"end": "2026-12-11T05:00",
+"hours": "21:00\u201305:00",
+"days": "daily",
+"who": "GIP Construction Engineering (GCE)",
+"desc": "Automation of Previously Installed Geotechnical Monitoring Points",
+"roadClass": "Local Road",
+"coords": [
+[
+-79.34964,
+43.69031
+],
+[
+-79.3493,
+43.69038
+]
+]
+},
+{
+"id": "Tor-RD042026-1574-2",
+"street": "Gamble Ave",
+"extent": "Gamble Ave 36 m West of Pape Ave to 12 m West of Pape Ave",
+"kind": "narrowed",
+"both": false,
+"start": "2026-12-09T21:00",
+"end": "2026-12-11T05:00",
+"hours": "21:00\u201305:00",
+"days": "daily",
+"who": "GIP Construction Engineering (GCE)",
+"desc": "Automation of Previously Installed Geotechnical Monitoring Points",
+"roadClass": "Local Road",
+"coords": [
+[
+-79.3496,
+43.69032
+],
+[
+-79.34931,
+43.69037
+]
+]
+},
+{
+"id": "Tor-RD042026-1257-2",
+"street": "Galloway Rd",
+"extent": "Galloway Rd 8 m South of Chantrey Crt to Dunera Ave",
+"kind": "narrowed",
+"both": false,
+"start": "2026-11-04T21:00",
+"end": "2026-12-18T05:00",
+"hours": "21:00\u201305:00",
+"days": "daily",
+"who": "ONxpress Civils Contractor GP",
+"desc": "The proposed work involves borehole drilling to support Phase II of the Environmental Site Assessment (ESA). Please note that only one traffic control setup and location will be occupied at any given time, with drilling limited to one borehole per location. We can confirm that work will be completed in multiple stages as shown in the attached TCPs. Also, I have attached the proposed boreholes drilling schedule for your easy reference.",
+"roadClass": "Local Road",
+"coords": [
+[
+-79.1916,
+43.75481
+],
+[
+-79.19163,
+43.75488
+],
+[
+-79.19163,
+43.75488
+],
+[
+-79.19177,
+43.7552
+],
+[
+-79.19177,
+43.7552
+],
+[
+-79.19216,
+43.7561
+],
+[
+-79.19216,
+43.7561
+],
+[
+-79.19235,
+43.75655
+],
+[
+-79.19235,
+43.75655
+],
+[
+-79.19292,
+43.75787
+]
+]
+},
+{
+"id": "Tor-RD042026-1572-1",
+"street": "Gowan Ave",
+"extent": "Gowan Ave at Ln W Pape S Cosburn to 10 m West of Pape Ave",
+"kind": "narrowed",
+"both": false,
+"start": "2026-12-09T21:00",
+"end": "2026-12-11T05:00",
+"hours": "21:00\u201305:00",
+"days": "daily",
+"who": "GIP Construction Engineering (GCE)",
+"desc": "Automation of Geotechnical Monitoring Points.",
+"roadClass": "Local Road",
+"coords": [
+[
+-79.34905,
+43.68834
+],
+[
+-79.34859,
+43.68843
 ]
 ]
 },
@@ -539,58 +899,34 @@
 ]
 },
 {
-"id": "Tor-RD042026-1257-2",
-"street": "Galloway Rd",
-"extent": "Galloway Rd 8 m South of Chantrey Crt to Dunera Ave",
+"id": "Tor-RD042026-885-1",
+"street": "Danforth Ave",
+"extent": "Danforth Ave 34 m East of Ln E Pape S Danforth to Pape Ave",
 "kind": "narrowed",
-"both": false,
-"start": "2026-11-04T21:00",
-"end": "2026-12-18T05:00",
-"hours": "21:00\u201305:00",
+"both": true,
+"start": "2026-07-01T00:00",
+"end": "2026-12-31T23:59",
+"hours": "24h",
 "days": "daily",
-"who": "ONxpress Civils Contractor GP",
-"desc": "The proposed work involves borehole drilling to support Phase II of the Environmental Site Assessment (ESA). Please note that only one traffic control setup and location will be occupied at any given time, with drilling limited to one borehole per location. We can confirm that work will be completed in multiple stages as shown in the attached TCPs. Also, I have attached the proposed boreholes drilling schedule for your easy reference.",
-"roadClass": "Local Road",
+"who": "GREEN INFRASTRUCTURE PARTNERS INC.",
+"desc": "This is a very short duration closure for taking reading of instruments at the road.",
+"roadClass": "Major Arterial Road",
 "coords": [
 [
--79.1916,
-43.75481
+-79.34396,
+43.67913
 ],
 [
--79.19163,
-43.75488
+-79.34437,
+43.67905
 ],
 [
--79.19163,
-43.75488
+-79.34437,
+43.67905
 ],
 [
--79.19177,
-43.7552
-],
-[
--79.19177,
-43.7552
-],
-[
--79.19216,
-43.7561
-],
-[
--79.19216,
-43.7561
-],
-[
--79.19235,
-43.75655
-],
-[
--79.19235,
-43.75655
-],
-[
--79.19292,
-43.75787
+-79.34484,
+43.67895
 ]
 ]
 },
@@ -663,154 +999,58 @@
 ]
 },
 {
-"id": "Tor-RD042026-885-1",
+"id": "Tor-RD042026-1583",
 "street": "Danforth Ave",
-"extent": "Danforth Ave 34 m East of Ln E Pape S Danforth to Pape Ave",
-"kind": "narrowed",
+"extent": "Danforth Ave from Pape Ave to Eaton Ave",
+"kind": "closed",
 "both": true,
-"start": "2026-07-01T00:00",
-"end": "2026-12-31T23:59",
+"start": "2026-12-13T22:00",
+"end": "2026-12-14T06:00",
 "hours": "24h",
 "days": "daily",
 "who": "GREEN INFRASTRUCTURE PARTNERS INC.",
-"desc": "This is a very short duration closure for taking reading of instruments at the road.",
+"desc": "Danforth Ave between Pape and Eaton Ave for accessing 3 \u00d8450 mm Comb sewer manholes for CCTV.",
 "roadClass": "Major Arterial Road",
 "coords": [
-[
--79.34396,
-43.67913
-],
-[
--79.34437,
-43.67905
-],
-[
--79.34437,
-43.67905
-],
 [
 -79.34484,
 43.67895
-]
-]
-},
-{
-"id": "Tor-RD042026-1572-2",
-"street": "Gowan Ave",
-"extent": "Gowan Ave at Ln W Pape S Cosburn to 11 m West of Pape Ave",
-"kind": "narrowed",
-"both": false,
-"start": "2026-12-09T21:00",
-"end": "2026-12-11T05:00",
-"hours": "21:00\u201305:00",
-"days": "daily",
-"who": "GIP Construction Engineering (GCE)",
-"desc": "Automation of Geotechnical Monitoring Points.",
-"roadClass": "Local Road",
-"coords": [
-[
--79.34905,
-43.68834
 ],
 [
--79.3486,
-43.68843
-]
-]
-},
-{
-"id": "Tor-RD042026-1572-1",
-"street": "Gowan Ave",
-"extent": "Gowan Ave at Ln W Pape S Cosburn to 10 m West of Pape Ave",
-"kind": "narrowed",
-"both": false,
-"start": "2026-12-09T21:00",
-"end": "2026-12-11T05:00",
-"hours": "21:00\u201305:00",
-"days": "daily",
-"who": "GIP Construction Engineering (GCE)",
-"desc": "Automation of Geotechnical Monitoring Points.",
-"roadClass": "Local Road",
-"coords": [
-[
--79.34905,
-43.68834
+-79.34437,
+43.67905
 ],
 [
--79.34859,
-43.68843
+-79.34437,
+43.67905
+],
+[
+-79.34308,
+43.6793
 ]
 ]
 },
 {
-"id": "Tor-RD042026-1573",
-"street": "Pape Ave",
-"extent": "Pape Ave 44 m South of Gowan Ave to Gowan Ave",
+"id": "Tor-RD042026-1584-2",
+"street": "Midland Ave",
+"extent": "Midland Ave 60 m North of Eglinton Ave E to Eglinton Ave E",
 "kind": "narrowed",
 "both": false,
-"start": "2026-12-09T21:00",
-"end": "2026-12-11T05:00",
-"hours": "21:00\u201305:00",
-"days": "daily",
-"who": "GIP Construction Engineering (GCE)",
-"desc": "Automation of Previously Installed Geotechnical Monitoring Points.",
+"start": "2026-12-19T09:00",
+"end": "2026-12-19T17:00",
+"hours": "09:00\u201317:00",
+"days": "weekends",
+"who": "Scarborough Transit Connect",
+"desc": "Former hydrant lead removal",
 "roadClass": "Major Arterial Road",
 "coords": [
 [
--79.34832,
-43.68808
+-79.25834,
+43.73504
 ],
 [
--79.34847,
-43.68846
-]
-]
-},
-{
-"id": "Tor-RD042026-1574-2",
-"street": "Gamble Ave",
-"extent": "Gamble Ave 36 m West of Pape Ave to 12 m West of Pape Ave",
-"kind": "narrowed",
-"both": false,
-"start": "2026-12-09T21:00",
-"end": "2026-12-11T05:00",
-"hours": "21:00\u201305:00",
-"days": "daily",
-"who": "GIP Construction Engineering (GCE)",
-"desc": "Automation of Previously Installed Geotechnical Monitoring Points",
-"roadClass": "Local Road",
-"coords": [
-[
--79.3496,
-43.69032
-],
-[
--79.34931,
-43.69037
-]
-]
-},
-{
-"id": "Tor-RD042026-1574-1",
-"street": "Gamble Ave",
-"extent": "Gamble Ave 39 m West of Pape Ave to 11 m West of Pape Ave",
-"kind": "narrowed",
-"both": false,
-"start": "2026-12-09T21:00",
-"end": "2026-12-11T05:00",
-"hours": "21:00\u201305:00",
-"days": "daily",
-"who": "GIP Construction Engineering (GCE)",
-"desc": "Automation of Previously Installed Geotechnical Monitoring Points",
-"roadClass": "Local Road",
-"coords": [
-[
--79.34964,
-43.69031
-],
-[
--79.3493,
-43.69038
+-79.25813,
+43.73453
 ]
 ]
 },
@@ -843,54 +1083,6 @@
 [
 -79.25872,
 43.7344
-]
-]
-},
-{
-"id": "Tor-RD042026-1584-2",
-"street": "Midland Ave",
-"extent": "Midland Ave 60 m North of Eglinton Ave E to Eglinton Ave E",
-"kind": "narrowed",
-"both": false,
-"start": "2026-12-19T09:00",
-"end": "2026-12-19T17:00",
-"hours": "09:00\u201317:00",
-"days": "weekends",
-"who": "Scarborough Transit Connect",
-"desc": "Former hydrant lead removal",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.25834,
-43.73504
-],
-[
--79.25813,
-43.73453
-]
-]
-},
-{
-"id": "Tor-RD042026-1580",
-"street": "McCowan Rd",
-"extent": "McCowan Rd at Meldazy Dr to 80 m North of Meldazy Dr",
-"kind": "narrowed",
-"both": false,
-"start": "2026-12-14T09:00",
-"end": "2026-12-18T16:00",
-"hours": "09:00\u201316:00",
-"days": "daily",
-"who": "Scarborough Transit Connect",
-"desc": "Civil works Traffic Stage",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.24821,
-43.76348
-],
-[
--79.24789,
-43.76267
 ]
 ]
 },
@@ -1087,30 +1279,6 @@
 ]
 },
 {
-"id": "Tor-RD042026-1514-2",
-"street": "Eglinton Ave E",
-"extent": "Eglinton Ave E 11 m Northeast of Don Mills Rd to 27 m Northeast of Don Mills Rd",
-"kind": "narrowed",
-"both": false,
-"start": "2026-12-01T04:00",
-"end": "2027-01-16T23:59",
-"hours": "24h",
-"days": "daily",
-"who": "Trillium Guideway Partners",
-"desc": "Ontario Line Elevated Guideway and Stations: The scope of work for the contract includes: three kilometres of an elevated guideway; five elevated stations (Riverside-Leslieville, Gerrard, Thorncliffe Park, Flemington Park, Science Centre); and two emergency egress buildings. Additionally, there are interfaces with the Maintenance and Storage Facility; Eglinton Crosstown LRT Line 5; and other sections/contracts of the Ontario Line project.",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.33875,
-43.72054
-],
-[
--79.33857,
-43.7206
-]
-]
-},
-{
 "id": "Tor-RD042026-1514-1",
 "street": "Eglinton Ave E",
 "extent": "Eglinton Ave E 62 m Northeast of Mike Palmateer Rd to 69 m Southwest of Don Mills Rd",
@@ -1131,6 +1299,30 @@
 [
 -79.33967,
 43.72026
+]
+]
+},
+{
+"id": "Tor-RD042026-1514-2",
+"street": "Eglinton Ave E",
+"extent": "Eglinton Ave E 11 m Northeast of Don Mills Rd to 27 m Northeast of Don Mills Rd",
+"kind": "narrowed",
+"both": false,
+"start": "2026-12-01T04:00",
+"end": "2027-01-16T23:59",
+"hours": "24h",
+"days": "daily",
+"who": "Trillium Guideway Partners",
+"desc": "Ontario Line Elevated Guideway and Stations: The scope of work for the contract includes: three kilometres of an elevated guideway; five elevated stations (Riverside-Leslieville, Gerrard, Thorncliffe Park, Flemington Park, Science Centre); and two emergency egress buildings. Additionally, there are interfaces with the Maintenance and Storage Facility; Eglinton Crosstown LRT Line 5; and other sections/contracts of the Ontario Line project.",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.33875,
+43.72054
+],
+[
+-79.33857,
+43.7206
 ]
 ]
 },
@@ -1387,30 +1579,6 @@
 ]
 },
 {
-"id": "Tor-RD042026-1502-2",
-"street": "Eglinton Ave W",
-"extent": "Eglinton Ave W at Kipling Ave to 64 m West of Kipling Ave",
-"kind": "narrowed",
-"both": false,
-"start": "2026-11-23T09:00",
-"end": "2027-01-08T16:00",
-"hours": "24h",
-"days": "daily",
-"who": "West End Connectors",
-"desc": "https://www.metrolinx.com/en/projects-and-programs/eglinton-crosstown-west-extension",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.55089,
-43.67718
-],
-[
--79.55165,
-43.677
-]
-]
-},
-{
 "id": "Tor-RD042026-1502-1",
 "street": "Kipling Ave",
 "extent": "Kipling Ave 25 m South of Dryden Way to Eglinton Ave W",
@@ -1431,6 +1599,30 @@
 [
 -79.55089,
 43.67718
+]
+]
+},
+{
+"id": "Tor-RD042026-1502-2",
+"street": "Eglinton Ave W",
+"extent": "Eglinton Ave W at Kipling Ave to 64 m West of Kipling Ave",
+"kind": "narrowed",
+"both": false,
+"start": "2026-11-23T09:00",
+"end": "2027-01-08T16:00",
+"hours": "24h",
+"days": "daily",
+"who": "West End Connectors",
+"desc": "https://www.metrolinx.com/en/projects-and-programs/eglinton-crosstown-west-extension",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.55089,
+43.67718
+],
+[
+-79.55165,
+43.677
 ]
 ]
 },
@@ -1699,6 +1891,30 @@
 ]
 },
 {
+"id": "Tor-RD042026-1455-1",
+"street": "Overlea Blvd",
+"extent": "Overlea Blvd 19 m Southwest of Thorncliffe Park Dr to 22 m Northeast of Leaside Park Dr",
+"kind": "narrowed",
+"both": false,
+"start": "2026-11-03T00:00",
+"end": "2027-04-23T23:59",
+"hours": "24h",
+"days": "daily",
+"who": "Trillium Guideway Partners",
+"desc": "Ontario Line Elevated Guideway and Stations: The scope of work for the contract includes: three kilometres of an elevated guideway; five elevated stations (Riverside-Leslieville, Gerrard, Thorncliffe Park, Flemington Park, Science Centre); and two emergency egress buildings. Additionally, there are interfaces with the Maintenance and Storage Facility; Eglinton Crosstown LRT Line 5; and other sections/contracts of the Ontario Line project.",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.34999,
+43.7049
+],
+[
+-79.3515,
+43.70344
+]
+]
+},
+{
 "id": "Tor-RD042026-1455-2",
 "street": "Overlea Blvd",
 "extent": "Overlea Blvd 14 m Southwest of Leaside Park Dr to 19 m Northeast of Millwood Rd",
@@ -1739,30 +1955,6 @@
 [
 -79.35273,
 43.70207
-]
-]
-},
-{
-"id": "Tor-RD042026-1455-1",
-"street": "Overlea Blvd",
-"extent": "Overlea Blvd 19 m Southwest of Thorncliffe Park Dr to 22 m Northeast of Leaside Park Dr",
-"kind": "narrowed",
-"both": false,
-"start": "2026-11-03T00:00",
-"end": "2027-04-23T23:59",
-"hours": "24h",
-"days": "daily",
-"who": "Trillium Guideway Partners",
-"desc": "Ontario Line Elevated Guideway and Stations: The scope of work for the contract includes: three kilometres of an elevated guideway; five elevated stations (Riverside-Leslieville, Gerrard, Thorncliffe Park, Flemington Park, Science Centre); and two emergency egress buildings. Additionally, there are interfaces with the Maintenance and Storage Facility; Eglinton Crosstown LRT Line 5; and other sections/contracts of the Ontario Line project.",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.34999,
-43.7049
-],
-[
--79.3515,
-43.70344
 ]
 ]
 },

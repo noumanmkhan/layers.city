@@ -1,7 +1,95 @@
 {
-"fetched": "2026-12-09T12:51",
+"fetched": "2026-12-10T14:32",
 "source": "https://secure.toronto.ca/opendata/cart/road_restrictions/v3?format=json",
 "permits": [
+{
+"id": "Tor-RD1H2026-2551-2",
+"street": "Dupont St",
+"extent": "Dupont St from Huron St to St George St",
+"kind": "closed",
+"both": true,
+"start": "2026-12-02T07:00",
+"end": "2027-01-31T17:00",
+"hours": "07:00\u201317:00",
+"days": "weekdays",
+"who": "Entera Utility Contractors",
+"desc": "chamber rebuild",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.40473,
+43.67534
+],
+[
+-79.40416,
+43.67547
+],
+[
+-79.40416,
+43.67547
+],
+[
+-79.4036,
+43.67559
+]
+]
+},
+{
+"id": "Tor-RD1H2026-2551-1-1",
+"street": "Dupont St",
+"extent": "Dupont St from Spadina Rd to Madison Ave",
+"kind": "closed",
+"both": true,
+"start": "2026-12-02T07:00",
+"end": "2027-01-31T17:00",
+"hours": "24h",
+"days": "daily",
+"who": "Entera Utility Contractors",
+"desc": "chamber rebuild",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.40709,
+43.67486
+],
+[
+-79.40591,
+43.6751
+]
+]
+},
+{
+"id": "Tor-RD52026-8245-2",
+"street": "Dupont St",
+"extent": "Dupont St 20 m West of Osler St to 37 m East of Osler St",
+"kind": "closed",
+"both": true,
+"start": "2026-12-14T07:00",
+"end": "2026-12-21T23:59",
+"hours": "24h",
+"days": "daily",
+"who": "PTR Paving Inc.",
+"desc": "EMERGENCY WORK. PLEASE PROVIDE THE WORDINGS FOR PVMS BOARDS. SINK WHOLE OBSERVED NEED TO INVESTIGATE",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.45682,
+43.66452
+],
+[
+-79.45659,
+43.66457
+],
+[
+-79.45659,
+43.66457
+],
+[
+-79.45615,
+43.66465
+]
+]
+},
 {
 "id": "Tor-RD52026-8119",
 "street": "Bloor St W",
@@ -283,30 +371,6 @@
 [
 -79.29218,
 43.76746
-]
-]
-},
-{
-"id": "Tor-RD1H2026-2551-1",
-"street": "Dupont St",
-"extent": "Dupont St from Spadina Rd to Madison Ave",
-"kind": "closed",
-"both": true,
-"start": "2026-12-02T07:00",
-"end": "2027-01-31T17:00",
-"hours": "24h",
-"days": "daily",
-"who": "Entera Utility Contractors",
-"desc": "chamber rebuild",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.40709,
-43.67486
-],
-[
--79.40591,
-43.6751
 ]
 ]
 },
