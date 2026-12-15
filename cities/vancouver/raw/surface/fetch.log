@@ -1,15 +1,15 @@
-  got https://gtfs-static.translink.ca/gtfs/google_transit.zip 16202539 bytes
+  got https://gtfs-static.translink.ca/gtfs/google_transit.zip 16213503 bytes
   not kept (rail or other): 6771 '' 'SeaBus' 4
 routes kept: 237
-feed 2026-09-07 - 2027-01-03 · week from 2026-12-14 · days {'wk': '2026-12-16', 'sat': '2026-12-19', 'sun': '2026-12-20'}
-trips in the week: 62420
+feed 2026-09-07 - 2027-01-03 · week from 2026-12-21 · days {'wk': '2026-12-23', 'sat': '2026-12-26', 'sun': '2026-12-27'}
+trips in the week: 61888
 rapid lines written: [('WCE', 'rail', 2), ('Expo', 'subway', 6), ('Canada', 'subway', 4), ('Millennium', 'subway', 2)] · platforms 134
-sched.json: 8743 stops · 12 kinds of day · 27764 span lists · 1491338 bytes
-routes written: 232 · trams 0 · stops 8609
+sched.json: 8749 stops · 11 kinds of day · 27764 span lists · 1414087 bytes
+routes written: 226 · trams 0 · stops 8583
   bus     N8 Fraser                             shapes 2  midday/5h   0  1-5am 14
   bus     N9 Broadway-Lougheed                  shapes 3  midday/5h   0  1-5am 17
   bus     R1 King George Blvd                   shapes 3  midday/5h  27  1-5am 5
-  bus     R2 Marine-Willingdon                  shapes 4  midday/5h  34  1-5am 7
+  bus     R2 Marine-Willingdon Drive            shapes 4  midday/5h  34  1-5am 7
   bus     R3 Lougheed Hwy                       shapes 2  midday/5h  20  1-5am 0
   bus     R4 41st Avenue                        shapes 2  midday/5h  49  1-5am 2
   bus     R5 Hastings St                        shapes 4  midday/5h  31  1-5am 4
@@ -22,7 +22,7 @@ routes written: 232 · trams 0 · stops 8609
   bus    007 Nanaimo Station/Dunbar             shapes 2  midday/5h  22  1-5am 1
   bus    008 Fraser                             shapes 4  midday/5h  21  1-5am 7
   bus    009 Broadway                           shapes 6  midday/5h  30  1-5am 10
-  bus    010 Granville                          shapes 3  midday/5h  20  1-5am 9
+  bus    010 Granville                          shapes 2  midday/5h  20  1-5am 9
   bus    014 Hastings/UBC Exchange              shapes 4  midday/5h  23  1-5am 12
   bus    015 Cambie                             shapes 2  midday/5h  19  1-5am 4
   bus    016 29th Avenue Station/Arbutus        shapes 2  midday/5h  27  1-5am 2
@@ -46,20 +46,20 @@ routes written: 232 · trams 0 · stops 8609
   bus    080 Marine Dr Express                  shapes 2  midday/5h  10  1-5am 0
   bus    084 4th Avenue Express                 shapes 2  midday/5h  21  1-5am 0
   bus    099 Broadway B-Line                    shapes 5  midday/5h  64  1-5am 7
-  bus    100 Marine Drive                       shapes 5  midday/5h  24  1-5am 8
+  bus    100 Marine Drive                       shapes 4  midday/5h  24  1-5am 8
   bus    101 Lougheed Station/22nd St Station   shapes 2  midday/5h  11  1-5am 0
   bus    102 New West Station/Victoria  Hill    shapes 2  midday/5h  20  1-5am 0
   bus    103 New West Station/Quayside          shapes 2  midday/5h  20  1-5am 0
-  bus    104 22nd St Station/Annacis Island     shapes 3  midday/5h  14  1-5am 1
+  bus    104 22nd St Station/Annacis Island     shapes 2  midday/5h  14  1-5am 1
   bus    105 New West Station/Uptown            shapes 2  midday/5h  10  1-5am 0
   bus    106 6th Street                         shapes 2  midday/5h  25  1-5am 6
   bus    109 New West Station/Lougheed Station  shapes 2  midday/5h  10  1-5am 3
   bus    110 Lougheed Station/Metrotown Station shapes 2  midday/5h  11  1-5am 3
-  bus    112 12th Street                        shapes 2  midday/5h  22  1-5am 5
+  bus    112 12th Street                        shapes 2  midday/5h  21  1-5am 5
   bus    116 North Fraser Way                   shapes 4  midday/5h  13  1-5am 0
   bus    119 Kingsway                           shapes 2  midday/5h  25  1-5am 6
   bus    123 Canada Way                         shapes 4  midday/5h  20  1-5am 6
-  bus    128 8th Avenue                         shapes 2  midday/5h  16  1-5am 2
+  bus    128 8th Avenue                         shapes 2  midday/5h  15  1-5am 2
   bus    129 Patterson Station/Holdom Station   shapes 2  midday/5h  10  1-5am 0
   bus    130 Willingdon                         shapes 3  midday/5h  21  1-5am 3
   bus    131 Hastings @ Gilmore/Kootenay Loop   shapes 2  midday/5h   5  1-5am 0
@@ -83,10 +83,10 @@ routes written: 232 · trams 0 · stops 8609
   bus    160 Port Coquitlam Station/Kootenay Lo shapes 2  midday/5h  20  1-5am 5
   bus    169 Coquitlam Central Station/Braid St shapes 2  midday/5h  10  1-5am 3
   bus    170 Port Coquitlam Station/Port Coquit shapes 2  midday/5h  10  1-5am 0
-  bus    171 Coquitlam Central Station/Fremont  shapes 2  midday/5h  12  1-5am 1
-  bus    172 Coquitlam Central Station/Riversid shapes 2  midday/5h  13  1-5am 1
+  bus    171 Coquitlam Central Station/Fremont  shapes 2  midday/5h  10  1-5am 1
+  bus    172 Coquitlam Central Station/Riversid shapes 2  midday/5h  12  1-5am 1
   bus    173 Coquitlam Central Station/Cedar    shapes 2  midday/5h  11  1-5am 1
-  bus    174 Coquitlam Central Station/Rocklin  shapes 2  midday/5h  11  1-5am 1
+  bus    174 Coquitlam Central Station/Rocklin  shapes 2  midday/5h  10  1-5am 1
   bus    175 Coquitlam Central Station/Meridian shapes 4  midday/5h   1  1-5am 0
   bus    180 Moody Centre Station/Lougheed Stat shapes 2  midday/5h  20  1-5am 1
   bus    181 Moody Centre Station/Ioco          shapes 3  midday/5h   8  1-5am 0
@@ -96,7 +96,7 @@ routes written: 232 · trams 0 · stops 8609
   bus    185 Coquitlam Central Station/Lansdown shapes 2  midday/5h  10  1-5am 0
   bus    186 Coquitlam Central Station/Hampton  shapes 2  midday/5h  10  1-5am 0
   bus    187 Coquitlam Central Station/Parkway  shapes 2  midday/5h  11  1-5am 2
-  bus    188 Coast Meridian Rd                  shapes 2  midday/5h  13  1-5am 6
+  bus    188 Coast Meridian Rd                  shapes 2  midday/5h  12  1-5am 6
   bus    189 Coquitlam Central Station/Lafarge  shapes 2  midday/5h  10  1-5am 0
   bus    191 Coquitlam Central Station/Princeto shapes 2  midday/5h  10  1-5am 0
   bus    209 Mountain Hwy                       shapes 4  midday/5h   0  1-5am 2
@@ -122,7 +122,7 @@ routes written: 232 · trams 0 · stops 8609
   bus    251 Queens/Park Royal                  shapes 2  midday/5h   6  1-5am 0
   bus    252 Inglewood/Park Royal               shapes 2  midday/5h   5  1-5am 0
   bus    253 Caulfeild/Vancouver/Park Royal     shapes 4  midday/5h   7  1-5am 0
-  bus    254 British Properties/Park Royal/Van  shapes 6  midday/5h   6  1-5am 0
+  bus    254 British Properties/Park Royal/Van  shapes 3  midday/5h   6  1-5am 0
   bus    255 Dundarave/Capilano University      shapes 4  midday/5h  15  1-5am 1
   bus    256 Whitby Estate/Park Royal/Spuraway  shapes 2  midday/5h   5  1-5am 0
   bus    257 Horseshoe Bay/Vancouver Express    shapes 2  midday/5h  15  1-5am 0
@@ -138,18 +138,18 @@ routes written: 232 · trams 0 · stops 8609
   bus    316 116 Street                         shapes 2  midday/5h  10  1-5am 1
   bus    319 Scott Road                         shapes 3  midday/5h  21  1-5am 9
   bus    320 Langley/Fleetwood/Surrey Central S shapes 4  midday/5h  21  1-5am 6
-  bus    321 King George Blvd                   shapes 6  midday/5h  31  1-5am 13
+  bus    321 King George Blvd                   shapes 5  midday/5h  31  1-5am 13
   bus    322 Newton Exchange/Scottsdale         shapes 2  midday/5h  20  1-5am 1
   bus    323 128 Street                         shapes 4  midday/5h  28  1-5am 8
-  bus    324 132 Street                         shapes 3  midday/5h  16  1-5am 0
-  bus    325 140 Street                         shapes 3  midday/5h  12  1-5am 0
+  bus    324 132 Street                         shapes 4  midday/5h  16  1-5am 0
+  bus    325 140 Street                         shapes 3  midday/5h  11  1-5am 0
   bus    326 Guildford/Surrey Central Station   shapes 3  midday/5h   6  1-5am 1
   bus    329 Surrey Central Station/Scottsdale  shapes 4  midday/5h   6  1-5am 0
   bus    335 Newton Exchange/Surrey Central Sta shapes 4  midday/5h  23  1-5am 4
-  bus    337 Fraser Heights/Surrey Central Stat shapes 4  midday/5h  21  1-5am 0
+  bus    337 Fraser Heights/Surrey Central Stat shapes 2  midday/5h  21  1-5am 0
   bus    338 East Fraser Heights/Guildford      shapes 2  midday/5h  10  1-5am 0
   bus    340 Scottsdale/22nd St Station         shapes 2  midday/5h  11  1-5am 1
-  bus    341 Guildford/Newton Exchange          shapes 3  midday/5h  11  1-5am 2
+  bus    341 Guildford/Newton Exchange          shapes 3  midday/5h  10  1-5am 2
   bus    342 Langley Centre/Newton Exchange     shapes 4  midday/5h  16  1-5am 2
   bus    345 152 Street                         shapes 3  midday/5h  12  1-5am 1
   bus    350 White Rock Centre/Crescent Beach   shapes 2  midday/5h  11  1-5am 8
@@ -164,7 +164,7 @@ routes written: 232 · trams 0 · stops 8609
   bus    370 Cloverdale/Willowbrook             shapes 2  midday/5h   5  1-5am 0
   bus    371 Surrey Central Station/Scott Rd St shapes 2  midday/5h  10  1-5am 0
   bus    372 Clayton Heights/Langley Centre     shapes 2  midday/5h  11  1-5am 0
-  bus    373 Guildford/Surrey Central Station   shapes 4  midday/5h  17  1-5am 1
+  bus    373 Guildford/Surrey Central Station   shapes 4  midday/5h  16  1-5am 1
   bus    375 152 Street                         shapes 2  midday/5h  10  1-5am 0
   bus    388 88 Avenue                          shapes 2  midday/5h  10  1-5am 0
   bus    391 116 Street                         shapes 2  midday/5h   0  1-5am 0
@@ -174,11 +174,11 @@ routes written: 232 · trams 0 · stops 8609
   bus    401 Brighouse Station/One Road         shapes 2  midday/5h  21  1-5am 6
   bus    402 Brighouse Station/Two Road         shapes 3  midday/5h  12  1-5am 3
   bus    403 Bridgeport Station/Three Road      shapes 5  midday/5h  16  1-5am 8
-  bus    404 Brighouse Station/Four Road        shapes 5  midday/5h  11  1-5am 2
-  bus    405 Five Road/Cambie                   shapes 8  midday/5h  10  1-5am 0
+  bus    404 Brighouse Station/Four Road        shapes 5  midday/5h  10  1-5am 2
+  bus    405 Five Road/Cambie                   shapes 7  midday/5h  10  1-5am 0
   bus    406 Railway Ave                        shapes 2  midday/5h  20  1-5am 5
-  bus    407 Gilbert/Bridgeport                 shapes 6  midday/5h  12  1-5am 3
-  bus    408 Garden City                        shapes 5  midday/5h  21  1-5am 4
+  bus    407 Gilbert/Bridgeport                 shapes 5  midday/5h  11  1-5am 3
+  bus    408 Garden City                        shapes 5  midday/5h  20  1-5am 4
   bus    410 Brighouse Station/22nd St Station  shapes 4  midday/5h  25  1-5am 6
   bus    412 Bridgeport Station/Sea Island Sout shapes 4  midday/5h  11  1-5am 0
   bus    413 Riverport/Steveston                shapes 3  midday/5h   8  1-5am 0
@@ -186,10 +186,10 @@ routes written: 232 · trams 0 · stops 8609
   bus    416 East Cambie/Brighouse Station      shapes 2  midday/5h   1  1-5am 0
   bus    418 Kingswood/22nd St Station          shapes 3  midday/5h   2  1-5am 0
   bus    430 Metrotown Station/Brighouse Statio shapes 2  midday/5h  17  1-5am 1
-  bus    501 Langley Centre/Surrey Central Stat shapes 2  midday/5h  17  1-5am 1
+  bus    501 Langley Centre/Surrey Central Stat shapes 2  midday/5h  16  1-5am 1
   bus    502 Fraser Hwy                         shapes 2  midday/5h  20  1-5am 11
   bus    503 Fraser Hwy Express                 shapes 4  midday/5h  25  1-5am 4
-  bus    509 Walnut Grove/Surrey Central Statio shapes 4  midday/5h   1  1-5am 0
+  bus    509 Walnut Grove/Surrey Central Statio shapes 6  midday/5h   0  1-5am 0
   bus    531 White Rock Centre/Willowbrook      shapes 3  midday/5h  13  1-5am 0
   bus    555 Port Mann Express                  shapes 2  midday/5h  16  1-5am 1
   bus    556 Langley Centre/Gloucester          shapes 2  midday/5h   1  1-5am 0
@@ -203,7 +203,7 @@ routes written: 232 · trams 0 · stops 8609
   bus    602 Bridgeport Station/Tsawwassen Heig shapes 2  midday/5h   2  1-5am 0
   bus    603 Bridgeport Station/Beach Grove     shapes 4  midday/5h   0  1-5am 0
   bus    604 Bridgeport Station/English Bluff   shapes 4  midday/5h   0  1-5am 0
-  bus    606 Ladner Ring                        shapes 2  midday/5h   1  1-5am 0
+  bus    606 Ladner Ring                        shapes 2  midday/5h   0  1-5am 0
   bus    608 Ladner Ring                        shapes 2  midday/5h   0  1-5am 0
   bus    609 South Delta Exchange/Ladner Exchan shapes 2  midday/5h  10  1-5am 1
   bus    614 English Bluff/South Delta Exchange shapes 2  midday/5h   5  1-5am 0
@@ -211,30 +211,24 @@ routes written: 232 · trams 0 · stops 8609
   bus    618 Ladner North/Ladner Exchange       shapes 4  midday/5h  10  1-5am 0
   bus    619 South Delta Exchange/Boundary Bay  shapes 2  midday/5h   5  1-5am 0
   bus    620 Tsawwassen Ferry/Bridgeport Statio shapes 2  midday/5h   8  1-5am 0
-  bus    640 River Road                         shapes 8  midday/5h  26  1-5am 4
-  bus    701 Coquitlam Central Station/Haney Pl shapes 5  midday/5h  22  1-5am 7
+  bus    640 River Road                         shapes 5  midday/5h  26  1-5am 4
+  bus    701 Coquitlam Central Station/Haney Pl shapes 5  midday/5h  20  1-5am 7
   bus    719 Meadowtown/Fraser Way              shapes 2  midday/5h   8  1-5am 0
   bus    722 Meadowtown/Bonson                  shapes 2  midday/5h   8  1-5am 0
   bus    733 Rock Ridge/Haney Place             shapes 4  midday/5h   8  1-5am 0
   bus    741 Anderson Creek/Haney Place         shapes 4  midday/5h   8  1-5am 0
   bus    743 Haney Place/Meadowtown             shapes 2  midday/5h   7  1-5am 0
   bus    744 Haney Place/Meadowtown             shapes 2  midday/5h   8  1-5am 0
-  bus    745 Haney Place/Cottonwood             shapes 3  midday/5h  10  1-5am 0
+  bus    745 Haney Place/Cottonwood             shapes 3  midday/5h   7  1-5am 0
   bus    746 Haney Place/Albion                 shapes 5  midday/5h   7  1-5am 0
   bus    748 Thornhill/Haney Place              shapes 5  midday/5h   3  1-5am 0
   bus    749 Ruskin/Haney Place                 shapes 6  midday/5h   2  1-5am 0
   bus    791 Haney Place/Braid Station          shapes 3  midday/5h  11  1-5am 2
-  bus    840 Brookswood School Special          shapes 1  midday/5h   0  1-5am 0
-  bus    855 Elgin Park School Special          shapes 2  midday/5h   0  1-5am 0
-  bus    864 Lord Tweedsmuir School Special     shapes 1  midday/5h   1  1-5am 0
-  bus    865 Samuel Robertson School Special    shapes 1  midday/5h   2  1-5am 0
-  bus    880 Windsor School Special             shapes 1  midday/5h   0  1-5am 0
-  bus    881 Carson Graham School Special       shapes 2  midday/5h   0  1-5am 0
   bus    N10 Granville-YVR                      shapes 3  midday/5h   0  1-5am 13
   bus    N15 Cambie                             shapes 2  midday/5h   0  1-5am 6
   bus    N17 West Broadway                      shapes 2  midday/5h   0  1-5am 7
   bus    N19 Kingsway                           shapes 3  midday/5h   0  1-5am 10
   bus    N20 Victoria                           shapes 2  midday/5h   0  1-5am 15
   bus    N22 Macdonald                          shapes 2  midday/5h   0  1-5am 6
-  bus    N24 Downtown/Lynn Valley               shapes 4  midday/5h   0  1-5am 10
+  bus    N24 Downtown/Lynn Valley               shapes 6  midday/5h   0  1-5am 10
   bus    N35 Hastings St                        shapes 2  midday/5h   0  1-5am 14
