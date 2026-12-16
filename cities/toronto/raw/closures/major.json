@@ -1,39 +1,7 @@
 {
-"fetched": "2026-12-15T19:14",
+"fetched": "2026-12-16T10:18",
 "source": "https://secure.toronto.ca/opendata/cart/road_restrictions/v3?format=json",
 "permits": [
-{
-"id": "Tor-RD1H2026-2551-2",
-"street": "Dupont St",
-"extent": "Dupont St from Huron St to St George St",
-"kind": "closed",
-"both": true,
-"start": "2026-12-02T07:00",
-"end": "2027-01-31T17:00",
-"hours": "07:00\u201317:00",
-"days": "weekdays",
-"who": "Entera Utility Contractors",
-"desc": "chamber rebuild",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.40473,
-43.67534
-],
-[
--79.40416,
-43.67547
-],
-[
--79.40416,
-43.67547
-],
-[
--79.4036,
-43.67559
-]
-]
-},
 {
 "id": "Tor-RD1H2026-2518-5",
 "street": "Yonge St",
@@ -67,6 +35,38 @@
 ]
 },
 {
+"id": "Tor-RD1H2026-2551-2",
+"street": "Dupont St",
+"extent": "Dupont St from Huron St to St George St",
+"kind": "closed",
+"both": true,
+"start": "2026-12-02T07:00",
+"end": "2027-01-31T17:00",
+"hours": "07:00\u201317:00",
+"days": "weekdays",
+"who": "Entera Utility Contractors",
+"desc": "chamber rebuild",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.40473,
+43.67534
+],
+[
+-79.40416,
+43.67547
+],
+[
+-79.40416,
+43.67547
+],
+[
+-79.4036,
+43.67559
+]
+]
+},
+{
 "id": "Tor-RD52026-8341-1",
 "street": "Lawrence Ave W",
 "extent": "Lawrence Ave W 25 m West of Brookhaven Dr to Chiswick Ave",
@@ -87,30 +87,6 @@
 [
 -79.49773,
 43.70413
-]
-]
-},
-{
-"id": "Tor-RD042026-1598-1",
-"street": "Yonge St",
-"extent": "Yonge St 50 m South of Cumberland St to 41 m North of Bloor St W",
-"kind": "closed",
-"both": true,
-"start": "2026-12-21T10:00",
-"end": "2026-12-21T14:00",
-"hours": "10:00\u201314:00",
-"days": "daily",
-"who": "EnVision Consultants Ltd",
-"desc": "Hydrogeological data collection and data download.",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.38696,
-43.67069
-],
-[
--79.38693,
-43.67059
 ]
 ]
 },
@@ -139,6 +115,30 @@
 [
 -79.3857,
 43.67046
+]
+]
+},
+{
+"id": "Tor-RD042026-1598-1",
+"street": "Yonge St",
+"extent": "Yonge St 50 m South of Cumberland St to 41 m North of Bloor St W",
+"kind": "closed",
+"both": true,
+"start": "2026-12-21T10:00",
+"end": "2026-12-21T14:00",
+"hours": "10:00\u201314:00",
+"days": "daily",
+"who": "EnVision Consultants Ltd",
+"desc": "Hydrogeological data collection and data download.",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.38696,
+43.67069
+],
+[
+-79.38693,
+43.67059
 ]
 ]
 },
