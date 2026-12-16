@@ -77,7 +77,22 @@ ol.gain .m{font:500 12px var(--mono);color:var(--muted)}
 .lines{list-style:none;margin:8px 0 0;padding:0}
 .lines li{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--rule);font-size:13.5px}
 .lines li:first-child{border-top:0}
-.lines .sw{width:14px;height:14px;border-radius:50%;flex:none}
+.lines .sw{width:22px;height:22px;border-radius:50%;flex:none}
+.lines .pick{width:26px;height:26px;border:0;padding:0;background:none;cursor:pointer;flex:none;border-radius:50%}
+.lines .pick::-webkit-color-swatch-wrapper{padding:0}.lines .pick::-webkit-color-swatch{border:2px solid var(--card);border-radius:50%;box-shadow:0 0 0 1px var(--rule)}
+.lines .pick::-moz-color-swatch{border:2px solid var(--card);border-radius:50%}
+.lines .t b{font-weight:500}
+p.addcap{margin:10px 0 0;font-size:13.5px}
+p.addcap b{font:800 20px var(--display);letter-spacing:-.01em;margin-right:4px}
+table.riders{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px}
+table.riders td{padding:6px 4px;border-top:1px solid var(--rule);vertical-align:top}
+table.riders tr:first-child td{border-top:0}
+table.riders th{font:500 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 4px 4px;font-weight:500}
+table.riders td.n{font-family:var(--mono);font-size:12px;text-align:right;white-space:nowrap}
+table.riders th.n{text-align:right}
+table.riders .bd{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:10px;color:#fff;font:700 11px var(--body);margin-right:6px}
+table.riders small{display:block;color:var(--muted);font-size:11.5px}
+table.riders tr.grp td{font:500 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:10px}
 .lines .t{flex:1;min-width:0}
 .lines .t small{display:block;color:var(--muted);font:500 11.5px var(--mono)}
 .lines .t small.warn{color:var(--accent);font:12px var(--body);margin-top:2px}
@@ -160,6 +175,13 @@ details summary{cursor:pointer;font:800 15px var(--display)}
       <p class="note" id="costNote"></p>
     </div>
 
+    <div class="card" id="ridersCard">
+      <span class="k">Riders and capacity, a weekday</span>
+      <table class="riders" id="riders"></table>
+      <p class="addcap" id="ridersAdd" hidden></p>
+      <p class="note">Riders are boardings on a typical weekday: the TTC's counts for today's lines, the published forecasts for lines being built, and for your lines a rough range from the people within a 10-minute walk of their new stations and how much those neighbourhoods use transit. Peak per hour is riders a train can carry (about 1,100 on a subway train, 500 on an LRT) times trains an hour, each way. Spaces a day count trains at the peak gap through 6 rush hours and less often the rest of a 19-hour day, both ways; a space is used by several riders along a line.</p>
+    </div>
+
     <div class="card">
       <span class="k">Shade the map by</span>
       <div class="seg" id="lens">
@@ -215,32 +237,56 @@ function readHash() {
   if (h.get('b') === '0') S.building = false;
   if (h.get('s') === 'union') S.lens = 'union';
   for (const part of (h.get('l') || '').split('|').filter(Boolean)) {
-    const [k, ...pts] = part.split(';');
+    const [head, ...pts] = part.split(';');
+    const [k, col, num, ext] = head.split('~');
     const kind = { s: 'subway', e: 'elevated', r: 'lrt' }[k];
     const st = pts.map(p => p.split(',').map(Number)).filter(p => p.length === 2 && p.every(isFinite));
-    if (kind && st.length >= 2) S.lines.push({ kind, pts: st.map(p => ({ ll: p })) });
+    if (!kind || st.length < 2) continue;
+    const base = ext && D.lines.find(b => b.id === ext);
+    const l = { kind, pts: st.map(p => ({ ll: p })) };
+    if (base) Object.assign(l, { ext, c: base.color, n: base.short });
+    else Object.assign(l, { c: /^[0-9a-f]{6}$/i.test(col || '') ? '#' + col : null, n: +num || null });
+    S.lines.push(l);
+    ensureId(l);
   }
 }
 function writeHash() {
   const h = new URLSearchParams();
-  if (S.lines.length) h.set('l', S.lines.map(l => ({ subway: 's', elevated: 'e', lrt: 'r' }[l.kind]) + ';' + l.pts.map(p => p.ll[0].toFixed(5) + ',' + p.ll[1].toFixed(5)).join(';')).join('|'));
+  if (S.lines.length) h.set('l', S.lines.map(l => ({ subway: 's', elevated: 'e', lrt: 'r' }[l.kind]) + (l.ext ? '~~~' + l.ext : '~' + l.c.slice(1) + '~' + l.n) + ';' + l.pts.map(p => p.ll[0].toFixed(5) + ',' + p.ll[1].toFixed(5)).join(';')).join('|'));
   if (S.access === 'bus') h.set('a', 'bus');
   if (!S.building) h.set('b', '0');
   if (S.lens === 'union') h.set('s', 'union');
-  const s = h.toString().replace(/%2C/g, ',').replace(/%3B/g, ';').replace(/%7C/g, '|');
+  const s = h.toString().replace(/%2C/g, ',').replace(/%3B/g, ';').replace(/%7C/g, '|').replace(/%7E/g, '~');
   history.replaceState(null, '', s ? '#' + s : location.pathname);
+}
+
+// New lines are numbered on from the city's own (Line 7, Line 8...) and take the next colour; extensions keep their line's.
+function nextNumber() { return Math.max(6, ...S.lines.filter(l => !l.ext).map(l => l.n || 0), S.drawing && !S.drawing.ext ? S.drawing.n || 0 : 0) + 1; }
+function label(l) { return l.ext ? (D.lines.find(b => b.id === l.ext)?.name || 'Line') + ' extension' : 'Line ' + l.n; }
+function ensureId(l) {
+  if (l.ext) return;
+  if (!l.n) l.n = nextNumber();
+  if (!l.c) l.c = USER_COLOURS[(l.n - 7) % USER_COLOURS.length];
 }
 
 // ---------- the network and the model ----------
 function userLines() {
   const all = S.drawing ? [...S.lines, S.drawing] : S.lines;
   return all.filter(l => l.pts.length >= 2).map((l, i) => ({
-    id: 'u' + i, kind: l.kind, user: true, ...KINDS[l.kind],
+    id: 'u' + i, kind: l.kind, user: true, ext: l.ext, ...KINDS[l.kind],
     stations: l.pts.map(p => [p.name || '', p.ll[0], p.ll[1]]),
   }));
 }
 function network(plan) {
-  const lines = D.lines.filter(l => !l.building || (plan && S.building)).concat(plan ? userLines() : []);
+  const lines = D.lines.filter(l => !l.building || (plan && S.building)).map(l => ({ ...l }));
+  // An extension carries its line on, so riders stay on the same train past the old terminus.
+  if (plan) for (const u of userLines()) {
+    const base = u.ext && lines.find(l => l.id === u.ext);
+    if (!base) { lines.push(u); continue; }
+    const more = u.stations.slice(1), first = base.stations[0];
+    base.stations = metres([first[1], first[2]], [u.stations[0][1], u.stations[0][2]]) < 5
+      ? [...more.slice().reverse(), ...base.stations] : [...base.stations, ...more];
+  }
   const nodes = [];
   const plat = [];                                   // [node, lineIdx]
   lines.forEach((l, li) => {
@@ -434,7 +480,8 @@ function render() {
   $('cost').textContent = km ? `${bn(lo)} to ${bn(hi)}` : '–';
   const extra = Math.max(0, plan.people - today.people - bGain);
   $('costNote').textContent = km ? `${km.toFixed(1)} km of new line.` + (extra >= 500 ? ` About $${fmt(Math.round(lo * 1e9 / extra / 1000) * 1000)} to $${fmt(Math.round(hi * 1e9 / extra / 1000) * 1000)} for each resident your lines give a station (${acc}).` : '') : '';
-  $('lines').innerHTML = rows.map(x => `<li><span class="sw" style="background:${USER_COLOURS[x.i % USER_COLOURS.length]}"></span><span class="t">${KINDS[x.l.kind].label}${x.l === S.drawing ? ' (drawing)' : ''}<small>${x.len.toFixed(1)} km · ${x.fresh} new station${x.fresh === 1 ? '' : 's'} · ${bn(x.len * x.c[0])}–${bn(x.len * x.c[1])}</small>${x.l.pts.length >= 2 && !x.l.pts.some(p => p.existing) ? '<small class="warn">Not joined to another line, so it can\'t speed up trips to {{hubName}}. Start or end it on a station.</small>' : ''}</span>${x.l === S.drawing ? '' : `<button class="x" data-del="${S.lines.indexOf(x.l)}" aria-label="Remove this line">×</button>`}</span></li>`).join('');
+  $('lines').innerHTML = rows.map(x => `<li>${x.l.ext ? `<span class="sw" style="background:${x.l.c}"></span>` : `<input type="color" class="pick" value="${x.l.c}" data-col="${U.indexOf(x.l)}" aria-label="Colour of ${label(x.l)}">`}<span class="t"><b>${label(x.l)}</b> · ${KINDS[x.l.kind].label}${x.l === S.drawing ? ' (drawing)' : ''}<small>${x.len.toFixed(1)} km · ${x.fresh} new station${x.fresh === 1 ? '' : 's'} · ${bn(x.len * x.c[0])}–${bn(x.len * x.c[1])}</small>${x.l.pts.length >= 2 && !x.l.pts.some(p => p.existing) ? '<small class="warn">Not joined to another line, so it can\'t speed up trips to {{hubName}}. Start or end it on a station.</small>' : ''}</span>${x.l === S.drawing ? '' : `<button class="x" data-del="${S.lines.indexOf(x.l)}" aria-label="Remove ${label(x.l)}">×</button>`}</li>`).join('');
+  riders(U);
   $('planbtns').hidden = !S.lines.length;
 
   document.querySelectorAll('#access button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === S.access));
@@ -453,6 +500,61 @@ function key() {
     const r = ramp('union');
     $('key').innerHTML = '<div class="legend">' + BANDS.map((b, i) => `<span><i style="background:${r[i]}"></i>${b[1]}</span>`).join('') + '</div>';
   }
+}
+
+// ---------- riders and capacity ----------
+const SV = D.service, RID = D.ridership;
+const TR_CITY = (() => { let a = 0, b = 0; D.nbhd.forEach(n => { if (n.tr != null) { a += n.tr * n.pop; b += n.pop; } }); return a / b; })();
+function peak(kind, headway) { return KINDS[kind].train * 60 / (headway || KINDS[kind].headway); }   // riders an hour, each way
+function daily(kind, headway) {                                                                    // spaces a day, both ways
+  const h = headway || KINDS[kind].headway;
+  return 2 * KINDS[kind].train * (SV.peakHours * 60 / h + (SV.hours - SV.peakHours) * 60 / (h * SV.offPeak));
+}
+function estimate(stations) {                       // boardings a weekday, low and high, for new stations
+  const reach = M.accessMin * M.walkMPerMin / M.detour;
+  let pop = 0, tr = 0;
+  D.points.forEach(p => {
+    if (!stations.some(s => metres(p, s) < reach)) return;
+    const n = D.nbhd[p[2]], w = n.pop / Math.max(1, n.pts);
+    pop += w; tr += w * (n.tr ?? TR_CITY);
+  });
+  const f = pop ? tr / pop / TR_CITY : 1;
+  return RID.perResident.map(r => pop * r * f);
+}
+const k1 = n => n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e4 ? Math.round(n / 1000) + 'k' : n >= 1000 ? (n / 1000).toFixed(1) + 'k' : String(Math.round(n / 100) * 100);
+function riders(U) {
+  const badge = (txt, c) => `<span class="bd" style="background:${c}">${txt}</span>`;
+  const row = (b, name, sub, r, cap) => `<tr><td>${b}${name}${sub ? `<small>${sub}</small>` : ''}</td><td class="n">${r}</td><td class="n">${cap}</td></tr>`;
+  const exts = id => U.filter(l => l.ext === id && l.pts.length >= 2);
+  let html = '<tr><th>Line</th><th class="n">Riders a day</th><th class="n">Peak per hour</th></tr>';
+  const sect = (t) => `<tr class="grp"><td colspan="3">${t}</td></tr>`;
+  const lineRow = (l, figure, note) => {
+    const e = exts(l.id);
+    const add = e.map(x => estimate(x.pts.filter(p => !p.existing).map(p => p.ll)));
+    const extTxt = add.length ? `+ your extension: ${k1(add.reduce((a, x) => a + x[0], 0))}–${k1(add.reduce((a, x) => a + x[1], 0))}` : '';
+    return row(badge(l.badge || l.short, l.color), l.name.replace(/^Line \d+ /, ''), [note, extTxt].filter(Boolean).join(' · '), figure, k1(peak(l.kind, l.headway)));
+  };
+  html += sect('Today');
+  D.lines.filter(l => !l.building).forEach(l => {
+    const r = RID.lines[l.id] || {};
+    html += lineRow(l, r.actual ? k1(r.actual) : '–', r.actual ? 'TTC count, 2023–24' : 'Opened recently; no count published yet');
+  });
+  if (S.building) {
+    html += sect('Being built');
+    D.lines.filter(l => l.building).forEach(l => { const r = RID.lines[l.id] || {}; html += lineRow(l, r.projected ? k1(r.projected) : '–', 'Forecast'); });
+  }
+  const mine = U.filter(l => !l.ext && l.pts.length >= 2);
+  if (mine.length) {
+    html += sect('Your lines');
+    mine.forEach(l => {
+      const [lo, hi] = estimate(l.pts.filter(p => !p.existing).map(p => p.ll));
+      html += row(badge(l.n, l.c), KINDS[l.kind].label, 'Estimate', `${k1(lo)}–${k1(hi)}`, k1(peak(l.kind)));
+    });
+  }
+  $('riders').innerHTML = html;
+  const added = U.filter(l => !l.ext && l.pts.length >= 2).reduce((a, l) => a + daily(l.kind), 0);
+  $('ridersAdd').hidden = !added;
+  $('ridersAdd').innerHTML = added ? `<b>${k1(added)}</b> spaces a day added by your lines, both directions (extensions run as part of their line).` : '';
 }
 
 // ---------- the map ----------
@@ -565,7 +667,7 @@ function paint() {
   const U = S.lines.slice();
   if (S.drawing) U.splice(S.at ?? U.length, 0, S.drawing);
   U.forEach((l, i) => {
-    const c = USER_COLOURS[i % USER_COLOURS.length];
+    const c = l.c;
     if (l.pts.length >= 2) L.push({ type: 'Feature', geometry: { type: 'LineString', coordinates: curve(l.pts.map(p => p.ll)) }, properties: { c, dash: false } });
     l.pts.forEach(p => {
       P.push({ type: 'Feature', geometry: { type: 'Point', coordinates: p.ll }, properties: { c, u: true, name: p.name || '' } });
@@ -609,12 +711,14 @@ function nbName(ll) {
       else p.name = 'New station near ' + nbName(p.ll);
     });
     S.lines.push(l);
+    ensureId(l);
   }
 }
 
 function startDraw(line) {
   if (pop) pop.remove();
   S.drawing = line || { kind: $('kind').value, pts: [] };
+  ensureId(S.drawing);
   if (line) $('kind').value = line.kind;
   $('drawbar').hidden = false; $('draw').disabled = true;
   map.getCanvasContainer().classList.add('drawing');
@@ -651,10 +755,15 @@ map.on('click', e => {
   if (st) {
     const ll = st.geometry.coordinates;
     const mine = S.lines.findIndex(l => metres(l.pts[0].ll, ll) < 1 || metres(l.pts[l.pts.length - 1].ll, ll) < 1);
+    // The end of a line that is open today (or being built, when those are on): extend that line.
+    const base = D.lines.find(b => (!b.building || S.building) && [b.stations[0], b.stations[b.stations.length - 1]].some(t => metres([t[1], t[2]], ll) < 1));
     if (mine >= 0) {
       const l = S.lines.splice(mine, 1)[0];
-      if (metres(l.pts[0].ll, ll) < 1) l.pts.reverse();
+      if (!l.ext && metres(l.pts[0].ll, ll) < 1) l.pts.reverse();   // an extension always grows from its far end
       startDraw(l); S.at = mine;
+    } else if (base) {
+      startDraw({ kind: base.kind, ext: base.id, c: base.color, n: base.short, pts: [{ ll, name: st.properties.name, existing: true }] });
+      drawMsg(); paint();
     } else {
       startDraw();
       S.drawing.pts.push({ ll, name: st.properties.name, existing: true });
@@ -687,6 +796,11 @@ $('draw').onclick = () => startDraw();
 $('undo').onclick = () => { S.drawing.pts.pop(); drawMsg(); recompute(); };
 $('finish').onclick = endDraw;
 $('kind').onchange = () => { if (S.drawing) { S.drawing.kind = $('kind').value; recompute(); } };
+$('lines').addEventListener('input', e => {
+  const i = e.target.dataset.col; if (i == null) return;
+  const U = S.lines.slice(); if (S.drawing) U.splice(S.at ?? U.length, 0, S.drawing);
+  U[+i].c = e.target.value; paint(); riders(U); writeHash();
+});
 $('lines').addEventListener('click', e => { const i = e.target.dataset.del; if (i != null) { S.lines.splice(+i, 1); recompute(); } });
 $('clear').onclick = () => { S.lines = []; recompute(); };
 $('share').onclick = async () => { try { await navigator.clipboard.writeText(location.href); $('share').textContent = 'Link copied'; setTimeout(() => $('share').textContent = 'Copy link to this plan', 1800); } catch (e) {} };

@@ -51,7 +51,7 @@ nbhd, polys = [], []
 for f in nb_fc:
     code = str(f['properties']['code'])
     p = prof.get(code, {})
-    nbhd.append({'code': code, 'name': f['properties']['name'], 'pop': p.get('pop', 0)})
+    nbhd.append({'code': code, 'name': f['properties']['name'], 'pop': p.get('pop', 0), 'tr': p.get('transitPct')})
     polys.append(shape(f['geometry']))
 
 # Origin points from the r5py run, placed in their neighbourhood.
@@ -170,9 +170,10 @@ for p in pts:
     p.append([[ri, si, round(d * M['detour'] / M['walkMPerMin'], 1)] for ri, (si, d) in sorted(best.items())])
 
 DATA = {
-    'hub': cfg['hub'], 'model': M, 'kinds': cfg['kinds'], 'costs': cfg['costs'],
+    'hub': cfg['hub'], 'model': M, 'kinds': cfg['kinds'], 'costs': cfg['costs'], 'service': cfg['service'],
+    'ridership': {k: v for k, v in cfg['ridership'].items() if k not in ('_about', 'sources')},
     'timesAsOf': times.get('departure', '')[:10],
-    'nbhd': [{'name': n['name'], 'pop': n['pop'], 'pts': per[i]} for i, n in enumerate(nbhd)],
+    'nbhd': [{'name': n['name'], 'pop': n['pop'], 'pts': per[i], 'tr': n['tr']} for i, n in enumerate(nbhd)],
     'points': [[r5(p[0]), r5(p[1]), p[2], p[3], p[4]] for p in pts],
     'lines': lines, 'routes': routes,
 }
@@ -181,7 +182,7 @@ with open(os.path.join(OUT, 'data.json'), 'w', encoding='utf-8') as f:
     json.dump(DATA, f, separators=(',', ':'), ensure_ascii=False)
 
 page = cfg['page']
-cost_src = ''.join(f'<li><a href="{u}">{t}</a></li>' for t, u in cfg['costs']['sources'])
+cost_src = ''.join(f'<li><a href="{u}">{t}</a></li>' for t, u in cfg['costs']['sources'] + cfg['ridership']['sources'])
 rep = {
     'title': page['title'], 'city': page['city'], 'short': page['short'], 'description': page['description'],
     'robots': '<meta name="robots" content="noindex">' if cfg.get('unlisted') else '',
