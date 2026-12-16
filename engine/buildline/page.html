@@ -38,6 +38,8 @@ button,select{font:inherit;color:inherit}
 .top a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:7px}
 .top b{font-weight:800;color:var(--accent)}
 .top .sep{width:1.5px;height:14px;background:var(--rule)}
+.top .theme{margin-left:auto;display:flex;align-items:center;gap:6px;border:1px solid var(--rule);background:var(--card);border-radius:999px;min-height:32px;padding:0 12px;cursor:pointer;font:500 12.5px var(--body);color:var(--muted)}
+.top .theme svg{width:14px;height:14px}
 .top .city{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 h1{margin:0 0 6px;font:800 34px/1.02 var(--display);letter-spacing:-.02em}
 h2{margin:0 0 8px;font:800 17px/1.2 var(--display);letter-spacing:-.005em}
@@ -109,7 +111,7 @@ details summary{cursor:pointer;font:800 15px var(--display)}
 <body>
 <div class="app">
   <aside class="panel" aria-label="Controls and results">
-    <div class="top"><a href="/"><svg width="16" height="20" viewBox="18 6 84 108" aria-hidden="true"><path d="M60 112 C60 112 22 74 22 48 A38 38 0 0 1 98 48 C98 74 60 112 60 112 Z" fill="#C8102E"/><polygon points="60,52 84,63 60,74 36,63" fill="#fff" fill-opacity=".42"/><polygon points="60,39 84,50 60,61 36,50" fill="#fff" fill-opacity=".72"/><polygon points="60,20 90,34 60,48 30,34" fill="#fff"/></svg><span>Layers<b>.City</b></span></a><span class="sep"></span><a class="city" href="../">{{city}}</a></div>
+    <div class="top"><a href="/"><svg width="16" height="20" viewBox="18 6 84 108" aria-hidden="true"><path d="M60 112 C60 112 22 74 22 48 A38 38 0 0 1 98 48 C98 74 60 112 60 112 Z" fill="#C8102E"/><polygon points="60,52 84,63 60,74 36,63" fill="#fff" fill-opacity=".42"/><polygon points="60,39 84,50 60,61 36,50" fill="#fff" fill-opacity=".72"/><polygon points="60,20 90,34 60,48 30,34" fill="#fff"/></svg><span>Layers<b>.City</b></span></a><span class="sep"></span><a class="city" href="../">{{city}}</a><button class="theme" id="theme" type="button" aria-label="Theme"></button></div>
     <h1>{{title}}</h1>
     <p class="lede">Draw a new subway or LRT line, or extend one, and see who gains a station nearby, how trips to {{hubName}} change, and a rough cost.</p>
 
@@ -119,7 +121,7 @@ details summary{cursor:pointer;font:800 15px var(--display)}
         <select id="kind" aria-label="Type of line"></select>
         <button class="btn primary" id="draw">Draw a line</button>
       </div>
-      <p class="note" id="drawhint">Tap the map to place stations. Start on an existing station to extend its line, or end on one to connect.</p>
+      <p class="note" id="drawhint">To extend a line, tap its last station on the map, then tap where the next stations go. To start a new line anywhere, use Draw a line. Ending on a station joins the network.</p>
       <ul class="lines" id="lines"></ul>
       <div class="row" id="planbtns" hidden><button class="btn" id="share">Copy link to this plan</button><button class="btn" id="clear">Clear all</button></div>
     </div>
@@ -417,11 +419,11 @@ function render() {
   $('gains').innerHTML = g.map(x => `<li><button data-i="${x.i}">${x.name}</button> <span class="m">${x.save >= 1 ? '−' + Math.round(x.save) + ' min' : ''}${x.save >= 1 && x.people >= 100 ? ' · ' : ''}${x.people >= 100 ? '+' + fmt(Math.round(x.people / 100) * 100) + ' with access' : ''}</span></li>`).join('');
 
   // Cost of the drawn lines.
-  const U = S.drawing ? [...S.lines, S.drawing] : S.lines;
+  const U = S.lines.slice();
+  if (S.drawing) U.splice(S.at ?? U.length, 0, S.drawing);
   let lo = 0, hi = 0, km = 0;
   const rows = U.map((l, i) => {
-    let len = 0;
-    for (let j = 1; j < l.pts.length; j++) len += metres(l.pts[j - 1].ll, l.pts[j].ll) / 1000;
+    const len = pathKm(curve(l.pts.map(p => p.ll)));
     const c = KINDS[l.kind].cost;
     lo += len * c[0]; hi += len * c[1]; km += len;
     const fresh = l.pts.filter(p => !p.existing).length;
@@ -432,7 +434,7 @@ function render() {
   $('cost').textContent = km ? `${bn(lo)} to ${bn(hi)}` : '–';
   const extra = Math.max(0, plan.people - today.people - bGain);
   $('costNote').textContent = km ? `${km.toFixed(1)} km of new line.` + (extra >= 500 ? ` About $${fmt(Math.round(lo * 1e9 / extra / 1000) * 1000)} to $${fmt(Math.round(hi * 1e9 / extra / 1000) * 1000)} for each resident your lines give a station (${acc}).` : '') : '';
-  $('lines').innerHTML = rows.map(x => `<li><span class="sw" style="background:${USER_COLOURS[x.i % USER_COLOURS.length]}"></span><span class="t">${KINDS[x.l.kind].label}${x.l === S.drawing ? ' (drawing)' : ''}<small>${x.len.toFixed(1)} km · ${x.fresh} new station${x.fresh === 1 ? '' : 's'} · ${bn(x.len * x.c[0])}–${bn(x.len * x.c[1])}</small>${x.l.pts.length >= 2 && !x.l.pts.some(p => p.existing) ? '<small class="warn">Not joined to another line, so it can\'t speed up trips to {{hubName}}. Start or end it on a station.</small>' : ''}</span>${x.l === S.drawing ? '' : `<button class="x" data-del="${x.i}" aria-label="Remove this line">×</button>`}</span></li>`).join('');
+  $('lines').innerHTML = rows.map(x => `<li><span class="sw" style="background:${USER_COLOURS[x.i % USER_COLOURS.length]}"></span><span class="t">${KINDS[x.l.kind].label}${x.l === S.drawing ? ' (drawing)' : ''}<small>${x.len.toFixed(1)} km · ${x.fresh} new station${x.fresh === 1 ? '' : 's'} · ${bn(x.len * x.c[0])}–${bn(x.len * x.c[1])}</small>${x.l.pts.length >= 2 && !x.l.pts.some(p => p.existing) ? '<small class="warn">Not joined to another line, so it can\'t speed up trips to {{hubName}}. Start or end it on a station.</small>' : ''}</span>${x.l === S.drawing ? '' : `<button class="x" data-del="${S.lines.indexOf(x.l)}" aria-label="Remove this line">×</button>`}</span></li>`).join('');
   $('planbtns').hidden = !S.lines.length;
 
   document.querySelectorAll('#access button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === S.access));
@@ -464,28 +466,85 @@ map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom
 const gj = f => fetch('../data/' + f).then(r => r.json());
 const fc = features => ({ type: 'FeatureCollection', features });
 await new Promise(r => map.on('load', r));
-const [base, nbh, streets] = await Promise.all([gj('base.geojson'), gj('neighbourhoods.geojson'), gj('streets.geojson')]);
+const [base, nbh, streets, highways] = await Promise.all([gj('base.geojson'), gj('neighbourhoods.geojson'), gj('streets.geojson'), gj('highways.geojson')]);
+const W = (z0, w0, z1, w1) => ['interpolate', ['linear'], ['zoom'], z0, w0, z1, w1];
 map.addSource('base', { type: 'geojson', data: base });
-map.addLayer({ id: 'land-out', type: 'fill', source: 'base', filter: ['==', ['get', 'kind'], 'neighbour'], paint: { 'fill-color': css('--outside') } });
-map.addLayer({ id: 'land', type: 'fill', source: 'base', filter: ['==', ['get', 'kind'], 'city'], paint: { 'fill-color': css('--land') } });
+map.addLayer({ id: 'land-out', type: 'fill', source: 'base', filter: ['==', ['get', 'kind'], 'neighbour'] });
+map.addLayer({ id: 'land', type: 'fill', source: 'base', filter: ['==', ['get', 'kind'], 'city'] });
 nbh.features.forEach((f, i) => f.id = i);
 map.addSource('nb', { type: 'geojson', data: nbh });
-map.addLayer({ id: 'nb', type: 'fill', source: 'nb', paint: { 'fill-color': ['coalesce', ['feature-state', 'c'], css('--land')], 'fill-opacity': .9 } });
-map.addLayer({ id: 'nb-edge', type: 'line', source: 'nb', paint: { 'line-color': css('--edge'), 'line-width': ['interpolate', ['linear'], ['zoom'], 10, .4, 14, 1.2] } });
-map.addLayer({ id: 'nb-hi', type: 'line', source: 'nb', paint: { 'line-color': css('--ink'), 'line-width': 2.5, 'line-opacity': ['case', ['boolean', ['feature-state', 'hi'], false], 1, 0] } });
+map.addLayer({ id: 'nb', type: 'fill', source: 'nb', paint: { 'fill-opacity': .9 } });
+map.addLayer({ id: 'nb-edge', type: 'line', source: 'nb', paint: { 'line-width': W(10, .4, 14, 1.2) } });
+map.addLayer({ id: 'nb-hi', type: 'line', source: 'nb', paint: { 'line-width': 2.5, 'line-opacity': ['case', ['boolean', ['feature-state', 'hi'], false], 1, 0] } });
+// Roads for a sense of direction: arterials, then the highways over them.
 map.addSource('streets', { type: 'geojson', data: streets });
-map.addLayer({ id: 'streets', type: 'line', source: 'streets', minzoom: 11, filter: ['==', ['get', 'cls'], 'major'], paint: { 'line-color': dark() ? '#4A4F57' : '#FFFFFF', 'line-opacity': .7, 'line-width': ['interpolate', ['linear'], ['zoom'], 11, .6, 15, 2.5] } });
+map.addLayer({ id: 'streets', type: 'line', source: 'streets', filter: ['==', ['get', 'cls'], 'major'], layout: { 'line-join': 'round' }, paint: { 'line-width': W(9, .5, 15, 2.6) } });
+map.addSource('hwy', { type: 'geojson', data: highways });
+map.addLayer({ id: 'hwy-case', type: 'line', source: 'hwy', layout: { 'line-join': 'round' }, paint: { 'line-width': W(9, 2.2, 15, 7) } });
+map.addLayer({ id: 'hwy', type: 'line', source: 'hwy', layout: { 'line-join': 'round' }, paint: { 'line-width': W(9, 1.2, 15, 4.5) } });
 map.addSource('walk', { type: 'geojson', data: fc([]) });
 map.addLayer({ id: 'walk', type: 'line', source: 'walk', paint: { 'line-color': ['get', 'c'], 'line-width': 1.2, 'line-dasharray': [2, 2], 'line-opacity': .8 } });
 map.addSource('lines', { type: 'geojson', data: fc([]) });
-map.addLayer({ id: 'lines-case', type: 'line', source: 'lines', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': css('--card'), 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 4.5, 14, 9], 'line-opacity': ['case', ['get', 'dash'], 0, 1] } });
-map.addLayer({ id: 'lines', type: 'line', source: 'lines', filter: ['!', ['get', 'dash']], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['get', 'c'], 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 2.5, 14, 6] } });
-map.addLayer({ id: 'lines-dash', type: 'line', source: 'lines', filter: ['get', 'dash'], paint: { 'line-color': ['get', 'c'], 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 2, 14, 4.5], 'line-dasharray': [1.5, 1] } });
+map.addLayer({ id: 'lines-case', type: 'line', source: 'lines', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-width': W(10, 4.5, 14, 9), 'line-opacity': ['case', ['get', 'dash'], 0, 1] } });
+map.addLayer({ id: 'lines', type: 'line', source: 'lines', filter: ['!', ['get', 'dash']], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['get', 'c'], 'line-width': W(10, 2.5, 14, 6) } });
+map.addLayer({ id: 'lines-dash', type: 'line', source: 'lines', filter: ['get', 'dash'], paint: { 'line-color': ['get', 'c'], 'line-width': W(10, 2, 14, 4.5), 'line-dasharray': [1.5, 1] } });
+// Neighbourhood names with their population, placed at each one's label point; MapLibre drops the ones that collide.
+map.addSource('nbl', { type: 'geojson', data: fc(nbh.features.map((f, i) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: f.properties.lp }, properties: { name: f.properties.name, pop: '(' + fmt(D.nbhd[i].pop) + ')' } }))) });
+map.addLayer({ id: 'nb-names', type: 'symbol', source: 'nbl', minzoom: 10, layout: {
+  'text-field': ['format', ['get', 'name'], {}, '\n', {}, ['get', 'pop'], { 'font-scale': .85, 'text-font': ['literal', ['Inter Regular']] }],
+  'text-font': ['Inter SemiBold'], 'text-size': W(10, 10, 14, 13.5), 'text-max-width': 8, 'text-line-height': 1.15, 'text-padding': 3 } });
+map.addLayer({ id: 'street-names', type: 'symbol', source: 'streets', minzoom: 12.5, filter: ['==', ['get', 'cls'], 'major'], layout: { 'symbol-placement': 'line', 'text-field': ['get', 'name'], 'text-font': ['Inter Regular'], 'text-size': 10.5, 'symbol-spacing': 400 } });
+map.addLayer({ id: 'hwy-names', type: 'symbol', source: 'hwy', minzoom: 9, layout: { 'symbol-placement': 'line', 'text-field': ['coalesce', ['get', 'route'], ['get', 'name']], 'text-font': ['Inter Bold'], 'text-size': W(9, 9.5, 14, 12), 'symbol-spacing': 300 } });
 map.addSource('stations', { type: 'geojson', data: fc([]) });
 map.addLayer({ id: 'stations', type: 'circle', source: 'stations', paint: {
   'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, ['case', ['get', 'u'], 3.5, 1.4], 11, ['case', ['get', 'u'], 5, 2.6], 14, ['case', ['get', 'u'], 8, 5]],
-  'circle-color': css('--card'), 'circle-stroke-color': ['get', 'c'], 'circle-stroke-width': ['case', ['get', 'u'], 3, 1.5] } });
-map.addLayer({ id: 'station-names', type: 'symbol', source: 'stations', minzoom: 13, layout: { 'text-field': ['get', 'name'], 'text-size': 11.5, 'text-offset': [0, 1.1], 'text-anchor': 'top', 'text-font': ['Inter Medium'] }, paint: { 'text-color': css('--ink'), 'text-halo-color': css('--card'), 'text-halo-width': 1.5 } });
+  'circle-stroke-color': ['get', 'c'], 'circle-stroke-width': ['case', ['get', 'u'], 3, 1.5] } });
+map.addLayer({ id: 'station-names', type: 'symbol', source: 'stations', minzoom: 13, layout: { 'text-field': ['get', 'name'], 'text-size': 11.5, 'text-offset': [0, 1.1], 'text-anchor': 'top', 'text-font': ['Inter Medium'] } });
+
+// Colours come from the page's theme, so the map follows the Light / Dark switch.
+function colours() {
+  const dk = dark(), P = (id, k, v) => map.setPaintProperty(id, k, v);
+  P('bg', 'background-color', css('--water'));
+  P('land-out', 'fill-color', css('--outside'));
+  P('land', 'fill-color', css('--land'));
+  P('nb', 'fill-color', ['coalesce', ['feature-state', 'c'], css('--land')]);
+  P('nb-edge', 'line-color', css('--edge'));
+  P('nb-hi', 'line-color', css('--ink'));
+  P('streets', 'line-color', dk ? '#5A5F68' : '#FFFFFF');
+  P('streets', 'line-opacity', dk ? .8 : .95);
+  P('hwy-case', 'line-color', dk ? '#15171B' : '#FFFFFF');
+  P('hwy', 'line-color', dk ? '#8C8F96' : '#9C8A85');
+  for (const id of ['nb-names', 'street-names', 'hwy-names', 'station-names']) {
+    P(id, 'text-color', id === 'nb-names' ? (dk ? '#C3C6CC' : '#4A403E') : css('--ink'));
+    P(id, 'text-halo-color', id === 'station-names' ? css('--card') : css('--land'));
+    P(id, 'text-halo-width', 1.4);
+  }
+  P('lines-case', 'line-color', css('--card'));
+  P('stations', 'circle-color', css('--card'));
+}
+colours();
+
+// A drawn line runs through its stations on a gentle curve (a centripetal Catmull-Rom spline) rather than in kinks.
+function curve(pts) {
+  if (pts.length < 3) return pts.slice();
+  const k = Math.cos(pts[0][1] * Math.PI / 180), P = pts.map(p => [p[0] * k, p[1]]);
+  const out = [pts[0]];
+  for (let i = 0; i < P.length - 1; i++) {
+    const p0 = P[Math.max(0, i - 1)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(P.length - 1, i + 2)];
+    const tj = (a, b) => Math.pow(Math.hypot(b[0] - a[0], b[1] - a[1]), .5) || 1e-9;
+    const t1 = tj(p0, p1), t2 = t1 + tj(p1, p2), t3 = t2 + tj(p2, p3);
+    for (let s = 1; s <= 12; s++) {
+      const t = t1 + (t2 - t1) * s / 12;
+      const L = (a, b, ta, tb) => [0, 1].map(j => (tb - t) / (tb - ta) * a[j] + (t - ta) / (tb - ta) * b[j]);
+      const A1 = L(p0, p1, 0, t1), A2 = L(p1, p2, t1, t2), A3 = L(p2, p3, t2, t3);
+      const B1 = L(A1, A2, 0, t2), B2 = L(A2, A3, t1, t3);
+      const C = L(B1, B2, t1, t2);
+      out.push(s === 12 ? pts[i + 1] : [C[0] / k, C[1]]);
+    }
+  }
+  return out;
+}
+const pathKm = c => { let d = 0; for (let j = 1; j < c.length; j++) d += metres(c[j - 1], c[j]); return d / 1000; };
 
 function circle(ll, m) {
   const k = Math.cos(ll[1] * Math.PI / 180), pts = [];
@@ -503,10 +562,11 @@ function paint() {
     l.coords.forEach(c => L.push({ type: 'Feature', geometry: { type: 'LineString', coordinates: c }, properties: { c: l.color, dash } }));
     l.stations.forEach(s => P.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [s[1], s[2]] }, properties: { c: dash ? l.color : css('--ink'), u: false, name: s[0] } }));
   });
-  const U = S.drawing ? [...S.lines, S.drawing] : S.lines;
+  const U = S.lines.slice();
+  if (S.drawing) U.splice(S.at ?? U.length, 0, S.drawing);
   U.forEach((l, i) => {
     const c = USER_COLOURS[i % USER_COLOURS.length];
-    if (l.pts.length >= 2) L.push({ type: 'Feature', geometry: { type: 'LineString', coordinates: l.pts.map(p => p.ll) }, properties: { c, dash: false } });
+    if (l.pts.length >= 2) L.push({ type: 'Feature', geometry: { type: 'LineString', coordinates: curve(l.pts.map(p => p.ll)) }, properties: { c, dash: false } });
     l.pts.forEach(p => {
       P.push({ type: 'Feature', geometry: { type: 'Point', coordinates: p.ll }, properties: { c, u: true, name: p.name || '' } });
       if (!p.existing) { const w = circle(p.ll, M.accessMin * M.walkMPerMin / M.detour); w.properties.c = c; W.push(w); }
@@ -552,8 +612,10 @@ function nbName(ll) {
   }
 }
 
-function startDraw() {
-  S.drawing = { kind: $('kind').value, pts: [] };
+function startDraw(line) {
+  if (pop) pop.remove();
+  S.drawing = line || { kind: $('kind').value, pts: [] };
+  if (line) $('kind').value = line.kind;
   $('drawbar').hidden = false; $('draw').disabled = true;
   map.getCanvasContainer().classList.add('drawing');
   drawMsg();
@@ -561,12 +623,12 @@ function startDraw() {
 }
 function drawMsg() {
   const n = S.drawing.pts.length;
-  $('drawmsg').textContent = n === 0 ? 'Tap to place the first station' : n === 1 ? 'Tap to place the next station' : `${n} stations · tap to add more`;
+  $('drawmsg').textContent = n === 0 ? 'Tap to place the first station' : n === 1 ? `From ${S.drawing.pts[0].name}: tap to place the next station` : `${n} stations · tap to add more`;
   $('undo').disabled = !n; $('finish').textContent = n >= 2 ? 'Done' : 'Cancel';
 }
 function endDraw() {
-  if (S.drawing && S.drawing.pts.length >= 2) S.lines.push(S.drawing);
-  S.drawing = null;
+  if (S.drawing && S.drawing.pts.length >= 2) S.lines.splice(S.at ?? S.lines.length, 0, S.drawing);
+  S.drawing = null; S.at = null;
   $('drawbar').hidden = true; $('draw').disabled = false;
   map.getCanvasContainer().classList.remove('drawing');
   recompute();
@@ -581,6 +643,23 @@ map.on('click', e => {
     pts.push(s ? { ll: s[1], name: s[0], existing: true } : { ll, name: 'New station near ' + nbName(ll) });
     drawMsg();
     if (pts.length >= 2) recompute(); else paint();
+    return;
+  }
+  // Tapping a station starts a line from it: from the end of one of your lines, it carries that line on.
+  const box = [[e.point.x - 10, e.point.y - 10], [e.point.x + 10, e.point.y + 10]];
+  const st = map.queryRenderedFeatures(box, { layers: ['stations'] })[0];
+  if (st) {
+    const ll = st.geometry.coordinates;
+    const mine = S.lines.findIndex(l => metres(l.pts[0].ll, ll) < 1 || metres(l.pts[l.pts.length - 1].ll, ll) < 1);
+    if (mine >= 0) {
+      const l = S.lines.splice(mine, 1)[0];
+      if (metres(l.pts[0].ll, ll) < 1) l.pts.reverse();
+      startDraw(l); S.at = mine;
+    } else {
+      startDraw();
+      S.drawing.pts.push({ ll, name: st.properties.name, existing: true });
+      drawMsg(); paint();
+    }
     return;
   }
   const f = map.queryRenderedFeatures(e.point, { layers: ['nb'] })[0];
@@ -604,7 +683,7 @@ $('gains').addEventListener('click', e => {
   hi = +i; map.setFeatureState({ source: 'nb', id: hi }, { hi: true });
   popup(hi, b.getCenter());
 });
-$('draw').onclick = startDraw;
+$('draw').onclick = () => startDraw();
 $('undo').onclick = () => { S.drawing.pts.pop(); drawMsg(); recompute(); };
 $('finish').onclick = endDraw;
 $('kind').onchange = () => { if (S.drawing) { S.drawing.kind = $('kind').value; recompute(); } };
@@ -617,6 +696,27 @@ document.querySelectorAll('.seg').forEach(seg => seg.addEventListener('click', e
   if (seg.id === 'access') S.access = v; else if (seg.id === 'lens') S.lens = v; else S.when = v;
   if (seg.id === 'access') recompute(); else render();
 }));
+// Theme: Auto (the device's setting), Light or Dark, kept in the same place as the map's own switch.
+const ICON = {
+  auto: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>',
+  light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+  dark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',
+};
+function themeNow() { try { return localStorage.getItem('theme') || 'auto'; } catch (e) { return 'auto'; } }
+function showTheme() {
+  const t = themeNow();
+  $('theme').innerHTML = ICON[t] + { auto: 'Auto', light: 'Light', dark: 'Dark' }[t];
+  $('theme').setAttribute('aria-label', 'Theme: ' + t + '. Change');
+}
+$('theme').onclick = () => {
+  const next = { auto: 'light', light: 'dark', dark: 'auto' }[themeNow()];
+  try { next === 'auto' ? localStorage.removeItem('theme') : localStorage.setItem('theme', next); } catch (e) {}
+  if (next === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = next;
+  showTheme(); colours(); render();
+};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { colours(); render(); });
+showTheme();
+
 addEventListener('keydown', e => { if (!S.drawing) return; if (e.key === 'Escape' || e.key === 'Enter') endDraw(); if (e.key === 'Backspace' || (e.key === 'z' && (e.metaKey || e.ctrlKey))) { e.preventDefault(); $('undo').click(); } });
 recompute();
 })();
