@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{{description}}">
+{{robots}}
+<link rel="canonical" href="{{canonical}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{canonical}}">
+<title>{{short}} · {{city}} · Layers.City</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+{{themeScript}}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css">
+<style>
+@font-face{font-family:'Archivo';font-weight:800;font-display:swap;src:url(/fonts/archivo-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-weight:500;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;font-display:swap;src:url(/fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --bg:#F7F4F3; --card:#FFFFFF; --ink:#1A1414; --muted:#5E5452; --rule:#E4DCDA; --accent:#C8102E;
+  --display:'Archivo',system-ui,sans-serif; --body:'IBM Plex Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --water:#E3EBEF; --land:#FBFAF9; --edge:#CFC4C1; --outside:#EFEBE9; --street:#DDD5D2; --soft:rgba(200,16,46,.08);
+  --panel-w:400px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:14.5px;line-height:1.45}
+a{color:var(--accent)}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.app{display:grid;grid-template-columns:var(--panel-w) 1fr;height:100vh;height:100dvh}
+.panel{overflow-y:auto;border-right:1px solid var(--rule);background:var(--bg);padding:18px 20px 40px}
+#map{position:relative;min-height:0}
+.top{display:flex;align-items:center;gap:8px;font:800 15px var(--display);letter-spacing:-.01em;margin-bottom:12px}
+.top a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:7px}
+.top b{font-weight:800;color:var(--accent)}
+.top .sep{width:1.5px;height:14px;background:var(--rule)}
+.top .city{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+h1{margin:0 0 6px;font:800 34px/1.02 var(--display);letter-spacing:-.02em}
+h2{margin:0 0 8px;font:800 17px/1.2 var(--display);letter-spacing:-.005em}
+.lede{color:var(--muted);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px 16px;margin-top:12px}
+.k{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+.seg{display:flex;border:1px solid var(--rule);border-radius:999px;padding:3px;gap:3px;background:var(--bg)}
+.seg button{flex:1;border:0;background:none;border-radius:999px;padding:7px 8px;cursor:pointer;font-size:13.5px;font-weight:500;color:var(--muted);min-height:36px}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row + .row,.seg + .row,.row + .seg,.k + .seg + .k{margin-top:10px}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+label.chk{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;cursor:pointer;margin-top:10px}
+label.chk input{accent-color:var(--accent);width:16px;height:16px;margin-top:2px}
+.btn{border:1px solid var(--rule);background:var(--card);border-radius:999px;padding:0 14px;min-height:38px;cursor:pointer;font-weight:500;font-size:13.5px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+select{border:1px solid var(--rule);background:var(--card);border-radius:999px;padding:0 12px;min-height:38px;font-size:13.5px}
+.big{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.big b{font:800 28px/1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.big .d{font:500 13px var(--mono);color:var(--muted)}
+.big .up{color:#1F7A5C}
+.cmp{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;font-size:13.5px;margin-top:8px}
+.cmp .lbl{color:var(--muted);font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.bar{display:flex;height:22px;border-radius:6px;overflow:hidden;background:var(--bg)}
+.bar span{display:flex;align-items:center;justify-content:center;font:500 11px var(--mono);color:#fff;min-width:0;overflow:hidden;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.ramp{height:10px;border-radius:5px;margin-top:6px}
+.ends{display:flex;justify-content:space-between;font:500 11px var(--mono);color:var(--muted);margin-top:3px}
+ol.gain{margin:6px 0 0;padding-left:20px;font-size:13.5px}
+ol.gain li{margin:2px 0}
+ol.gain button{border:0;background:none;padding:0;color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+ol.gain .m{font:500 12px var(--mono);color:var(--muted)}
+.lines{list-style:none;margin:8px 0 0;padding:0}
+.lines li{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--rule);font-size:13.5px}
+.lines li:first-child{border-top:0}
+.lines .sw{width:14px;height:14px;border-radius:50%;flex:none}
+.lines .t{flex:1;min-width:0}
+.lines .t small{display:block;color:var(--muted);font:500 11.5px var(--mono)}
+.lines .t small.warn{color:var(--accent);font:12px var(--body);margin-top:2px}
+.lines .x{border:0;background:none;cursor:pointer;color:var(--muted);font-size:18px;width:32px;height:32px;border-radius:50%}
+.lines .x:hover{background:var(--bg);color:var(--ink)}
+.drawbar{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:2;background:var(--card);border:1px solid var(--rule);border-radius:999px;box-shadow:0 4px 18px rgba(0,0,0,.14);padding:6px 6px 6px 16px;display:flex;gap:8px;align-items:center;font-size:13.5px;max-width:calc(100% - 24px)}
+.drawbar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.maplibregl-canvas-container.drawing canvas{cursor:crosshair}
+.maplibregl-popup-content{background:var(--card);color:var(--ink);border-radius:10px;padding:10px 12px;font:14px/1.4 var(--body);box-shadow:0 4px 18px rgba(0,0,0,.16)}
+.maplibregl-popup-tip{border-top-color:var(--card)!important;border-bottom-color:var(--card)!important}
+.maplibregl-popup-content b{font-family:var(--display);font-weight:800}
+.maplibregl-popup-content table{border-collapse:collapse;margin-top:4px;font-size:13px}
+.maplibregl-popup-content td{padding:1px 8px 1px 0}
+.maplibregl-popup-content td+td{font-family:var(--mono);font-size:12px}
+.maplibregl-ctrl-attrib{background:color-mix(in srgb,var(--card) 88%,transparent)!important;color:var(--muted)}
+.maplibregl-ctrl-attrib a{color:var(--muted)}
+.maplibregl-popup-close-button{color:var(--muted);font-size:18px;padding:0 6px}
+.method p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.method ul{font-size:12.5px;color:var(--muted);margin:6px 0;padding-left:18px}
+details summary{cursor:pointer;font:800 15px var(--display)}
+@media (max-width:760px){
+  .app{display:flex;flex-direction:column;height:auto}
+  #map{height:62vh;height:62svh;order:1;position:sticky;top:0;z-index:1}
+  .panel{order:2;border-right:0;border-top:1px solid var(--rule);overflow:visible;padding:16px 16px 40px}
+  .intro{order:0}
+  h1{font-size:28px}
+}
+{{themeCss}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="panel" aria-label="Controls and results">
+    <div class="top"><a href="/"><svg width="16" height="20" viewBox="18 6 84 108" aria-hidden="true"><path d="M60 112 C60 112 22 74 22 48 A38 38 0 0 1 98 48 C98 74 60 112 60 112 Z" fill="#C8102E"/><polygon points="60,52 84,63 60,74 36,63" fill="#fff" fill-opacity=".42"/><polygon points="60,39 84,50 60,61 36,50" fill="#fff" fill-opacity=".72"/><polygon points="60,20 90,34 60,48 30,34" fill="#fff"/></svg><span>Layers<b>.City</b></span></a><span class="sep"></span><a class="city" href="../">{{city}}</a></div>
+    <h1>{{title}}</h1>
+    <p class="lede">Draw a new subway or LRT line, or extend one, and see who gains a station nearby, how trips to {{hubName}} change, and a rough cost.</p>
+
+    <div class="card">
+      <h2>Your lines</h2>
+      <div class="row">
+        <select id="kind" aria-label="Type of line"></select>
+        <button class="btn primary" id="draw">Draw a line</button>
+      </div>
+      <p class="note" id="drawhint">Tap the map to place stations. Start on an existing station to extend its line, or end on one to connect.</p>
+      <ul class="lines" id="lines"></ul>
+      <div class="row" id="planbtns" hidden><button class="btn" id="share">Copy link to this plan</button><button class="btn" id="clear">Clear all</button></div>
+    </div>
+
+    <div class="card">
+      <span class="k">Counts as access to a station</span>
+      <div class="seg" id="access">
+        <button data-v="walk" aria-pressed="true">Walk only</button>
+        <button data-v="bus" aria-pressed="false">Walk or bus</button>
+      </div>
+      <p class="note" id="accessnote"></p>
+      <label class="chk"><input type="checkbox" id="building" checked> <span>Include the lines being built (Ontario Line, Line 2 East and Eglinton West extensions) in your plan</span></label>
+    </div>
+
+    <div class="card">
+      <span class="k">Residents with access to a station</span>
+      <div class="big"><b id="accNow">–</b><span class="d" id="accDelta"></span></div>
+      <div class="cmp" id="accCmp"></div>
+    </div>
+
+    <div class="card">
+      <span class="k">Neighbourhoods by transit trip to {{hubName}}</span>
+      <div class="cmp" id="unionCmp"></div>
+      <div class="legend" id="unionLegend"></div>
+      <p class="note">Typical weekday morning trip, door to {{hubName}}, by any TTC, GO or UP Express service; each neighbourhood shows its median.</p>
+    </div>
+
+    <div class="card" id="gainsCard" hidden>
+      <span class="k" id="gainsK">Biggest gains</span>
+      <ol class="gain" id="gains"></ol>
+    </div>
+
+    <div class="card" id="costCard" hidden>
+      <span class="k">Ballpark cost</span>
+      <div class="big"><b id="cost">–</b></div>
+      <p class="note" id="costNote"></p>
+    </div>
+
+    <div class="card">
+      <span class="k">Shade the map by</span>
+      <div class="seg" id="lens">
+        <button data-v="access" aria-pressed="true">Station access</button>
+        <button data-v="union" aria-pressed="false">Trip to {{hubName}}</button>
+      </div>
+      <div class="seg" id="when" style="margin-top:8px">
+        <button data-v="today" aria-pressed="false">Today</button>
+        <button data-v="plan" aria-pressed="true">Your plan</button>
+      </div>
+      <div id="key"></div>
+    </div>
+
+    <div class="card method">
+      <details>
+        <summary>How it works</summary>
+        <p>A sketch, not a forecast. The map's travel-time run (r5py on the TTC, GO and UP Express timetables, from about 4,000 points 400 m apart, leaving between 8 and 9 a.m.) gives today's trip to {{hubName}} from each point. Your plan changes a point's trip only by what a simple model says it saves: walking at 80 m a minute along streets about a quarter longer than a straight line, waiting half the gap between trains, riding at a set speed per type of line with a short stop at each station, and a 3-minute change between lines.</p>
+        <p><i>Access</i> means a station within a 10-minute walk (about 800 m on foot). With <i>Walk or bus</i>, a point also counts if one bus or streetcar ride gets it to a station platform within 20 minutes, door to platform, from the TTC's weekday schedule at 8 a.m. Each neighbourhood's people (2021 Census) are spread evenly over its points.</p>
+        <p>Costs are ranges per kilometre, stations included, from recent Toronto projects ({{costAsOf}}). Real costs depend on property, utilities and rights-of-way, which a sketch can't know.</p>
+        <ul>{{costSources}}</ul>
+        <p>Not modelled: crowding, bus routes changing around a new line, GO service changes, or new homes near new stations.</p>
+      </details>
+    </div>
+  </aside>
+  <div id="map" role="region" aria-label="Map of Toronto's neighbourhoods and transit lines">
+    <div class="drawbar" id="drawbar" hidden><span id="drawmsg">Tap to place the first station</span><button class="btn" id="undo">Undo</button><button class="btn primary" id="finish">Done</button></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
+<script>
+(async function () {
+const D = await fetch('data.json').then(r => r.json());
+const M = D.model, KINDS = D.kinds;
+const USER_COLOURS = ['#C8102E', '#0E7C86', '#6B3FA0', '#B86E00', '#2F5DA8', '#8A3B12'];
+const BANDS = [[15, 'Under 15 min'], [30, '15–30'], [45, '30–45'], [60, '45–60'], [1e9, 'Over 60']];
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString('en-CA');
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const dark = () => css('--bg').toLowerCase() === '#15171b';
+
+function metres(a, b) {
+  const k = Math.cos((a[1] + b[1]) / 2 * Math.PI / 180);
+  return Math.hypot((a[0] - b[0]) * k, a[1] - b[1]) * 111320;
+}
+const walkMin = d => d * M.detour / M.walkMPerMin;
+
+// ---------- state ----------
+const S = { access: 'walk', building: true, lens: 'access', when: 'plan', lines: [], drawing: null };
+function readHash() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.get('a') === 'bus') S.access = 'bus';
+  if (h.get('b') === '0') S.building = false;
+  if (h.get('s') === 'union') S.lens = 'union';
+  for (const part of (h.get('l') || '').split('|').filter(Boolean)) {
+    const [k, ...pts] = part.split(';');
+    const kind = { s: 'subway', e: 'elevated', r: 'lrt' }[k];
+    const st = pts.map(p => p.split(',').map(Number)).filter(p => p.length === 2 && p.every(isFinite));
+    if (kind && st.length >= 2) S.lines.push({ kind, pts: st.map(p => ({ ll: p })) });
+  }
+}
+function writeHash() {
+  const h = new URLSearchParams();
+  if (S.lines.length) h.set('l', S.lines.map(l => ({ subway: 's', elevated: 'e', lrt: 'r' }[l.kind]) + ';' + l.pts.map(p => p.ll[0].toFixed(5) + ',' + p.ll[1].toFixed(5)).join(';')).join('|'));
+  if (S.access === 'bus') h.set('a', 'bus');
+  if (!S.building) h.set('b', '0');
+  if (S.lens === 'union') h.set('s', 'union');
+  const s = h.toString().replace(/%2C/g, ',').replace(/%3B/g, ';').replace(/%7C/g, '|');
+  history.replaceState(null, '', s ? '#' + s : location.pathname);
+}
+
+// ---------- the network and the model ----------
+function userLines() {
+  const all = S.drawing ? [...S.lines, S.drawing] : S.lines;
+  return all.filter(l => l.pts.length >= 2).map((l, i) => ({
+    id: 'u' + i, kind: l.kind, user: true, ...KINDS[l.kind],
+    stations: l.pts.map(p => [p.name || '', p.ll[0], p.ll[1]]),
+  }));
+}
+function network(plan) {
+  const lines = D.lines.filter(l => !l.building || (plan && S.building)).concat(plan ? userLines() : []);
+  const nodes = [];
+  const plat = [];                                   // [node, lineIdx]
+  lines.forEach((l, li) => {
+    const k = KINDS[l.kind];
+    l._kmh = l.kmh || k.kmh; l._dwell = l.dwell ?? k.dwell; l._wait = (l.headway || k.headway) / 2;
+    l._p = l.stations.map(s => {
+      let n = nodes.findIndex(n => metres(n.ll, [s[1], s[2]]) < M.mergeM);
+      if (n < 0) { n = nodes.length; nodes.push({ ll: [s[1], s[2]], name: s[0], lines: [] }); }
+      if (!nodes[n].name && s[0]) nodes[n].name = s[0];
+      if (s[3] != null) nodes[n].cal = Math.min(nodes[n].cal ?? Infinity, s[3]);
+      nodes[n].lines.push(li);
+      plat.push([n, li]);
+      return plat.length - 1;
+    });
+  });
+  // Times to the hub from every platform, run backwards from the hub's platforms.
+  const hub = nodes.reduce((b, n, i) => metres(n.ll, D.hub.lonlat) < metres(nodes[b].ll, D.hub.lonlat) ? i : b, 0);
+  const adj = plat.map(() => []);
+  lines.forEach(l => {
+    for (let i = 1; i < l._p.length; i++) {
+      const a = l._p[i - 1], b = l._p[i];
+      const t = metres(nodes[plat[a][0]].ll, nodes[plat[b][0]].ll) / (l._kmh * 1000 / 60) + l._dwell;
+      adj[a].push([b, t]); adj[b].push([a, t]);
+    }
+  });
+  const byNode = nodes.map(() => []);
+  plat.forEach(([n], p) => byNode[n].push(p));
+  byNode.forEach(ps => ps.forEach(a => ps.forEach(b => { if (a !== b) adj[a].push([b, M.transferMin + lines[plat[b][1]]._wait]); })));
+  const dist = plat.map(() => Infinity), done = plat.map(() => false);
+  byNode[hub].forEach(p => dist[p] = 0);
+  // Today's stations start from their real time to the hub (the r5py run), less the wait for the train.
+  nodes.forEach((n, i) => { if (n.cal != null) byNode[i].forEach(p => { dist[p] = Math.min(dist[p], Math.max(0, n.cal - lines[plat[p][1]]._wait)); }); });
+  for (;;) {
+    let u = -1;
+    for (let i = 0; i < dist.length; i++) if (!done[i] && dist[i] < Infinity && (u < 0 || dist[i] < dist[u])) u = i;
+    if (u < 0) break;
+    done[u] = true;
+    for (const [v, t] of adj[u]) if (dist[u] + t < dist[v]) dist[v] = dist[u] + t;
+  }
+  nodes.forEach((n, i) => {
+    n.T = i === hub ? 0 : Math.min(...byNode[i].map(p => dist[p] + lines[plat[p][1]]._wait));
+  });
+  // Surface stops beside each station, by route.
+  const near = D.routes.map(() => []);
+  D.routes.forEach((r, ri) => nodes.forEach((n, ni) => {
+    let best = -1, bd = M.stationStopM;
+    r.stops.forEach((s, si) => { const d = metres(s, n.ll); if (d < bd) { bd = d; best = si; } });
+    if (best >= 0) near[ri].push([ni, best, walkMin(bd)]);
+  }));
+  return { lines, nodes, near, hub };
+}
+
+function score(net) {
+  const { nodes, near } = net;
+  const hubLL = D.hub.lonlat;
+  const out = { time: new Float32Array(D.points.length), walk: new Uint8Array(D.points.length), bus: new Uint8Array(D.points.length) };
+  D.points.forEach((p, i) => {
+    const ll = [p[0], p[1]];
+    let best = walkMin(metres(ll, hubLL)), access = Infinity;
+    for (const n of nodes) {
+      const w = walkMin(metres(ll, n.ll));
+      if (w < access) access = w;
+      if (w <= M.maxWalkMin && w + n.T < best) best = w + n.T;
+    }
+    let busAcc = Infinity;
+    for (const [ri, si, w1] of p[4]) {
+      const r = D.routes[ri], from = r.stops[si];
+      for (const [ni, sj, w2] of near[ri]) {
+        const ride = metres(from, r.stops[sj]) * M.busDetour / M.busMPerMin;
+        if (ride > M.busMaxRideMin) continue;
+        const t = w1 + r.wait + ride + w2;
+        if (t < busAcc) busAcc = t;
+        if (t + nodes[ni].T < best) best = t + nodes[ni].T;
+      }
+    }
+    out.time[i] = best;
+    out.walk[i] = access <= M.accessMin ? 1 : 0;
+    out.bus[i] = out.walk[i] || busAcc <= M.busAccessMin ? 1 : 0;
+  });
+  return out;
+}
+
+const median = a => { const s = a.slice().sort((x, y) => x - y); const n = s.length; return n ? (n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2) : null; };
+function summarise(model, base) {
+  // Trip to the hub: the r5py minutes, less whatever the model says this network saves against today's.
+  const nb = D.nbhd.map(n => ({ ...n, acc: 0, times: [] }));
+  D.points.forEach((p, i) => {
+    // Where the model rates today's trip slower than r5py does (it leaves out GO and long bus rides), a plan
+    // only counts where it beats the real trip; elsewhere it counts the difference the model sees.
+    const r5 = p[3] ?? base.time[i];
+    const t = Math.max(0, r5 - Math.max(0, Math.min(base.time[i], r5) - model.time[i]));
+    const n = nb[p[2]];
+    n.times.push(t);
+    n.acc += (S.access === 'bus' ? model.bus : model.walk)[i];
+  });
+  let people = 0;
+  nb.forEach(n => {
+    n.share = n.pts ? n.acc / n.pts : 0;
+    n.people = n.pop * n.share;
+    n.union = median(n.times);
+    n.band = n.union == null ? -1 : BANDS.findIndex(b => n.union < b[0]);
+    people += n.people;
+  });
+  return { nb, people };
+}
+
+// ---------- the page ----------
+for (const [k, v] of Object.entries(KINDS)) $('kind').add(new Option(v.label, k));
+readHash();
+let today, mid, plan, baseModel, planNet, bGain = 0;
+const TOTAL = D.nbhd.reduce((a, n) => a + n.pop, 0);
+
+function recompute() {
+  if (!baseModel) baseModel = score(network(false));
+  planNet = network(true);
+  const pm = score(planNet);
+  today = summarise(baseModel, baseModel);
+  plan = summarise(pm, baseModel);
+  mid = today;                                  // today plus the lines being built, before yours
+  if (S.building) {
+    const keep = [S.lines, S.drawing]; S.lines = []; S.drawing = null;
+    mid = summarise(score(network(true)), baseModel);
+    [S.lines, S.drawing] = keep;
+  }
+  bGain = mid.people - today.people;
+  render();
+}
+
+function ramp(lens) {
+  if (lens === 'access') return dark() ? ['#2A2F35', '#2E5F55', '#3A8F7A', '#5CC4A6'] : ['#F1EEEC', '#B9DCCF', '#5FAE96', '#1F6F5C'];
+  return dark() ? ['#5CC4A6', '#3A8F7A', '#2E5F55', '#3B3F46', '#2A2D33'] : ['#1F6F5C', '#5FAE96', '#B9DCCF', '#EFE3C8', '#D9A97E'];
+}
+function fillFor(n) {
+  if (S.lens === 'access') {
+    const r = ramp('access'), x = n.share * (r.length - 1), i = Math.min(r.length - 2, Math.floor(x));
+    return mix(r[i], r[i + 1], x - i);
+  }
+  return n.band < 0 ? css('--outside') : ramp('union')[n.band];
+}
+function mix(a, b, t) {
+  const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const A = p(a), B = p(b);
+  return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join('');
+}
+
+function stacked(sum) {
+  const counts = BANDS.map(() => 0);
+  sum.nb.forEach(n => { if (n.band >= 0) counts[n.band]++; });
+  const r = ramp('union'), tot = counts.reduce((a, b) => a + b, 0);
+  return [counts, '<div class="bar">' + counts.map((c, i) => c ? `<span style="width:${c / tot * 100}%;background:${r[i]};color:${i >= 2 ? 'var(--ink)' : '#fff'}" title="${BANDS[i][1]}: ${c}">${c}</span>` : '').join('') + '</div>'];
+}
+
+function render() {
+  const acc = S.access === 'bus' ? 'within a 10-minute walk, or 20 minutes by one bus or streetcar' : 'within a 10-minute walk';
+  $('accessnote').textContent = S.access === 'bus'
+    ? 'A station within a 10-minute walk, or a platform within 20 minutes, door to platform, by one bus or streetcar.'
+    : 'A subway or LRT station within a 10-minute walk.';
+  const d = plan.people - today.people;
+  $('accNow').textContent = fmt(Math.round(plan.people / 1000) * 1000);
+  $('accDelta').innerHTML = d >= 500 ? `<span class="up">+${fmt(Math.round(d / 100) * 100)}</span> on today` : 'same as today';
+  const yours = S.lines.length || S.drawing;
+  const row = (l, x) => `<span class="lbl">${l}</span><span>${fmt(Math.round(x.people / 1000) * 1000)} (${Math.round(x.people / TOTAL * 100)}%${l === 'Today' ? ' of Toronto' : ''})</span>`;
+  $('accCmp').innerHTML = row('Today', today) + (S.building ? row('Being built', mid) : '') + (yours ? row('Your plan', plan) : '');
+  const [c0, b0] = stacked(today), [c1, b1] = stacked(plan);
+  $('unionCmp').innerHTML = `<span class="lbl">Today</span>${b0}<span class="lbl">${S.lines.length || S.drawing ? 'Your plan' : S.building ? 'Being built' : 'Plan'}</span>${b1}`;
+  const r = ramp('union');
+  $('unionLegend').innerHTML = BANDS.map((b, i) => `<span><i style="background:${r[i]}"></i>${b[1]}: ${c0[i]}${c1[i] !== c0[i] ? ' → ' + c1[i] : ''}</span>`).join('');
+
+  // Biggest gains: minutes saved to the hub, then people gaining access.
+  const ref = yours ? mid : today;                  // with lines of your own, the gains are theirs alone
+  $('gainsK').textContent = yours ? 'Biggest gains from your lines' : S.building ? 'Biggest gains from the lines being built' : 'Biggest gains';
+  const g = plan.nb.map((n, i) => ({ i, name: n.name, save: (ref.nb[i].union ?? 0) - (n.union ?? 0), people: n.people - ref.nb[i].people }))
+    .filter(x => x.save >= 1 || x.people >= 100)
+    .sort((a, b) => b.save - a.save || b.people - a.people).slice(0, 6);
+  $('gainsCard').hidden = !g.length;
+  $('gains').innerHTML = g.map(x => `<li><button data-i="${x.i}">${x.name}</button> <span class="m">${x.save >= 1 ? '−' + Math.round(x.save) + ' min' : ''}${x.save >= 1 && x.people >= 100 ? ' · ' : ''}${x.people >= 100 ? '+' + fmt(Math.round(x.people / 100) * 100) + ' with access' : ''}</span></li>`).join('');
+
+  // Cost of the drawn lines.
+  const U = S.drawing ? [...S.lines, S.drawing] : S.lines;
+  let lo = 0, hi = 0, km = 0;
+  const rows = U.map((l, i) => {
+    let len = 0;
+    for (let j = 1; j < l.pts.length; j++) len += metres(l.pts[j - 1].ll, l.pts[j].ll) / 1000;
+    const c = KINDS[l.kind].cost;
+    lo += len * c[0]; hi += len * c[1]; km += len;
+    const fresh = l.pts.filter(p => !p.existing).length;
+    return { l, i, len, fresh, c };
+  });
+  $('costCard').hidden = !km;
+  const bn = x => x < 1 ? '$' + (Math.round(x * 10) / 10).toFixed(1) + 'B' : '$' + Math.round(x) + 'B';
+  $('cost').textContent = km ? `${bn(lo)} to ${bn(hi)}` : '–';
+  const extra = Math.max(0, plan.people - today.people - bGain);
+  $('costNote').textContent = km ? `${km.toFixed(1)} km of new line.` + (extra >= 500 ? ` About $${fmt(Math.round(lo * 1e9 / extra / 1000) * 1000)} to $${fmt(Math.round(hi * 1e9 / extra / 1000) * 1000)} for each resident your lines give a station (${acc}).` : '') : '';
+  $('lines').innerHTML = rows.map(x => `<li><span class="sw" style="background:${USER_COLOURS[x.i % USER_COLOURS.length]}"></span><span class="t">${KINDS[x.l.kind].label}${x.l === S.drawing ? ' (drawing)' : ''}<small>${x.len.toFixed(1)} km · ${x.fresh} new station${x.fresh === 1 ? '' : 's'} · ${bn(x.len * x.c[0])}–${bn(x.len * x.c[1])}</small>${x.l.pts.length >= 2 && !x.l.pts.some(p => p.existing) ? '<small class="warn">Not joined to another line, so it can\'t speed up trips to {{hubName}}. Start or end it on a station.</small>' : ''}</span>${x.l === S.drawing ? '' : `<button class="x" data-del="${x.i}" aria-label="Remove this line">×</button>`}</span></li>`).join('');
+  $('planbtns').hidden = !S.lines.length;
+
+  document.querySelectorAll('#access button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === S.access));
+  document.querySelectorAll('#lens button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === S.lens));
+  document.querySelectorAll('#when button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === S.when));
+  $('building').checked = S.building;
+  key();
+  paint();
+  writeHash();
+}
+function key() {
+  if (S.lens === 'access') {
+    const r = ramp('access');
+    $('key').innerHTML = `<div class="ramp" style="background:linear-gradient(90deg,${r.join(',')})"></div><div class="ends"><span>0% of residents</span><span>100%</span></div><p class="note">Share of each neighbourhood's residents with access to a station.</p>`;
+  } else {
+    const r = ramp('union');
+    $('key').innerHTML = '<div class="legend">' + BANDS.map((b, i) => `<span><i style="background:${r[i]}"></i>${b[1]}</span>`).join('') + '</div>';
+  }
+}
+
+// ---------- the map ----------
+const map = new maplibregl.Map({
+  container: 'map', attributionControl: { compact: true, customAttribution: 'City of Toronto, TTC, Metrolinx open data' },
+  style: { version: 8, glyphs: '/glyphs/{fontstack}/{range}.pbf', sources: {}, layers: [{ id: 'bg', type: 'background', paint: { 'background-color': css('--water') } }] },
+  bounds: [[-79.64, 43.58], [-79.11, 43.86]], fitBoundsOptions: { padding: 20 }, maxZoom: 16, minZoom: 9, dragRotate: false, pitchWithRotate: false,
+});
+map.touchZoomRotate.disableRotation();
+map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
+const gj = f => fetch('../data/' + f).then(r => r.json());
+const fc = features => ({ type: 'FeatureCollection', features });
+await new Promise(r => map.on('load', r));
+const [base, nbh, streets] = await Promise.all([gj('base.geojson'), gj('neighbourhoods.geojson'), gj('streets.geojson')]);
+map.addSource('base', { type: 'geojson', data: base });
+map.addLayer({ id: 'land-out', type: 'fill', source: 'base', filter: ['==', ['get', 'kind'], 'neighbour'], paint: { 'fill-color': css('--outside') } });
+map.addLayer({ id: 'land', type: 'fill', source: 'base', filter: ['==', ['get', 'kind'], 'city'], paint: { 'fill-color': css('--land') } });
+nbh.features.forEach((f, i) => f.id = i);
+map.addSource('nb', { type: 'geojson', data: nbh });
+map.addLayer({ id: 'nb', type: 'fill', source: 'nb', paint: { 'fill-color': ['coalesce', ['feature-state', 'c'], css('--land')], 'fill-opacity': .9 } });
+map.addLayer({ id: 'nb-edge', type: 'line', source: 'nb', paint: { 'line-color': css('--edge'), 'line-width': ['interpolate', ['linear'], ['zoom'], 10, .4, 14, 1.2] } });
+map.addLayer({ id: 'nb-hi', type: 'line', source: 'nb', paint: { 'line-color': css('--ink'), 'line-width': 2.5, 'line-opacity': ['case', ['boolean', ['feature-state', 'hi'], false], 1, 0] } });
+map.addSource('streets', { type: 'geojson', data: streets });
+map.addLayer({ id: 'streets', type: 'line', source: 'streets', minzoom: 11, filter: ['==', ['get', 'cls'], 'major'], paint: { 'line-color': dark() ? '#4A4F57' : '#FFFFFF', 'line-opacity': .7, 'line-width': ['interpolate', ['linear'], ['zoom'], 11, .6, 15, 2.5] } });
+map.addSource('walk', { type: 'geojson', data: fc([]) });
+map.addLayer({ id: 'walk', type: 'line', source: 'walk', paint: { 'line-color': ['get', 'c'], 'line-width': 1.2, 'line-dasharray': [2, 2], 'line-opacity': .8 } });
+map.addSource('lines', { type: 'geojson', data: fc([]) });
+map.addLayer({ id: 'lines-case', type: 'line', source: 'lines', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': css('--card'), 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 4.5, 14, 9], 'line-opacity': ['case', ['get', 'dash'], 0, 1] } });
+map.addLayer({ id: 'lines', type: 'line', source: 'lines', filter: ['!', ['get', 'dash']], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['get', 'c'], 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 2.5, 14, 6] } });
+map.addLayer({ id: 'lines-dash', type: 'line', source: 'lines', filter: ['get', 'dash'], paint: { 'line-color': ['get', 'c'], 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 2, 14, 4.5], 'line-dasharray': [1.5, 1] } });
+map.addSource('stations', { type: 'geojson', data: fc([]) });
+map.addLayer({ id: 'stations', type: 'circle', source: 'stations', paint: {
+  'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, ['case', ['get', 'u'], 3.5, 1.4], 11, ['case', ['get', 'u'], 5, 2.6], 14, ['case', ['get', 'u'], 8, 5]],
+  'circle-color': css('--card'), 'circle-stroke-color': ['get', 'c'], 'circle-stroke-width': ['case', ['get', 'u'], 3, 1.5] } });
+map.addLayer({ id: 'station-names', type: 'symbol', source: 'stations', minzoom: 13, layout: { 'text-field': ['get', 'name'], 'text-size': 11.5, 'text-offset': [0, 1.1], 'text-anchor': 'top', 'text-font': ['Inter Medium'] }, paint: { 'text-color': css('--ink'), 'text-halo-color': css('--card'), 'text-halo-width': 1.5 } });
+
+function circle(ll, m) {
+  const k = Math.cos(ll[1] * Math.PI / 180), pts = [];
+  for (let a = 0; a <= 360; a += 10) pts.push([ll[0] + m * Math.cos(a * Math.PI / 180) / 111320 / k, ll[1] + m * Math.sin(a * Math.PI / 180) / 111320]);
+  return { type: 'Feature', geometry: { type: 'LineString', coordinates: pts }, properties: { c: '' } };
+}
+function paint() {
+  const sum = S.when === 'today' ? today : plan;
+  sum.nb.forEach((n, i) => map.setFeatureState({ source: 'nb', id: i }, { c: fillFor(n) }));
+  const L = [], P = [], W = [];
+  D.lines.forEach(l => {
+    const show = !l.building || S.building;
+    if (!show) return;
+    const dash = l.building;
+    l.coords.forEach(c => L.push({ type: 'Feature', geometry: { type: 'LineString', coordinates: c }, properties: { c: l.color, dash } }));
+    l.stations.forEach(s => P.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [s[1], s[2]] }, properties: { c: dash ? l.color : css('--ink'), u: false, name: s[0] } }));
+  });
+  const U = S.drawing ? [...S.lines, S.drawing] : S.lines;
+  U.forEach((l, i) => {
+    const c = USER_COLOURS[i % USER_COLOURS.length];
+    if (l.pts.length >= 2) L.push({ type: 'Feature', geometry: { type: 'LineString', coordinates: l.pts.map(p => p.ll) }, properties: { c, dash: false } });
+    l.pts.forEach(p => {
+      P.push({ type: 'Feature', geometry: { type: 'Point', coordinates: p.ll }, properties: { c, u: true, name: p.name || '' } });
+      if (!p.existing) { const w = circle(p.ll, M.accessMin * M.walkMPerMin / M.detour); w.properties.c = c; W.push(w); }
+    });
+  });
+  map.getSource('lines').setData(fc(L));
+  map.getSource('stations').setData(fc(P));
+  map.getSource('walk').setData(fc(W));
+}
+
+// Snap a tap to a station already on the map (today's, being built, or yours) within a short walk.
+function snap(ll) {
+  const cands = [];
+  D.lines.forEach(l => { if (!l.building || S.building) l.stations.forEach(s => cands.push([s[0], [s[1], s[2]]])); });
+  S.lines.forEach(l => l.pts.forEach(p => cands.push([p.name, p.ll])));
+  if (S.drawing) S.drawing.pts.forEach(p => cands.push([p.name, p.ll]));
+  let best = null, bd = M.mergeM;
+  for (const [name, c] of cands) { const d = metres(ll, c); if (d < bd) { bd = d; best = [name, c]; } }
+  return best;
+}
+function inRing(ll, ring) {
+  let c = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i], [xj, yj] = ring[j];
+    if ((yi > ll[1]) !== (yj > ll[1]) && ll[0] < (xj - xi) * (ll[1] - yi) / (yj - yi) + xi) c = !c;
+  }
+  return c;
+}
+function nbName(ll) {
+  const f = nbh.features.find(f => (f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates).some(pg => inRing(ll, pg[0])));
+  return f ? f.properties.name : 'Toronto';
+}
+// A plan from a link: name its stations again, and mark the ones that are stations already.
+{
+  const lines = S.lines; S.lines = [];
+  for (const l of lines) {
+    l.pts.forEach(p => {
+      const s = snap(p.ll);
+      if (s && metres(s[1], p.ll) < 5) Object.assign(p, { name: s[0], existing: true });
+      else p.name = 'New station near ' + nbName(p.ll);
+    });
+    S.lines.push(l);
+  }
+}
+
+function startDraw() {
+  S.drawing = { kind: $('kind').value, pts: [] };
+  $('drawbar').hidden = false; $('draw').disabled = true;
+  map.getCanvasContainer().classList.add('drawing');
+  drawMsg();
+  if (matchMedia('(max-width:760px)').matches) $('map').scrollIntoView({ behavior: 'smooth' });
+}
+function drawMsg() {
+  const n = S.drawing.pts.length;
+  $('drawmsg').textContent = n === 0 ? 'Tap to place the first station' : n === 1 ? 'Tap to place the next station' : `${n} stations · tap to add more`;
+  $('undo').disabled = !n; $('finish').textContent = n >= 2 ? 'Done' : 'Cancel';
+}
+function endDraw() {
+  if (S.drawing && S.drawing.pts.length >= 2) S.lines.push(S.drawing);
+  S.drawing = null;
+  $('drawbar').hidden = true; $('draw').disabled = false;
+  map.getCanvasContainer().classList.remove('drawing');
+  recompute();
+}
+let busy = false;
+map.on('click', e => {
+  if (S.drawing) {
+    const ll = [e.lngLat.lng, e.lngLat.lat];
+    const s = snap(ll);
+    const pts = S.drawing.pts;
+    if (s && pts.length && metres(s[1], pts[pts.length - 1].ll) < 1) return;
+    pts.push(s ? { ll: s[1], name: s[0], existing: true } : { ll, name: 'New station near ' + nbName(ll) });
+    drawMsg();
+    if (pts.length >= 2) recompute(); else paint();
+    return;
+  }
+  const f = map.queryRenderedFeatures(e.point, { layers: ['nb'] })[0];
+  if (f) popup(f.id, e.lngLat);
+});
+let pop = null, hi = null;
+function popup(i, at) {
+  const a = today.nb[i], b = plan.nb[i];
+  const pct = n => Math.round(n.share * 100) + '%';
+  const mn = n => n.union == null ? '–' : Math.round(n.union) + ' min';
+  if (pop) pop.remove();
+  pop = new maplibregl.Popup({ maxWidth: '280px' }).setLngLat(at || D.nbhd[i].ll).setHTML(
+    `<b>${a.name}</b><table><tr><td></td><td>Today</td><td>Plan</td></tr><tr><td>With access</td><td>${pct(a)}</td><td>${pct(b)}</td></tr><tr><td>To {{hubName}}</td><td>${mn(a)}</td><td>${mn(b)}</td></tr></table><div class="note">${fmt(a.pop)} residents</div>`).addTo(map);
+}
+$('gains').addEventListener('click', e => {
+  const i = e.target.closest('button')?.dataset.i; if (i == null) return;
+  const f = nbh.features[i], b = new maplibregl.LngLatBounds();
+  f.geometry.coordinates.flat(2).length && (f.geometry.type === 'Polygon' ? f.geometry.coordinates : f.geometry.coordinates.flat()).forEach(r => r.forEach(c => b.extend(c)));
+  map.fitBounds(b, { padding: 60, maxZoom: 14 });
+  if (hi != null) map.setFeatureState({ source: 'nb', id: hi }, { hi: false });
+  hi = +i; map.setFeatureState({ source: 'nb', id: hi }, { hi: true });
+  popup(hi, b.getCenter());
+});
+$('draw').onclick = startDraw;
+$('undo').onclick = () => { S.drawing.pts.pop(); drawMsg(); recompute(); };
+$('finish').onclick = endDraw;
+$('kind').onchange = () => { if (S.drawing) { S.drawing.kind = $('kind').value; recompute(); } };
+$('lines').addEventListener('click', e => { const i = e.target.dataset.del; if (i != null) { S.lines.splice(+i, 1); recompute(); } });
+$('clear').onclick = () => { S.lines = []; recompute(); };
+$('share').onclick = async () => { try { await navigator.clipboard.writeText(location.href); $('share').textContent = 'Link copied'; setTimeout(() => $('share').textContent = 'Copy link to this plan', 1800); } catch (e) {} };
+$('building').onchange = e => { S.building = e.target.checked; recompute(); };
+document.querySelectorAll('.seg').forEach(seg => seg.addEventListener('click', e => {
+  const v = e.target.closest('button')?.dataset.v; if (!v) return;
+  if (seg.id === 'access') S.access = v; else if (seg.id === 'lens') S.lens = v; else S.when = v;
+  if (seg.id === 'access') recompute(); else render();
+}));
+addEventListener('keydown', e => { if (!S.drawing) return; if (e.key === 'Escape' || e.key === 'Enter') endDraw(); if (e.key === 'Backspace' || (e.key === 'z' && (e.metaKey || e.ctrlKey))) { e.preventDefault(); $('undo').click(); } });
+recompute();
+})();
+</script>
+<script defer src="/stats.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{
+  "_about": "Build the Line (engine/buildline/build.py): draw new or extended rapid transit lines and see who gains walk access and how transit trips to the hub change. Everything the page computes is a sketch: line speeds, waits and costs are the rough figures below, and trip times to the hub start from the map's r5py run (raw/transit_union.json) and change only by what the simple model says a plan saves. Costs are ranges per km taken from recent Toronto projects (see 'costs'); real costs depend on property, utilities and rights-of-way, which a sketch can't know.",
+  "path": "build-the-line",
+  "unlisted": true,
+  "hub": {"name": "Union", "station": "Union", "lonlat": [-79.3806, 43.6453]},
+  "times": "raw/transit_union.json",
+  "outside": "Hazel McCallion Line",
+  "model": {
+    "walkMPerMin": 80, "detour": 1.25, "accessMin": 10, "maxWalkMin": 15,
+    "busStopWalkMin": 6, "busMPerMin": 250, "busDetour": 1.3, "busMaxRideMin": 35, "busAccessMin": 20, "busHour": 8,
+    "stationStopM": 300, "transferMin": 3, "mergeM": 300
+  },
+  "kinds": {
+    "subway": {"label": "Subway (tunnel)", "kmh": 40, "dwell": 0.6, "headway": 4, "cost": [1.3, 2.2]},
+    "elevated": {"label": "Elevated", "kmh": 40, "dwell": 0.6, "headway": 4, "cost": [0.6, 1.0]},
+    "lrt": {"label": "Surface LRT", "kmh": 26, "dwell": 0.5, "headway": 6, "cost": [0.25, 0.4]}
+  },
+  "lines": {
+    "1": {"kind": "subway", "headway": 4},
+    "2": {"kind": "subway", "headway": 4},
+    "4": {"kind": "subway", "headway": 5.5},
+    "5": {"kind": "lrt", "kmh": 32, "headway": 6},
+    "6": {"kind": "lrt", "kmh": 24, "headway": 7.5},
+    "ontario": {"kind": "subway", "headway": 2.5},
+    "l2east": {"kind": "subway", "headway": 4},
+    "eglwest": {"kind": "lrt", "kmh": 32, "headway": 6}
+  },
+  "costs": {
+    "asOf": "December 2026",
+    "sources": [
+      ["Ontario Line: about $34B for 15.6 km (The Hub, August 2026)", "https://thehub.ca/2026/08/12/ontario-line-cost-climbs-to-34-billion-as-critics-fault-procurement-rules-and-runaway-budgets/"],
+      ["Line 2 East extension: over $10.2B (CTV News, June 2025)", "https://www.ctvnews.ca/toronto/article/scarborough-extension-cost-now-102-billion-nearly-double-2019-estimate/"],
+      ["Canadian averages and Finch West LRT per km (University of Toronto School of Cities, February 2025)", "https://schoolofcities.utoronto.ca/wp-content/uploads/2025/02/Understanding-the-Drivers-of-Transit-Construction-Costs-in-Canada_Feb-2025_FINAL.pdf"]
+    ]
+  },
+  "page": {
+    "city": "Toronto",
+    "title": "Build the Line",
+    "short": "Build the Line",
+    "description": "Draw new subway and LRT lines over Toronto and see who gains a station within walking distance, how trips to Union change, and a ballpark cost."
+  }
+}

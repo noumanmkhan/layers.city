@@ -2,6 +2,12 @@
 
 ## Since 1.1
 
+### Build the Line, unlisted (December 16)
+- A new page at layers.city/toronto/build-the-line/: draw your own subway or LRT line, or extend one, and watch who
+  gains a station nearby, how trips to Union change, and a ballpark cost range.
+- Access can mean walk only or walk or one bus; the lines being built can be switched on or off; a plan is shareable
+  by its link.
+
 ### Hosting moves to Cloudflare Workers (November 14 – December 1)
 - The site is now served by a Cloudflare Worker with static assets instead of Cloudflare Pages: same address, same
   pages and data files, same live-times API. Switched over on November 14 (a route), made layers.city the Worker's
