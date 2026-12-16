@@ -16,7 +16,7 @@ import json, math, os, re, sys
 from collections import defaultdict
 
 from shapely.geometry import shape, Point
-from shapely.ops import linemerge
+from shapely.ops import linemerge, unary_union
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'engine'))
@@ -169,13 +169,19 @@ for p in pts:
                     best[ri] = (si, d)
     p.append([[ri, si, round(d * M['detour'] / M['walkMPerMin'], 1)] for ri, (si, d) in sorted(best.items())])
 
+# The main streets, cut at every crossing, so the page can route a drawn line along them (lines usually run under
+# or beside an arterial). Kept as plain pieces; the page joins them where their ends meet.
+art = [shape(f['geometry']) for f in load(DOCS, 'data', 'streets.geojson')['features'] if f['properties'].get('cls') == 'major']
+noded = unary_union(art)
+art_pieces = [[[r5(x), r5(y)] for x, y in g.coords] for g in getattr(noded, 'geoms', [noded]) if g.length > 0]
+
 DATA = {
     'hub': cfg['hub'], 'model': M, 'kinds': cfg['kinds'], 'costs': cfg['costs'], 'service': cfg['service'],
     'ridership': {k: v for k, v in cfg['ridership'].items() if k not in ('_about', 'sources')},
     'timesAsOf': times.get('departure', '')[:10],
     'nbhd': [{'name': n['name'], 'pop': n['pop'], 'pts': per[i], 'tr': n['tr']} for i, n in enumerate(nbhd)],
     'points': [[r5(p[0]), r5(p[1]), p[2], p[3], p[4]] for p in pts],
-    'lines': lines, 'routes': routes,
+    'lines': lines, 'routes': routes, 'arterials': art_pieces,
 }
 os.makedirs(OUT, exist_ok=True)
 with open(os.path.join(OUT, 'data.json'), 'w', encoding='utf-8') as f:

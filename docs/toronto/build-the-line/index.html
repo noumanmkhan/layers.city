@@ -139,6 +139,7 @@ details summary{cursor:pointer;font:800 15px var(--display)}
         <select id="kind" aria-label="Type of line"></select>
         <button class="btn primary" id="draw">Draw a line</button>
       </div>
+      <label class="chk" style="margin-top:8px"><input type="checkbox" id="follow" checked> <span>Follow the main streets between stations (lines here mostly run under or beside an arterial)</span></label>
       <p class="note" id="drawhint">To extend a line, tap its last station on the map, then tap where the next stations go. To start a new line anywhere, use Draw a line. Ending on a station joins the network.</p>
       <ul class="lines" id="lines"></ul>
       <div class="row" id="planbtns" hidden><button class="btn" id="share">Copy link to this plan</button><button class="btn" id="clear">Clear all</button></div>
@@ -233,12 +234,13 @@ function metres(a, b) {
 const walkMin = d => d * M.detour / M.walkMPerMin;
 
 // ---------- state ----------
-const S = { access: 'walk', building: true, lens: 'access', when: 'plan', lines: [], drawing: null };
+const S = { follow: true, access: 'walk', building: true, lens: 'access', when: 'plan', lines: [], drawing: null };
 function readHash() {
   const h = new URLSearchParams(location.hash.slice(1));
   if (h.get('a') === 'bus') S.access = 'bus';
   if (h.get('b') === '0') S.building = false;
   if (h.get('s') === 'union') S.lens = 'union';
+  if (h.get('f') === '0') S.follow = false;
   for (const part of (h.get('l') || '').split('|').filter(Boolean)) {
     const [head, ...pts] = part.split(';');
     const [k, col, num, ext] = head.split('~');
@@ -259,6 +261,7 @@ function writeHash() {
   if (S.access === 'bus') h.set('a', 'bus');
   if (!S.building) h.set('b', '0');
   if (S.lens === 'union') h.set('s', 'union');
+  if (!S.follow) h.set('f', '0');
   const s = h.toString().replace(/%2C/g, ',').replace(/%3B/g, ';').replace(/%7C/g, '|').replace(/%7E/g, '~');
   history.replaceState(null, '', s ? '#' + s : location.pathname);
 }
@@ -272,12 +275,105 @@ function ensureId(l) {
   if (!l.c) l.c = USER_COLOURS[(l.n - 7) % USER_COLOURS.length];
 }
 
+// ---------- following the main streets ----------
+// A graph of the arterials (cut at every crossing by the build). A drawn stretch between two stations runs along
+// them when that isn't much longer than going straight; otherwise it goes straight.
+const G = (() => {
+  const key = c => c[0].toFixed(5) + ',' + c[1].toFixed(5), idx = new Map(), xy = [], adj = [], edges = [];
+  const node = c => { const k = key(c); let i = idx.get(k); if (i == null) { i = xy.length; idx.set(k, i); xy.push(c); adj.push([]); } return i; };
+  for (const piece of D.arterials) for (let j = 1; j < piece.length; j++) {
+    const a = node(piece[j - 1]), b = node(piece[j]); if (a === b) continue;
+    const d = metres(xy[a], xy[b]); adj[a].push([b, d]); adj[b].push([a, d]); edges.push([a, b]);
+  }
+  return { xy, adj, edges };
+})();
+function nearestOnStreet(p, maxM) {           // [point, edge] on the nearest arterial within maxM, or null
+  const k = Math.cos(p[1] * Math.PI / 180);
+  let best = null, bd = maxM;
+  for (const e of G.edges) {
+    const A = G.xy[e[0]], B = G.xy[e[1]];
+    const ax = (B[0] - A[0]) * k, ay = B[1] - A[1], px = (p[0] - A[0]) * k, py = p[1] - A[1];
+    const t = Math.max(0, Math.min(1, (px * ax + py * ay) / (ax * ax + ay * ay || 1)));
+    const q = [A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t], d = metres(p, q);
+    if (d < bd) { bd = d; best = [q, e]; }
+  }
+  return best;
+}
+const routeCache = new Map();
+function streetPath(a, b) {
+  const ck = a.join() + '|' + b.join();
+  if (routeCache.has(ck)) return routeCache.get(ck);
+  let out = null;
+  const straight = metres(a, b);
+  const A = straight > 250 && nearestOnStreet(a, 450), B = A && nearestOnStreet(b, 450);
+  if (A && B) {
+    const [qa, ea] = A, [qb, eb] = B;
+    let path;
+    if (ea === eb) path = [qa, qb];
+    else {
+      const n = G.xy.length, dist = new Float64Array(n).fill(Infinity), prev = new Int32Array(n).fill(-1), done = new Uint8Array(n);
+      const heap = [];
+      const push = (i, d) => { heap.push([d, i]); let c = heap.length - 1; while (c) { const p = (c - 1) >> 1; if (heap[p][0] <= heap[c][0]) break; [heap[p], heap[c]] = [heap[c], heap[p]]; c = p; } };
+      const pop = () => { const top = heap[0], last = heap.pop(); if (heap.length) { heap[0] = last; let c = 0; for (;;) { const l = 2 * c + 1, r = l + 1; let m = c; if (l < heap.length && heap[l][0] < heap[m][0]) m = l; if (r < heap.length && heap[r][0] < heap[m][0]) m = r; if (m === c) break; [heap[m], heap[c]] = [heap[c], heap[m]]; c = m; } } return top; };
+      for (const i of ea) { dist[i] = metres(qa, G.xy[i]); push(i, dist[i]); }
+      const goal = new Set(eb), limit = straight * 1.6 + 600;
+      let end = -1, endD = Infinity;
+      while (heap.length) {
+        const [d, u] = pop();
+        if (done[u] || d > dist[u]) continue;
+        done[u] = 1;
+        if (d > limit || d >= endD) break;
+        if (goal.has(u)) { const t = d + metres(G.xy[u], qb); if (t < endD) { endD = t; end = u; } }
+        for (const [v, w] of G.adj[u]) if (d + w < dist[v]) { dist[v] = d + w; prev[v] = u; push(v, d + w); }
+      }
+      if (end >= 0) { const ids = []; for (let u = end; u >= 0; u = prev[u]) ids.push(u); path = [qa, ...ids.reverse().map(i => G.xy[i]), qb]; }
+    }
+    if (path) {
+      const full = [a, ...path, b].filter((c, i, arr) => !i || metres(c, arr[i - 1]) > 3);
+      if (pathKm(full) * 1000 <= straight * 1.45 + 300) out = chaikin(full);
+    }
+  }
+  routeCache.set(ck, out);
+  return out;
+}
+function chaikin(c) {                          // round the corners a little, keeping both ends where they are
+  let p = c;
+  for (let it = 0; it < 2; it++) {
+    const q = [p[0]];
+    for (let i = 0; i < p.length - 1; i++) {
+      const [x0, y0] = p[i], [x1, y1] = p[i + 1];
+      if (i > 0) q.push([.75 * x0 + .25 * x1, .75 * y0 + .25 * y1]);
+      if (i < p.length - 2) q.push([.25 * x0 + .75 * x1, .25 * y0 + .75 * y1]);
+    }
+    q.push(p[p.length - 1]); p = q;
+  }
+  return p;
+}
+function pathKm(c) { let d = 0; for (let j = 1; j < c.length; j++) d += metres(c[j - 1], c[j]); return d / 1000; }
+// A line's drawn shape, and the length of each stretch between its stations.
+function shapeOf(l) {
+  const pts = l.pts.map(p => p.ll);
+  if (pts.length < 2) return { coords: pts, seg: [] };
+  if (S.follow) {
+    const parts = [];
+    for (let i = 1; i < pts.length; i++) parts.push(streetPath(pts[i - 1], pts[i]));
+    if (parts.some(Boolean)) {
+      const coords = [pts[0]], seg = [];
+      parts.forEach((p, i) => { const c = p || [pts[i], pts[i + 1]]; seg.push(pathKm(c) * 1000); coords.push(...c.slice(1)); });
+      return { coords, seg };
+    }
+  }
+  const coords = curve(pts), seg = [];
+  for (let i = 1; i < pts.length; i++) seg.push(metres(pts[i - 1], pts[i]));
+  return { coords, seg };
+}
+
 // ---------- the network and the model ----------
 function userLines() {
   const all = S.drawing ? [...S.lines, S.drawing] : S.lines;
   return all.filter(l => l.pts.length >= 2).map((l, i) => ({
     id: 'u' + i, kind: l.kind, user: true, ext: l.ext, ...KINDS[l.kind],
-    stations: l.pts.map(p => [p.name || '', p.ll[0], p.ll[1]]),
+    stations: l.pts.map(p => [p.name || '', p.ll[0], p.ll[1]]), seg: shapeOf(l).seg,
   }));
 }
 function network(plan) {
@@ -311,7 +407,7 @@ function network(plan) {
   lines.forEach(l => {
     for (let i = 1; i < l._p.length; i++) {
       const a = l._p[i - 1], b = l._p[i];
-      const t = metres(nodes[plat[a][0]].ll, nodes[plat[b][0]].ll) / (l._kmh * 1000 / 60) + l._dwell;
+      const t = (l.seg?.[i - 1] ?? metres(nodes[plat[a][0]].ll, nodes[plat[b][0]].ll)) / (l._kmh * 1000 / 60) + l._dwell;
       adj[a].push([b, t]); adj[b].push([a, t]);
     }
   });
@@ -472,7 +568,7 @@ function render() {
   if (S.drawing) U.splice(S.at ?? U.length, 0, S.drawing);
   let lo = 0, hi = 0, km = 0;
   const rows = U.map((l, i) => {
-    const len = pathKm(curve(l.pts.map(p => p.ll)));
+    const len = shapeOf(l).seg.reduce((a, b) => a + b, 0) / 1000;
     const c = KINDS[l.kind].cost;
     lo += len * c[0]; hi += len * c[1]; km += len;
     const fresh = l.pts.filter(p => !p.existing).length;
@@ -649,7 +745,7 @@ function curve(pts) {
   }
   return out;
 }
-const pathKm = c => { let d = 0; for (let j = 1; j < c.length; j++) d += metres(c[j - 1], c[j]); return d / 1000; };
+
 
 function circle(ll, m) {
   const k = Math.cos(ll[1] * Math.PI / 180), pts = [];
@@ -671,7 +767,7 @@ function paint() {
   if (S.drawing) U.splice(S.at ?? U.length, 0, S.drawing);
   U.forEach((l, i) => {
     const c = l.c;
-    if (l.pts.length >= 2) L.push({ type: 'Feature', geometry: { type: 'LineString', coordinates: curve(l.pts.map(p => p.ll)) }, properties: { c, dash: false } });
+    if (l.pts.length >= 2) L.push({ type: 'Feature', geometry: { type: 'LineString', coordinates: shapeOf(l).coords }, properties: { c, dash: false } });
     l.pts.forEach(p => {
       P.push({ type: 'Feature', geometry: { type: 'Point', coordinates: p.ll }, properties: { c, u: true, name: p.name || '' } });
       if (!p.existing) { const w = circle(p.ll, M.accessMin * M.walkMPerMin / M.detour); w.properties.c = c; W.push(w); }
@@ -747,7 +843,10 @@ map.on('click', e => {
     const s = snap(ll);
     const pts = S.drawing.pts;
     if (s && pts.length && metres(s[1], pts[pts.length - 1].ll) < 1) return;
-    pts.push(s ? { ll: s[1], name: s[0], existing: true } : { ll, name: 'New station near ' + nbName(ll) });
+    const mpp = 156543 * Math.cos(ll[1] * Math.PI / 180) / Math.pow(2, map.getZoom());   // metres a pixel
+    const on = !s && S.follow && nearestOnStreet(ll, Math.min(500, Math.max(150, 12 * mpp)));       // a new station sits on the arterial it's beside
+    const at = on ? on[0] : ll;
+    pts.push(s ? { ll: s[1], name: s[0], existing: true } : { ll: at, name: 'New station near ' + nbName(at) });
     drawMsg();
     if (pts.length >= 2) recompute(); else paint();
     return;
@@ -756,13 +855,13 @@ map.on('click', e => {
   const box = [[e.point.x - 10, e.point.y - 10], [e.point.x + 10, e.point.y + 10]];
   const st = map.queryRenderedFeatures(box, { layers: ['stations'] })[0];
   if (st) {
-    const ll = st.geometry.coordinates;
-    const mine = S.lines.findIndex(l => metres(l.pts[0].ll, ll) < 1 || metres(l.pts[l.pts.length - 1].ll, ll) < 1);
+    const ll = (snap(st.geometry.coordinates) || [0, st.geometry.coordinates])[1];
+    const mine = S.lines.findIndex(l => metres(l.pts[0].ll, ll) < 30 || metres(l.pts[l.pts.length - 1].ll, ll) < 30);
     // The end of a line that is open today (or being built, when those are on): extend that line.
-    const base = D.lines.find(b => (!b.building || S.building) && [b.stations[0], b.stations[b.stations.length - 1]].some(t => metres([t[1], t[2]], ll) < 1));
+    const base = D.lines.find(b => (!b.building || S.building) && [b.stations[0], b.stations[b.stations.length - 1]].some(t => metres([t[1], t[2]], ll) < 30));
     if (mine >= 0) {
       const l = S.lines.splice(mine, 1)[0];
-      if (!l.ext && metres(l.pts[0].ll, ll) < 1) l.pts.reverse();   // an extension always grows from its far end
+      if (!l.ext && metres(l.pts[0].ll, ll) < 30) l.pts.reverse();   // an extension always grows from its far end
       startDraw(l); S.at = mine;
     } else if (base) {
       startDraw({ kind: base.kind, ext: base.id, c: base.color, n: base.short, pts: [{ ll, name: st.properties.name, existing: true }] });
@@ -808,6 +907,8 @@ $('lines').addEventListener('click', e => { const i = e.target.dataset.del; if (
 $('clear').onclick = () => { S.lines = []; recompute(); };
 $('share').onclick = async () => { try { await navigator.clipboard.writeText(location.href); $('share').textContent = 'Link copied'; setTimeout(() => $('share').textContent = 'Copy link to this plan', 1800); } catch (e) {} };
 $('building').onchange = e => { S.building = e.target.checked; recompute(); };
+$('follow').checked = S.follow;
+$('follow').onchange = e => { S.follow = e.target.checked; recompute(); };
 document.querySelectorAll('.seg').forEach(seg => seg.addEventListener('click', e => {
   const v = e.target.closest('button')?.dataset.v; if (!v) return;
   if (seg.id === 'access') S.access = v; else if (seg.id === 'lens') S.lens = v; else S.when = v;
