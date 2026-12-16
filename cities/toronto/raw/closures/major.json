@@ -1,48 +1,92 @@
 {
-"fetched": "2026-12-14T15:43",
+"fetched": "2026-12-15T19:14",
 "source": "https://secure.toronto.ca/opendata/cart/road_restrictions/v3?format=json",
 "permits": [
 {
-"id": "Tor-RD52026-8119",
-"street": "Bloor St W",
-"extent": "Bloor St W 25 m East of Aukland Rd to 38 m West of Hepc",
+"id": "Tor-RD1H2026-2551-2",
+"street": "Dupont St",
+"extent": "Dupont St from Huron St to St George St",
 "kind": "closed",
 "both": true,
-"start": "2026-12-08T09:00",
-"end": "2026-12-15T16:00",
-"hours": "09:00\u201316:00",
+"start": "2026-12-02T07:00",
+"end": "2027-01-31T17:00",
+"hours": "07:00\u201317:00",
 "days": "weekdays",
-"who": "Aqua Tech Solutions Inc",
-"desc": "City Contract -- 23TR-OM-502-A2-ER - EMERGENCY REPAIRS",
+"who": "Entera Utility Contractors",
+"desc": "chamber rebuild",
 "roadClass": "Major Arterial Road",
 "coords": [
 [
--79.54029,
-43.64071
+-79.40473,
+43.67534
 ],
 [
--79.54058,
-43.64064
+-79.40416,
+43.67547
 ],
 [
--79.54058,
-43.64064
+-79.40416,
+43.67547
 ],
 [
--79.54082,
-43.64059
+-79.4036,
+43.67559
+]
+]
+},
+{
+"id": "Tor-RD1H2026-2518-5",
+"street": "Yonge St",
+"extent": "Yonge St 25 m South of Scrivener Sq to 23 m South of Marlborough Ave",
+"kind": "closed",
+"both": true,
+"start": "2026-12-14T07:00",
+"end": "2026-12-23T16:30",
+"hours": "07:00\u201316:30",
+"days": "weekdays",
+"who": "Powerline Plus Ltd",
+"desc": "Installation of duct banks through open cut excavation.",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.39088,
+43.68029
 ],
 [
--79.54082,
-43.64059
+-79.39073,
+43.6799
 ],
 [
--79.54098,
-43.64056
+-79.39073,
+43.6799
 ],
 [
--79.54127,
-43.64049
+-79.39065,
+43.6797
+]
+]
+},
+{
+"id": "Tor-RD52026-8341-1",
+"street": "Lawrence Ave W",
+"extent": "Lawrence Ave W 25 m West of Brookhaven Dr to Chiswick Ave",
+"kind": "closed",
+"both": true,
+"start": "2026-12-21T09:00",
+"end": "2026-12-31T16:00",
+"hours": "09:00\u201316:00",
+"days": "weekdays",
+"who": "Aqua Tech Solutions Inc.",
+"desc": "Clean & Flush- Sewer Maintenance",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.49698,
+43.7043
+],
+[
+-79.49773,
+43.70413
 ]
 ]
 },
@@ -99,38 +143,6 @@
 ]
 },
 {
-"id": "Tor-RD1H2026-2518-5",
-"street": "Yonge St",
-"extent": "Yonge St 25 m South of Scrivener Sq to 23 m South of Marlborough Ave",
-"kind": "closed",
-"both": true,
-"start": "2026-12-14T07:00",
-"end": "2026-12-23T16:30",
-"hours": "07:00\u201316:30",
-"days": "weekdays",
-"who": "Powerline Plus Ltd",
-"desc": "Installation of duct banks through open cut excavation.",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.39088,
-43.68029
-],
-[
--79.39073,
-43.6799
-],
-[
--79.39073,
-43.6799
-],
-[
--79.39065,
-43.6797
-]
-]
-},
-{
 "id": "Tor-RD52026-8245-2",
 "street": "Dupont St",
 "extent": "Dupont St 20 m West of Osler St to 37 m East of Osler St",
@@ -159,38 +171,6 @@
 [
 -79.45615,
 43.66465
-]
-]
-},
-{
-"id": "Tor-RD1H2026-2551-2",
-"street": "Dupont St",
-"extent": "Dupont St from Huron St to St George St",
-"kind": "closed",
-"both": true,
-"start": "2026-12-02T07:00",
-"end": "2027-01-31T17:00",
-"hours": "07:00\u201317:00",
-"days": "weekdays",
-"who": "Entera Utility Contractors",
-"desc": "chamber rebuild",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.40473,
-43.67534
-],
-[
--79.40416,
-43.67547
-],
-[
--79.40416,
-43.67547
-],
-[
--79.4036,
-43.67559
 ]
 ]
 },
