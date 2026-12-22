@@ -1,5 +1,5 @@
 {
-"fetched": "2026-12-21T06:43",
+"fetched": "2026-12-22T06:26",
 "source": "https://secure.toronto.ca/opendata/cart/road_restrictions/v3?format=json",
 "permits": [
 {
@@ -143,9 +143,9 @@
 ]
 },
 {
-"id": "Tor-RD042026-885-1",
-"street": "Danforth Ave",
-"extent": "Danforth Ave 34 m East of Ln E Pape S Danforth to Pape Ave",
+"id": "Tor-RD042026-885-3",
+"street": "Gertrude Pl",
+"extent": "Gertrude Pl at Pape Ave to 25 m West of Muriel Ave",
 "kind": "narrowed",
 "both": true,
 "start": "2026-07-01T00:00",
@@ -154,23 +154,15 @@
 "days": "daily",
 "who": "GREEN INFRASTRUCTURE PARTNERS INC.",
 "desc": "This is a very short duration closure for taking reading of instruments at the road.",
-"roadClass": "Major Arterial Road",
+"roadClass": "Local Road",
 "coords": [
 [
--79.34396,
-43.67913
+-79.34543,
+43.68044
 ],
 [
--79.34437,
-43.67905
-],
-[
--79.34437,
-43.67905
-],
-[
--79.34484,
-43.67895
+-79.3449,
+43.68054
 ]
 ]
 },
@@ -219,6 +211,38 @@
 ]
 },
 {
+"id": "Tor-RD042026-885-1",
+"street": "Danforth Ave",
+"extent": "Danforth Ave 34 m East of Ln E Pape S Danforth to Pape Ave",
+"kind": "narrowed",
+"both": true,
+"start": "2026-07-01T00:00",
+"end": "2026-12-31T23:59",
+"hours": "24h",
+"days": "daily",
+"who": "GREEN INFRASTRUCTURE PARTNERS INC.",
+"desc": "This is a very short duration closure for taking reading of instruments at the road.",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.34396,
+43.67913
+],
+[
+-79.34437,
+43.67905
+],
+[
+-79.34437,
+43.67905
+],
+[
+-79.34484,
+43.67895
+]
+]
+},
+{
 "id": "Tor-RD042026-1560-1",
 "street": "Eglinton Ave W",
 "extent": "Eglinton Ave W 196 m West of Islington Ave to 150 m East of Bemersyde Dr",
@@ -247,26 +271,30 @@
 ]
 },
 {
-"id": "Tor-RD042026-885-3",
-"street": "Gertrude Pl",
-"extent": "Gertrude Pl at Pape Ave to 25 m West of Muriel Ave",
+"id": "Tor-RD042026-1618-1",
+"street": "University Ave",
+"extent": "University Ave 25 m North of Queen St W to 93 m South of Armoury St",
 "kind": "narrowed",
-"both": true,
-"start": "2026-07-01T00:00",
-"end": "2026-12-31T23:59",
-"hours": "24h",
-"days": "daily",
-"who": "GREEN INFRASTRUCTURE PARTNERS INC.",
-"desc": "This is a very short duration closure for taking reading of instruments at the road.",
-"roadClass": "Local Road",
+"both": false,
+"start": "2026-12-21T21:00",
+"end": "2026-12-24T05:00",
+"hours": null,
+"days": null,
+"who": "Ontario Transit Group",
+"desc": "Investigation of TTC structure in University Ave. area, north of Queen St. W. Investigation requires full closure of the road. Nightly, 9:00pm to 5:00am. Crew to set up closure at 11:00pm or later on any evening with events (large concerts, sporting events).",
+"roadClass": "Major Arterial Road",
 "coords": [
 [
--79.34543,
-43.68044
+-79.38672,
+43.65107
 ],
 [
--79.3449,
-43.68054
+-79.387,
+43.65176
+],
+[
+-79.38724,
+43.6523
 ]
 ]
 },
@@ -295,30 +323,234 @@
 ]
 },
 {
-"id": "Tor-RD042026-1618-1",
-"street": "University Ave",
-"extent": "University Ave 25 m North of Queen St W to 93 m South of Armoury St",
+"id": "Tor-RD042026-1626-3",
+"street": "Jarvis St",
+"extent": "Jarvis St 14 m North of Queen St E to 3 m North of Queen St E",
 "kind": "narrowed",
 "both": false,
-"start": "2026-12-21T21:00",
-"end": "2026-12-24T05:00",
-"hours": null,
-"days": null,
+"start": "2026-12-22T10:00",
+"end": "2026-12-22T15:00",
+"hours": "10:00\u201315:00",
+"days": "daily",
 "who": "Ontario Transit Group",
-"desc": "Investigation of TTC structure in University Ave. area, north of Queen St. W. Investigation requires full closure of the road. Nightly, 9:00pm to 5:00am. Crew to set up closure at 11:00pm or later on any evening with events (large concerts, sporting events).",
+"desc": "Installation of GIMP instrumentation along Mutual St., Queen St. E., and Jarvis St. Work to be performed during daytime hours and primarily in curb lanes, with minimal impact to traffic. Flaggers and paid duty officer to assist with closures and traffic control during installations. One closure at a time. Closures will not be performed simultaneously. Crew will move to area which has the least impact or is available to work that day.",
 "roadClass": "Major Arterial Road",
 "coords": [
 [
--79.38672,
-43.65107
+-79.37327,
+43.65384
 ],
 [
--79.387,
-43.65176
+-79.37323,
+43.65374
+]
+]
+},
+{
+"id": "Tor-RD042026-1626-2",
+"street": "Queen St E",
+"extent": "Queen St E 2 m East of Mutual St to 7 m West of Jarvis St",
+"kind": "narrowed",
+"both": true,
+"start": "2026-12-22T10:00",
+"end": "2026-12-22T15:00",
+"hours": "10:00\u201315:00",
+"days": "daily",
+"who": "Ontario Transit Group",
+"desc": "Installation of GIMP instrumentation along Mutual St., Queen St. E., and Jarvis St. Work to be performed during daytime hours and primarily in curb lanes, with minimal impact to traffic. Flaggers and paid duty officer to assist with closures and traffic control during installations. One closure at a time. Closures will not be performed simultaneously. Crew will move to area which has the least impact or is available to work that day.",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.37426,
+43.65349
 ],
 [
--79.38724,
-43.6523
+-79.3733,
+43.6537
+]
+]
+},
+{
+"id": "Tor-RD042026-1626-1",
+"street": "Mutual St",
+"extent": "Mutual St 14 m North of Queen St E to 3 m North of Queen St E",
+"kind": "narrowed",
+"both": false,
+"start": "2026-12-22T09:00",
+"end": "2026-12-22T17:00",
+"hours": "09:00\u201317:00",
+"days": "daily",
+"who": "Ontario Transit Group",
+"desc": "Installation of GIMP instrumentation along Mutual St., Queen St. E., and Jarvis St. Work to be performed during daytime hours and primarily in curb lanes, with minimal impact to traffic. Flaggers and paid duty officer to assist with closures and traffic control during installations. One closure at a time. Closures will not be performed simultaneously. Crew will move to area which has the least impact or is available to work that day.",
+"roadClass": "Local Road",
+"coords": [
+[
+-79.37433,
+43.6536
+],
+[
+-79.37429,
+43.65351
+]
+]
+},
+{
+"id": "Tor-RD042026-1562-1",
+"street": "Wallace Ave",
+"extent": "Wallace Ave 33 m West of Ln 2 W Lansdowne S Wallace to 2 m East of Rankin Cres",
+"kind": "narrowed",
+"both": false,
+"start": "2026-12-07T07:00",
+"end": "2026-12-23T19:00",
+"hours": "07:00\u201319:00",
+"days": "weekdays",
+"who": "Graham Construction and Engineering LP",
+"desc": "- install electrical conduits, light pole base, handwell; Civil works including curb and sidewalk removal, supply and installation of asphalt, planting soil, planting, new hardscape works (concrete paving and curbs), beacon foundation and installation",
+"roadClass": "Local Road",
+"coords": [
+[
+-79.44632,
+43.66193
+],
+[
+-79.44681,
+43.66183
+],
+[
+-79.44681,
+43.66183
+],
+[
+-79.44745,
+43.66169
+]
+]
+},
+{
+"id": "Tor-RD042026-1562-2",
+"street": "Wallace Ave",
+"extent": "Wallace Ave 33 m West of Ln 2 W Lansdowne S Wallace to Rankin Cres",
+"kind": "narrowed",
+"both": false,
+"start": "2026-12-07T07:00",
+"end": "2026-12-23T19:00",
+"hours": "07:00\u201319:00",
+"days": "weekdays",
+"who": "Graham Construction and Engineering LP",
+"desc": "- install electrical conduits, light pole base, handwell; Civil works including curb and sidewalk removal, supply and installation of asphalt, planting soil, planting, new hardscape works (concrete paving and curbs), beacon foundation and installation",
+"roadClass": "Local Road",
+"coords": [
+[
+-79.44632,
+43.66193
+],
+[
+-79.44681,
+43.66183
+],
+[
+-79.44681,
+43.66183
+],
+[
+-79.44747,
+43.66168
+]
+]
+},
+{
+"id": "Tor-RD042026-1616",
+"street": "Sammon Ave",
+"extent": "Sammon Ave at Ln E Pape N Sammon to 10 m East of Pape Ave",
+"kind": "narrowed",
+"both": false,
+"start": "2026-12-21T08:00",
+"end": "2026-12-23T17:00",
+"hours": "08:00\u201317:00",
+"days": "daily",
+"who": "GIP Construction Engineering (GCE)",
+"desc": "Installation of Vibrating Wire Piezometer as per Geotechnical Instrumentation and Monitoring Plan to support the construction of Sammon Station.",
+"roadClass": "Local Road",
+"coords": [
+[
+-79.34641,
+43.68452
+],
+[
+-79.3468,
+43.68445
+]
+]
+},
+{
+"id": "Tor-RD042026-1593-2",
+"street": "Logan Ave",
+"extent": "Logan Ave at Ln N Dundas W Logan to 66 m North of C N R",
+"kind": "narrowed",
+"both": false,
+"start": "2026-12-14T07:00",
+"end": "2026-12-31T17:00",
+"hours": "07:00\u201317:00",
+"days": "weekdays",
+"who": "Dufferin Construction Company",
+"desc": "stripping the false deck of the new railway bridge requires a flagging operation, road restoration, street ligthing works",
+"roadClass": "Local Road",
+"coords": [
+[
+-79.34391,
+43.66403
+],
+[
+-79.34409,
+43.66444
+],
+[
+-79.3443,
+43.66495
+],
+[
+-79.3443,
+43.66495
+],
+[
+-79.34453,
+43.66552
+]
+]
+},
+{
+"id": "Tor-RD042026-1593-1",
+"street": "Logan Ave",
+"extent": "Logan Ave 40 m North of Ln N Dundas W Logan to 56 m North of C N R",
+"kind": "narrowed",
+"both": false,
+"start": "2026-12-14T07:00",
+"end": "2026-12-31T17:00",
+"hours": "07:00\u201317:00",
+"days": "weekdays",
+"who": "Dufferin Construction Company",
+"desc": "stripping the false deck of the new railway bridge requires a flagging operation, road restoration, street ligthing works",
+"roadClass": "Local Road",
+"coords": [
+[
+-79.34406,
+43.66437
+],
+[
+-79.34409,
+43.66444
+],
+[
+-79.3443,
+43.66495
+],
+[
+-79.3443,
+43.66495
+],
+[
+-79.3445,
+43.66544
 ]
 ]
 },
@@ -391,138 +623,110 @@
 ]
 },
 {
-"id": "Tor-RD042026-1562-1",
-"street": "Wallace Ave",
-"extent": "Wallace Ave 33 m West of Ln 2 W Lansdowne S Wallace to 2 m East of Rankin Cres",
-"kind": "narrowed",
-"both": false,
-"start": "2026-12-07T07:00",
-"end": "2026-12-23T19:00",
-"hours": "07:00\u201319:00",
-"days": "weekdays",
-"who": "Graham Construction and Engineering LP",
-"desc": "- install electrical conduits, light pole base, handwell; Civil works including curb and sidewalk removal, supply and installation of asphalt, planting soil, planting, new hardscape works (concrete paving and curbs), beacon foundation and installation",
-"roadClass": "Local Road",
+"id": "Tor-RDAR2024-6525-2",
+"street": "Queen St W",
+"extent": "Queen St W 43m West of Yonge St",
+"kind": "closed",
+"both": true,
+"start": "2026-01-01T00:00",
+"end": "2026-12-31T23:59",
+"hours": "24h",
+"days": "daily",
+"who": "Ontario Transit Group",
+"desc": "Extension of Queen Station Site Staging RoDARS. Southbound curb lane closed through/adjacent to Queen St. E. and Victoria St. intersection. Queen St. fully closed between Victoria St. and Bay St. Permit extension requested but not yet issued.",
+"roadClass": "Major Arterial Road",
 "coords": [
 [
--79.44632,
-43.66193
-],
-[
--79.44681,
-43.66183
-],
-[
--79.44681,
-43.66183
-],
-[
--79.44745,
-43.66169
+-79.37977,
+43.65233
 ]
 ]
 },
 {
-"id": "Tor-RD042026-1562-2",
-"street": "Wallace Ave",
-"extent": "Wallace Ave 33 m West of Ln 2 W Lansdowne S Wallace to Rankin Cres",
-"kind": "narrowed",
+"id": "Tor-RDAR2024-6525-1",
+"street": "James St",
+"extent": "James St 23m North of Queen St W",
+"kind": "closed",
 "both": false,
-"start": "2026-12-07T07:00",
-"end": "2026-12-23T19:00",
-"hours": "07:00\u201319:00",
-"days": "weekdays",
-"who": "Graham Construction and Engineering LP",
-"desc": "- install electrical conduits, light pole base, handwell; Civil works including curb and sidewalk removal, supply and installation of asphalt, planting soil, planting, new hardscape works (concrete paving and curbs), beacon foundation and installation",
+"start": "2026-01-01T00:00",
+"end": "2026-12-31T23:59",
+"hours": "24h",
+"days": "daily",
+"who": "Ontario Transit Group",
+"desc": "Extension of Queen Station Site Staging RoDARS. Southbound curb lane closed through/adjacent to Queen St. E. and Victoria St. intersection. Queen St. fully closed between Victoria St. and Bay St. Permit extension requested but not yet issued.",
 "roadClass": "Local Road",
 "coords": [
 [
--79.44632,
-43.66193
-],
-[
--79.44681,
-43.66183
-],
-[
--79.44681,
-43.66183
-],
-[
--79.44747,
-43.66168
+-79.38083,
+43.65233
 ]
 ]
 },
 {
-"id": "Tor-RD042026-1593-1",
-"street": "Logan Ave",
-"extent": "Logan Ave 40 m North of Ln N Dundas W Logan to 56 m North of C N R",
+"id": "Tor-RD042026-379",
+"street": "Simcoe St",
+"extent": "Simcoe St 3 m South of Ln S Queen W Simcoe to 3 m South of Queen St W",
 "kind": "narrowed",
 "both": false,
-"start": "2026-12-14T07:00",
-"end": "2026-12-31T17:00",
-"hours": "07:00\u201317:00",
-"days": "weekdays",
-"who": "Dufferin Construction Company",
-"desc": "stripping the false deck of the new railway bridge requires a flagging operation, road restoration, street ligthing works",
+"start": "2026-04-04T00:00",
+"end": "2026-12-31T23:59",
+"hours": "24h",
+"days": "daily",
+"who": "Ontario Transit Group",
+"desc": "Full closure of Simcoe St. for bollard removal, curb cutting, and line painting. Pedestrian sidewalk to remain open on eastern side of Simcoe. Northbound bicycle lane open.",
 "roadClass": "Local Road",
 "coords": [
 [
--79.34406,
-43.66437
+-79.38727,
+43.65025
 ],
 [
--79.34409,
-43.66444
+-79.38728,
+43.65027
 ],
 [
--79.3443,
-43.66495
+-79.38728,
+43.65027
 ],
 [
--79.3443,
-43.66495
-],
-[
--79.3445,
-43.66544
+-79.38743,
+43.65062
 ]
 ]
 },
 {
-"id": "Tor-RD042026-1593-2",
-"street": "Logan Ave",
-"extent": "Logan Ave at Ln N Dundas W Logan to 66 m North of C N R",
+"id": "Tor-RD042026-1625",
+"street": "University Ave",
+"extent": "University Ave 19 m North of Queen St W to Armoury St",
 "kind": "narrowed",
-"both": false,
-"start": "2026-12-14T07:00",
-"end": "2026-12-31T17:00",
-"hours": "07:00\u201317:00",
-"days": "weekdays",
-"who": "Dufferin Construction Company",
-"desc": "stripping the false deck of the new railway bridge requires a flagging operation, road restoration, street ligthing works",
-"roadClass": "Local Road",
+"both": true,
+"start": "2026-12-23T21:00",
+"end": "2026-12-24T05:00",
+"hours": "21:00\u201305:00",
+"days": "daily",
+"who": "Ontario Transit Group",
+"desc": "Bicycle line painting. Southbound cycle track to be converted to shared northbound/southbound while the northbound cycle track is closed due to ongoing TTC Connection works.",
+"roadClass": "Major Arterial Road",
 "coords": [
 [
--79.34391,
-43.66403
+-79.3867,
+43.65102
 ],
 [
--79.34409,
-43.66444
+-79.387,
+43.65176
 ],
 [
--79.3443,
-43.66495
+-79.38725,
+43.65231
 ],
 [
--79.3443,
-43.66495
+-79.38755,
+43.65303
 ],
 [
--79.34453,
-43.66552
+-79.38757,
+43.6531
 ]
 ]
 },
@@ -655,30 +859,6 @@
 ]
 },
 {
-"id": "Tor-RD042026-1610-1",
-"street": "Pape Ave",
-"extent": "Pape Ave 15 m North of Cosburn Ave to Cosburn Ave",
-"kind": "narrowed",
-"both": false,
-"start": "2026-12-22T09:00",
-"end": "2026-12-23T15:00",
-"hours": "09:00\u201315:00",
-"days": "daily",
-"who": "Pape North Connect",
-"desc": "Short Duration Closure, Less than one hour. PDO present on site at all times. Signal works",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.34886,
-43.68956
-],
-[
--79.34882,
-43.68943
-]
-]
-},
-{
 "id": "Tor-RD042026-1610-2",
 "street": "Pape Ave",
 "extent": "Pape Ave 23 m South of Cosburn Ave to 12 m South of Cosburn Ave",
@@ -703,26 +883,26 @@
 ]
 },
 {
-"id": "Tor-RD042026-1616",
-"street": "Sammon Ave",
-"extent": "Sammon Ave at Ln E Pape N Sammon to 10 m East of Pape Ave",
+"id": "Tor-RD042026-1610-1",
+"street": "Pape Ave",
+"extent": "Pape Ave 15 m North of Cosburn Ave to Cosburn Ave",
 "kind": "narrowed",
 "both": false,
-"start": "2026-12-21T08:00",
-"end": "2026-12-23T17:00",
-"hours": "08:00\u201317:00",
+"start": "2026-12-22T09:00",
+"end": "2026-12-23T15:00",
+"hours": "09:00\u201315:00",
 "days": "daily",
-"who": "GIP Construction Engineering (GCE)",
-"desc": "Installation of Vibrating Wire Piezometer as per Geotechnical Instrumentation and Monitoring Plan to support the construction of Sammon Station.",
-"roadClass": "Local Road",
+"who": "Pape North Connect",
+"desc": "Short Duration Closure, Less than one hour. PDO present on site at all times. Signal works",
+"roadClass": "Major Arterial Road",
 "coords": [
 [
--79.34641,
-43.68452
+-79.34886,
+43.68956
 ],
 [
--79.3468,
-43.68445
+-79.34882,
+43.68943
 ]
 ]
 },
@@ -931,30 +1111,6 @@
 ]
 },
 {
-"id": "Tor-RD042026-311-1",
-"street": "Eglinton Ave E",
-"extent": "Eglinton Ave E 19 m East of Holly St to 55 m East of Holly St",
-"kind": "narrowed",
-"both": true,
-"start": "2026-08-28T00:00",
-"end": "2027-02-26T23:59",
-"hours": "24h",
-"days": "daily",
-"who": "Powerline Plus LTD.",
-"desc": "Civil / Underground Electrical",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.39657,
-43.70711
-],
-[
--79.39614,
-43.70719
-]
-]
-},
-{
 "id": "Tor-RD042026-311-2",
 "street": "Eglinton Ave E",
 "extent": "Eglinton Ave E 4 m West of Holly St to 10 m East of Cowbell Lane",
@@ -975,6 +1131,30 @@
 [
 -79.39736,
 43.70695
+]
+]
+},
+{
+"id": "Tor-RD042026-311-1",
+"street": "Eglinton Ave E",
+"extent": "Eglinton Ave E 19 m East of Holly St to 55 m East of Holly St",
+"kind": "narrowed",
+"both": true,
+"start": "2026-08-28T00:00",
+"end": "2027-02-26T23:59",
+"hours": "24h",
+"days": "daily",
+"who": "Powerline Plus LTD.",
+"desc": "Civil / Underground Electrical",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.39657,
+43.70711
+],
+[
+-79.39614,
+43.70719
 ]
 ]
 },
@@ -1071,30 +1251,6 @@
 ]
 },
 {
-"id": "Tor-RD042026-1514-2",
-"street": "Eglinton Ave E",
-"extent": "Eglinton Ave E 11 m Northeast of Don Mills Rd to 27 m Northeast of Don Mills Rd",
-"kind": "narrowed",
-"both": false,
-"start": "2026-12-01T04:00",
-"end": "2027-01-16T23:59",
-"hours": "24h",
-"days": "daily",
-"who": "Trillium Guideway Partners",
-"desc": "Ontario Line Elevated Guideway and Stations: The scope of work for the contract includes: three kilometres of an elevated guideway; five elevated stations (Riverside-Leslieville, Gerrard, Thorncliffe Park, Flemington Park, Science Centre); and two emergency egress buildings. Additionally, there are interfaces with the Maintenance and Storage Facility; Eglinton Crosstown LRT Line 5; and other sections/contracts of the Ontario Line project.",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.33875,
-43.72054
-],
-[
--79.33857,
-43.7206
-]
-]
-},
-{
 "id": "Tor-RD042026-1514-1",
 "street": "Eglinton Ave E",
 "extent": "Eglinton Ave E 62 m Northeast of Mike Palmateer Rd to 69 m Southwest of Don Mills Rd",
@@ -1115,6 +1271,30 @@
 [
 -79.33967,
 43.72026
+]
+]
+},
+{
+"id": "Tor-RD042026-1514-2",
+"street": "Eglinton Ave E",
+"extent": "Eglinton Ave E 11 m Northeast of Don Mills Rd to 27 m Northeast of Don Mills Rd",
+"kind": "narrowed",
+"both": false,
+"start": "2026-12-01T04:00",
+"end": "2027-01-16T23:59",
+"hours": "24h",
+"days": "daily",
+"who": "Trillium Guideway Partners",
+"desc": "Ontario Line Elevated Guideway and Stations: The scope of work for the contract includes: three kilometres of an elevated guideway; five elevated stations (Riverside-Leslieville, Gerrard, Thorncliffe Park, Flemington Park, Science Centre); and two emergency egress buildings. Additionally, there are interfaces with the Maintenance and Storage Facility; Eglinton Crosstown LRT Line 5; and other sections/contracts of the Ontario Line project.",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.33875,
+43.72054
+],
+[
+-79.33857,
+43.7206
 ]
 ]
 },
@@ -1155,30 +1335,6 @@
 ]
 },
 {
-"id": "Tor-RD042026-1491-2",
-"street": "Carlaw Ave",
-"extent": "Carlaw Ave from Gerrard St E to C N R",
-"kind": "narrowed",
-"both": false,
-"start": "2026-12-01T00:00",
-"end": "2026-12-24T23:59",
-"hours": "24h",
-"days": "daily",
-"who": "Trillium Guideway Partners",
-"desc": "Ontario Line Elevated Guideway and Stations: The scope of work for the contract includes: three kilometres of an elevated guideway; five elevated stations (Riverside-Leslieville, Gerrard, Thorncliffe Park, Flemington Park, Science Centre); and two emergency egress buildings. Additionally, there are interfaces with the Maintenance and Storage Facility; Eglinton Crosstown LRT Line 5; and other sections/contracts of the Ontario Line project.",
-"roadClass": "Minor Arterial Road",
-"coords": [
-[
--79.34276,
-43.66763
-],
-[
--79.34265,
-43.66734
-]
-]
-},
-{
 "id": "Tor-RD042026-1491-1",
 "street": "Carlaw Ave",
 "extent": "Carlaw Ave 34 m North of Gerrard St E to Gerrard St E",
@@ -1199,6 +1355,30 @@
 [
 -79.34276,
 43.66763
+]
+]
+},
+{
+"id": "Tor-RD042026-1491-2",
+"street": "Carlaw Ave",
+"extent": "Carlaw Ave from Gerrard St E to C N R",
+"kind": "narrowed",
+"both": false,
+"start": "2026-12-01T00:00",
+"end": "2026-12-24T23:59",
+"hours": "24h",
+"days": "daily",
+"who": "Trillium Guideway Partners",
+"desc": "Ontario Line Elevated Guideway and Stations: The scope of work for the contract includes: three kilometres of an elevated guideway; five elevated stations (Riverside-Leslieville, Gerrard, Thorncliffe Park, Flemington Park, Science Centre); and two emergency egress buildings. Additionally, there are interfaces with the Maintenance and Storage Facility; Eglinton Crosstown LRT Line 5; and other sections/contracts of the Ontario Line project.",
+"roadClass": "Minor Arterial Road",
+"coords": [
+[
+-79.34276,
+43.66763
+],
+[
+-79.34265,
+43.66734
 ]
 ]
 },
@@ -1239,30 +1419,6 @@
 ]
 },
 {
-"id": "Tor-RD042026-1502-1",
-"street": "Kipling Ave",
-"extent": "Kipling Ave 25 m South of Dryden Way to Eglinton Ave W",
-"kind": "narrowed",
-"both": false,
-"start": "2026-11-23T09:00",
-"end": "2027-01-08T16:00",
-"hours": "24h",
-"days": "daily",
-"who": "West End Connectors",
-"desc": "https://www.metrolinx.com/en/projects-and-programs/eglinton-crosstown-west-extension",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.55103,
-43.67749
-],
-[
--79.55089,
-43.67718
-]
-]
-},
-{
 "id": "Tor-RD042026-1502-2",
 "street": "Eglinton Ave W",
 "extent": "Eglinton Ave W at Kipling Ave to 64 m West of Kipling Ave",
@@ -1283,6 +1439,30 @@
 [
 -79.55165,
 43.677
+]
+]
+},
+{
+"id": "Tor-RD042026-1502-1",
+"street": "Kipling Ave",
+"extent": "Kipling Ave 25 m South of Dryden Way to Eglinton Ave W",
+"kind": "narrowed",
+"both": false,
+"start": "2026-11-23T09:00",
+"end": "2027-01-08T16:00",
+"hours": "24h",
+"days": "daily",
+"who": "West End Connectors",
+"desc": "https://www.metrolinx.com/en/projects-and-programs/eglinton-crosstown-west-extension",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.55103,
+43.67749
+],
+[
+-79.55089,
+43.67718
 ]
 ]
 },
@@ -1495,6 +1675,30 @@
 ]
 },
 {
+"id": "Tor-RD042026-1455-1",
+"street": "Overlea Blvd",
+"extent": "Overlea Blvd 19 m Southwest of Thorncliffe Park Dr to 22 m Northeast of Leaside Park Dr",
+"kind": "narrowed",
+"both": false,
+"start": "2026-11-03T00:00",
+"end": "2027-04-23T23:59",
+"hours": "24h",
+"days": "daily",
+"who": "Trillium Guideway Partners",
+"desc": "Ontario Line Elevated Guideway and Stations: The scope of work for the contract includes: three kilometres of an elevated guideway; five elevated stations (Riverside-Leslieville, Gerrard, Thorncliffe Park, Flemington Park, Science Centre); and two emergency egress buildings. Additionally, there are interfaces with the Maintenance and Storage Facility; Eglinton Crosstown LRT Line 5; and other sections/contracts of the Ontario Line project.",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.34999,
+43.7049
+],
+[
+-79.3515,
+43.70344
+]
+]
+},
+{
 "id": "Tor-RD042026-1455-2",
 "street": "Overlea Blvd",
 "extent": "Overlea Blvd 14 m Southwest of Leaside Park Dr to 19 m Northeast of Millwood Rd",
@@ -1535,30 +1739,6 @@
 [
 -79.35273,
 43.70207
-]
-]
-},
-{
-"id": "Tor-RD042026-1455-1",
-"street": "Overlea Blvd",
-"extent": "Overlea Blvd 19 m Southwest of Thorncliffe Park Dr to 22 m Northeast of Leaside Park Dr",
-"kind": "narrowed",
-"both": false,
-"start": "2026-11-03T00:00",
-"end": "2027-04-23T23:59",
-"hours": "24h",
-"days": "daily",
-"who": "Trillium Guideway Partners",
-"desc": "Ontario Line Elevated Guideway and Stations: The scope of work for the contract includes: three kilometres of an elevated guideway; five elevated stations (Riverside-Leslieville, Gerrard, Thorncliffe Park, Flemington Park, Science Centre); and two emergency egress buildings. Additionally, there are interfaces with the Maintenance and Storage Facility; Eglinton Crosstown LRT Line 5; and other sections/contracts of the Ontario Line project.",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.34999,
-43.7049
-],
-[
--79.3515,
-43.70344
 ]
 ]
 },
@@ -1647,9 +1827,9 @@
 ]
 },
 {
-"id": "Tor-RD042026-1213-4",
-"street": "Mack Ave",
-"extent": "Mack Ave at Birchmount Rd to 3 m West of Birchmount Rd",
+"id": "Tor-RD042026-1213-3",
+"street": "Birchmount Rd",
+"extent": "Birchmount Rd at Mack Ave to 2 m South of Mack Ave",
 "kind": "narrowed",
 "both": false,
 "start": "2026-09-14T00:01",
@@ -1658,15 +1838,15 @@
 "days": "daily",
 "who": "ONxpress Civils Contractor GP",
 "desc": "The Long-term closure is to cover Stage 1 (east side of Birchmount Bridge) advanced works, Support of Excavation (SOE) works, and associated activities, including, but not limited to, site preparation, demolition, excavation support, and shoring works. In spite of the PXO is part of this work but is also submitted as additional SOP permit as per discussion with the city and we attached the permit and supporting documents for your easy reference.",
-"roadClass": "Local Road",
+"roadClass": "Minor Arterial Road",
 "coords": [
 [
 -79.26588,
 43.70159
 ],
 [
--79.26591,
-43.70158
+-79.26587,
+43.70157
 ]
 ]
 },
@@ -1711,9 +1891,9 @@
 ]
 },
 {
-"id": "Tor-RD042026-1213-3",
-"street": "Birchmount Rd",
-"extent": "Birchmount Rd at Mack Ave to 2 m South of Mack Ave",
+"id": "Tor-RD042026-1213-4",
+"street": "Mack Ave",
+"extent": "Mack Ave at Birchmount Rd to 3 m West of Birchmount Rd",
 "kind": "narrowed",
 "both": false,
 "start": "2026-09-14T00:01",
@@ -1722,15 +1902,15 @@
 "days": "daily",
 "who": "ONxpress Civils Contractor GP",
 "desc": "The Long-term closure is to cover Stage 1 (east side of Birchmount Bridge) advanced works, Support of Excavation (SOE) works, and associated activities, including, but not limited to, site preparation, demolition, excavation support, and shoring works. In spite of the PXO is part of this work but is also submitted as additional SOP permit as per discussion with the city and we attached the permit and supporting documents for your easy reference.",
-"roadClass": "Minor Arterial Road",
+"roadClass": "Local Road",
 "coords": [
 [
 -79.26588,
 43.70159
 ],
 [
--79.26587,
-43.70157
+-79.26591,
+43.70158
 ]
 ]
 },
@@ -2023,6 +2203,30 @@
 ]
 },
 {
+"id": "Tor-RD042026-1124-2",
+"street": "Winter Ave",
+"extent": "Winter Ave 40 m South of Eglinton Ave E to Eglinton Ave E",
+"kind": "closed",
+"both": true,
+"start": "2026-08-17T00:00",
+"end": "2026-12-31T19:00",
+"hours": "24h",
+"days": "daily",
+"who": "Scarborough Transit Connect",
+"desc": "Realignment of Eglinton Ave E for piling works. EEB 01 Stage 01.",
+"roadClass": "Local Road",
+"coords": [
+[
+-79.25424,
+43.73502
+],
+[
+-79.25438,
+43.73536
+]
+]
+},
+{
 "id": "Tor-RD042026-1124-1",
 "street": "Eglinton Ave E",
 "extent": "Eglinton Ave E 40 m West of Huntington Ave to 6 m West of Falmouth Ave",
@@ -2059,30 +2263,6 @@
 [
 -79.25325,
 43.7356
-]
-]
-},
-{
-"id": "Tor-RD042026-1124-2",
-"street": "Winter Ave",
-"extent": "Winter Ave 40 m South of Eglinton Ave E to Eglinton Ave E",
-"kind": "closed",
-"both": true,
-"start": "2026-08-17T00:00",
-"end": "2026-12-31T19:00",
-"hours": "24h",
-"days": "daily",
-"who": "Scarborough Transit Connect",
-"desc": "Realignment of Eglinton Ave E for piling works. EEB 01 Stage 01.",
-"roadClass": "Local Road",
-"coords": [
-[
--79.25424,
-43.73502
-],
-[
--79.25438,
-43.73536
 ]
 ]
 },
@@ -2387,46 +2567,6 @@
 ]
 },
 {
-"id": "Tor-RDAR2024-6525-1",
-"street": "James St",
-"extent": "James St 23m North of Queen St W",
-"kind": "closed",
-"both": false,
-"start": "2026-01-01T00:00",
-"end": "2026-12-31T23:59",
-"hours": "24h",
-"days": "daily",
-"who": "Ontario Transit Group",
-"desc": "Extension of Queen Station Site Staging RoDARS. Southbound curb lane closed through/adjacent to Queen St. E. and Victoria St. intersection. Queen St. fully closed between Victoria St. and Bay St. Permit extension requested but not yet issued.",
-"roadClass": "Local Road",
-"coords": [
-[
--79.38083,
-43.65233
-]
-]
-},
-{
-"id": "Tor-RDAR2024-6525-2",
-"street": "Queen St W",
-"extent": "Queen St W 43m West of Yonge St",
-"kind": "closed",
-"both": true,
-"start": "2026-01-01T00:00",
-"end": "2026-12-31T23:59",
-"hours": "24h",
-"days": "daily",
-"who": "Ontario Transit Group",
-"desc": "Extension of Queen Station Site Staging RoDARS. Southbound curb lane closed through/adjacent to Queen St. E. and Victoria St. intersection. Queen St. fully closed between Victoria St. and Bay St. Permit extension requested but not yet issued.",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.37977,
-43.65233
-]
-]
-},
-{
 "id": "Tor-RDAR2024-6521",
 "street": "Stewart St",
 "extent": "Stewart St at Bathurst St to 44 m East of Bathurst St",
@@ -2447,38 +2587,6 @@
 [
 -79.40187,
 43.6433
-]
-]
-},
-{
-"id": "Tor-RD042026-379",
-"street": "Simcoe St",
-"extent": "Simcoe St 3 m South of Ln S Queen W Simcoe to 3 m South of Queen St W",
-"kind": "narrowed",
-"both": false,
-"start": "2026-04-04T00:00",
-"end": "2026-12-31T23:59",
-"hours": "24h",
-"days": "daily",
-"who": "Ontario Transit Group",
-"desc": "Full closure of Simcoe St. for bollard removal, curb cutting, and line painting. Pedestrian sidewalk to remain open on eastern side of Simcoe. Northbound bicycle lane open.",
-"roadClass": "Local Road",
-"coords": [
-[
--79.38727,
-43.65025
-],
-[
--79.38728,
-43.65027
-],
-[
--79.38728,
-43.65027
-],
-[
--79.38743,
-43.65062
 ]
 ]
 }
