@@ -1,28 +1,100 @@
 {
-"fetched": "2026-12-22T05:26",
+"fetched": "2026-12-23T05:23",
 "source": "https://data.cityofchicago.org/resource/pubx-yq2d.json",
 "permits": [
 {
-"id": "DOT2294329:101-165:116TH",
-"street": "E 116th St",
-"extent": "101\u2013165 E 116th St",
-"kind": "narrowed",
-"both": false,
-"start": "2026-10-08",
-"end": "2026-12-31",
+"id": "DOT2315025:346-356:109TH",
+"street": "W 109th St",
+"extent": "346\u2013356 W 109th St",
+"kind": "closed",
+"both": true,
+"start": "2026-12-16",
+"end": "2026-12-23",
 "hours": null,
 "days": null,
 "who": "WALSH CONSTRUCTION COMPANY II, LLC",
-"desc": "QLA Potholing operations for the CTA Red Line Project and subsequent restoration work. Per the general contractor's contract with the CTA, all areas in the footprint will be milled and overlayed.",
-"project": "RLE-QLA Potholing Restoration",
+"desc": "Street closure for one (1) day in the requested range for a four (4) hour operation of drill rig movement from one side of the street to the other.",
+"project": "RLE - 109th Closure",
 "coords": [
 [
--87.620615,
-41.682448
+-87.632267,
+41.69623
 ],
 [
--87.619062,
-41.682448
+-87.632509,
+41.69623
+]
+]
+},
+{
+"id": "DOT2278683:11100-11159:PRINCETON",
+"street": "S Princeton Ave",
+"extent": "11100\u201311159 S Princeton Ave",
+"kind": "narrowed",
+"both": false,
+"start": "2026-08-18",
+"end": "2027-05-28",
+"hours": null,
+"days": null,
+"who": "WALSH CONSTRUCTION COMPANY II, LLC",
+"desc": "Closures along Segment 4 of the CTA Red Line Extension project near properties owned by CTA where the future alignment of the Red Line will go.",
+"project": "RLE - Closures",
+"coords": [
+[
+-87.63046,
+41.692455
+],
+[
+-87.63046,
+41.691381
+]
+]
+},
+{
+"id": "DOT2278683:310-320:113TH",
+"street": "W 113th St",
+"extent": "310\u2013320 W 113th St",
+"kind": "closed",
+"both": true,
+"start": "2026-08-18",
+"end": "2027-05-28",
+"hours": null,
+"days": null,
+"who": "WALSH CONSTRUCTION COMPANY II, LLC",
+"desc": "Closures along Segment 4 of the CTA Red Line Extension project near properties owned by CTA where the future alignment of the Red Line will go.",
+"project": "RLE - Closures",
+"coords": [
+[
+-87.630572,
+41.688973
+],
+[
+-87.630815,
+41.688973
+]
+]
+},
+{
+"id": "DOT2278683:11343-11347:YALE",
+"street": "S Yale Ave",
+"extent": "11343\u201311347 S Yale Ave",
+"kind": "narrowed",
+"both": false,
+"start": "2026-08-18",
+"end": "2027-05-28",
+"hours": null,
+"days": null,
+"who": "WALSH CONSTRUCTION COMPANY II, LLC",
+"desc": "Closures along Segment 4 of the CTA Red Line Extension project near properties owned by CTA where the future alignment of the Red Line will go.",
+"project": "RLE - Closures",
+"coords": [
+[
+-87.62882,
+41.687682
+],
+[
+-87.62882,
+41.687609
 ]
 ]
 },
@@ -71,102 +143,6 @@
 [
 -87.633598,
 41.705327
-]
-]
-},
-{
-"id": "DOT2278683:11100-11159:PRINCETON",
-"street": "S Princeton Ave",
-"extent": "11100\u201311159 S Princeton Ave",
-"kind": "narrowed",
-"both": false,
-"start": "2026-08-18",
-"end": "2027-05-28",
-"hours": null,
-"days": null,
-"who": "WALSH CONSTRUCTION COMPANY II, LLC",
-"desc": "Closures along Segment 4 of the CTA Red Line Extension project near properties owned by CTA where the future alignment of the Red Line will go.",
-"project": "RLE - Closures",
-"coords": [
-[
--87.63046,
-41.692455
-],
-[
--87.63046,
-41.691381
-]
-]
-},
-{
-"id": "DOT2278704:348-354:109TH",
-"street": "W 109th Pl",
-"extent": "348\u2013354 W 109th Pl",
-"kind": "closed",
-"both": true,
-"start": "2026-08-18",
-"end": "2027-05-28",
-"hours": null,
-"days": null,
-"who": "WALSH CONSTRUCTION COMPANY II, LLC",
-"desc": "Closures along the future alignment of the CTA Red Line Extension project around CTA owned properties.",
-"project": "RLE Closures",
-"coords": [
-[
--87.632161,
-41.695319
-],
-[
--87.632307,
-41.695319
-]
-]
-},
-{
-"id": "DOT2278683:11343-11347:YALE",
-"street": "S Yale Ave",
-"extent": "11343\u201311347 S Yale Ave",
-"kind": "narrowed",
-"both": false,
-"start": "2026-08-18",
-"end": "2027-05-28",
-"hours": null,
-"days": null,
-"who": "WALSH CONSTRUCTION COMPANY II, LLC",
-"desc": "Closures along Segment 4 of the CTA Red Line Extension project near properties owned by CTA where the future alignment of the Red Line will go.",
-"project": "RLE - Closures",
-"coords": [
-[
--87.62882,
-41.687682
-],
-[
--87.62882,
-41.687609
-]
-]
-},
-{
-"id": "DOT2278704:352-352:110TH",
-"street": "W 110th St",
-"extent": "352 W 110th St",
-"kind": "closed",
-"both": true,
-"start": "2026-08-18",
-"end": "2027-05-28",
-"hours": null,
-"days": null,
-"who": "WALSH CONSTRUCTION COMPANY II, LLC",
-"desc": "Closures along the future alignment of the CTA Red Line Extension project around CTA owned properties.",
-"project": "RLE Closures",
-"coords": [
-[
--87.632401,
-41.694406
-],
-[
--87.632763,
-41.694406
 ]
 ]
 },
@@ -243,9 +219,9 @@
 ]
 },
 {
-"id": "DOT2278683:310-320:113TH",
-"street": "W 113th St",
-"extent": "310\u2013320 W 113th St",
+"id": "DOT2278704:348-354:109TH",
+"street": "W 109th Pl",
+"extent": "348\u2013354 W 109th Pl",
 "kind": "closed",
 "both": true,
 "start": "2026-08-18",
@@ -253,16 +229,40 @@
 "hours": null,
 "days": null,
 "who": "WALSH CONSTRUCTION COMPANY II, LLC",
-"desc": "Closures along Segment 4 of the CTA Red Line Extension project near properties owned by CTA where the future alignment of the Red Line will go.",
-"project": "RLE - Closures",
+"desc": "Closures along the future alignment of the CTA Red Line Extension project around CTA owned properties.",
+"project": "RLE Closures",
 "coords": [
 [
--87.630572,
-41.688973
+-87.632161,
+41.695319
 ],
 [
--87.630815,
-41.688973
+-87.632307,
+41.695319
+]
+]
+},
+{
+"id": "DOT2278704:352-352:110TH",
+"street": "W 110th St",
+"extent": "352 W 110th St",
+"kind": "closed",
+"both": true,
+"start": "2026-08-18",
+"end": "2027-05-28",
+"hours": null,
+"days": null,
+"who": "WALSH CONSTRUCTION COMPANY II, LLC",
+"desc": "Closures along the future alignment of the CTA Red Line Extension project around CTA owned properties.",
+"project": "RLE Closures",
+"coords": [
+[
+-87.632401,
+41.694406
+],
+[
+-87.632763,
+41.694406
 ]
 ]
 },
@@ -287,78 +287,6 @@
 [
 -87.633587,
 41.706226
-]
-]
-},
-{
-"id": "DOT2294329:408-420:104TH",
-"street": "W 104th St",
-"extent": "408\u2013420 W 104th St",
-"kind": "narrowed",
-"both": false,
-"start": "2026-10-08",
-"end": "2026-12-31",
-"hours": null,
-"days": null,
-"who": "WALSH CONSTRUCTION COMPANY II, LLC",
-"desc": "QLA Potholing operations for the CTA Red Line Project and subsequent restoration work. Per the general contractor's contract with the CTA, all areas in the footprint will be milled and overlayed.",
-"project": "RLE-QLA Potholing Restoration",
-"coords": [
-[
--87.633637,
-41.705326
-],
-[
--87.633928,
-41.705326
-]
-]
-},
-{
-"id": "DOT2294329:11515-11529:STATE",
-"street": "S State St",
-"extent": "11515\u201311529 S State St",
-"kind": "narrowed",
-"both": false,
-"start": "2026-10-08",
-"end": "2026-12-31",
-"hours": null,
-"days": null,
-"who": "WALSH CONSTRUCTION COMPANY II, LLC",
-"desc": "QLA Potholing operations for the CTA Red Line Project and subsequent restoration work. Per the general contractor's contract with the CTA, all areas in the footprint will be milled and overlayed.",
-"project": "RLE-QLA Potholing Restoration",
-"coords": [
-[
--87.622731,
-41.684892
-],
-[
--87.622731,
-41.684637
-]
-]
-},
-{
-"id": "DOT2294329:11601-11631:INDIANA",
-"street": "S Indiana Ave",
-"extent": "11601\u201311631 S Indiana Ave",
-"kind": "narrowed",
-"both": false,
-"start": "2026-10-08",
-"end": "2026-12-31",
-"hours": null,
-"days": null,
-"who": "WALSH CONSTRUCTION COMPANY II, LLC",
-"desc": "QLA Potholing operations for the CTA Red Line Project and subsequent restoration work. Per the general contractor's contract with the CTA, all areas in the footprint will be milled and overlayed.",
-"project": "RLE-QLA Potholing Restoration",
-"coords": [
-[
--87.617813,
-41.682534
-],
-[
--87.617813,
-41.681988
 ]
 ]
 },
@@ -411,26 +339,98 @@
 ]
 },
 {
-"id": "DOT2315025:346-356:109TH",
-"street": "W 109th St",
-"extent": "346\u2013356 W 109th St",
-"kind": "closed",
-"both": true,
-"start": "2026-12-16",
-"end": "2026-12-23",
+"id": "DOT2294329:11515-11529:STATE",
+"street": "S State St",
+"extent": "11515\u201311529 S State St",
+"kind": "narrowed",
+"both": false,
+"start": "2026-10-08",
+"end": "2026-12-31",
 "hours": null,
 "days": null,
 "who": "WALSH CONSTRUCTION COMPANY II, LLC",
-"desc": "Street closure for one (1) day in the requested range for a four (4) hour operation of drill rig movement from one side of the street to the other.",
-"project": "RLE - 109th Closure",
+"desc": "QLA Potholing operations for the CTA Red Line Project and subsequent restoration work. Per the general contractor's contract with the CTA, all areas in the footprint will be milled and overlayed.",
+"project": "RLE-QLA Potholing Restoration",
 "coords": [
 [
--87.632267,
-41.69623
+-87.622731,
+41.684892
 ],
 [
--87.632509,
-41.69623
+-87.622731,
+41.684637
+]
+]
+},
+{
+"id": "DOT2294329:101-165:116TH",
+"street": "E 116th St",
+"extent": "101\u2013165 E 116th St",
+"kind": "narrowed",
+"both": false,
+"start": "2026-10-08",
+"end": "2026-12-31",
+"hours": null,
+"days": null,
+"who": "WALSH CONSTRUCTION COMPANY II, LLC",
+"desc": "QLA Potholing operations for the CTA Red Line Project and subsequent restoration work. Per the general contractor's contract with the CTA, all areas in the footprint will be milled and overlayed.",
+"project": "RLE-QLA Potholing Restoration",
+"coords": [
+[
+-87.620615,
+41.682448
+],
+[
+-87.619062,
+41.682448
+]
+]
+},
+{
+"id": "DOT2294329:11601-11631:INDIANA",
+"street": "S Indiana Ave",
+"extent": "11601\u201311631 S Indiana Ave",
+"kind": "narrowed",
+"both": false,
+"start": "2026-10-08",
+"end": "2026-12-31",
+"hours": null,
+"days": null,
+"who": "WALSH CONSTRUCTION COMPANY II, LLC",
+"desc": "QLA Potholing operations for the CTA Red Line Project and subsequent restoration work. Per the general contractor's contract with the CTA, all areas in the footprint will be milled and overlayed.",
+"project": "RLE-QLA Potholing Restoration",
+"coords": [
+[
+-87.617813,
+41.682534
+],
+[
+-87.617813,
+41.681988
+]
+]
+},
+{
+"id": "DOT2294329:408-420:104TH",
+"street": "W 104th St",
+"extent": "408\u2013420 W 104th St",
+"kind": "narrowed",
+"both": false,
+"start": "2026-10-08",
+"end": "2026-12-31",
+"hours": null,
+"days": null,
+"who": "WALSH CONSTRUCTION COMPANY II, LLC",
+"desc": "QLA Potholing operations for the CTA Red Line Project and subsequent restoration work. Per the general contractor's contract with the CTA, all areas in the footprint will be milled and overlayed.",
+"project": "RLE-QLA Potholing Restoration",
+"coords": [
+[
+-87.633637,
+41.705326
+],
+[
+-87.633928,
+41.705326
 ]
 ]
 }
