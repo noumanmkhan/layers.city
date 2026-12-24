@@ -1,5 +1,5 @@
 {
-"fetched": "2026-12-23",
+"fetched": "2026-12-24",
 "source": "https://data.cityofnewyork.us/resource/tvpp-9vvx.json",
 "permits": [
 {
@@ -98,73 +98,23 @@
 ]
 },
 {
-"id": "989731-1",
-"street": "E 82nd St",
-"extent": "1st Ave to York Ave",
+"id": "981128-1",
+"street": "Bleecker St",
+"extent": "Thompson St to Sullivan St",
 "kind": "closed",
 "both": true,
-"start": "2027-01-02T06:00",
-"end": "2027-01-02T18:00",
-"who": "82 Street Greenmarket Saturday",
-"desc": "Street closed for the 82 Street Greenmarket Saturday: farmers market.",
+"start": "2027-01-07T00:30",
+"end": "2027-01-07T02:00",
+"who": "Test Event for PPT",
+"desc": "Street closed for the Test Event for PPT: street event.",
 "coords": [
 [
--73.951263,
-40.7743
+-73.999679,
+40.728431
 ],
 [
--73.949822,
-40.773692
-],
-[
--73.949011,
-40.77335
-]
-]
-},
-{
-"id": "989760-1",
-"street": "Carroll St",
-"extent": "Smith St to Court St",
-"kind": "closed",
-"both": true,
-"start": "2027-01-03T06:00",
-"end": "2027-01-03T18:00",
-"who": "Carroll Gardens Greenmarket Sunday",
-"desc": "Street closed for the Carroll Gardens Greenmarket Sunday: farmers market.",
-"coords": [
-[
--73.994655,
-40.680548
-],
-[
--73.99478,
-40.680583
-],
-[
--73.996529,
-40.681068
-]
-]
-},
-{
-"id": "991320-1",
-"street": "Isham St",
-"extent": "Seaman Ave to Cooper St",
-"kind": "closed",
-"both": true,
-"start": "2027-01-02T06:00",
-"end": "2027-01-02T17:00",
-"who": "Inwood Greenmarket Saturday",
-"desc": "Street closed for the Inwood Greenmarket Saturday: farmers market.",
-"coords": [
-[
--73.920898,
-40.869885
-],
-[
--73.920321,
-40.869008
+-74.000436,
+40.728803
 ]
 ]
 },
@@ -460,23 +410,420 @@
 ]
 },
 {
-"id": "981128-1",
-"street": "Bleecker St",
-"extent": "Thompson St to Sullivan St",
+"id": "993653-1",
+"street": "E 106th St",
+"extent": "Park Ave to 5th Ave",
 "kind": "closed",
 "both": true,
-"start": "2027-01-07T00:30",
-"end": "2027-01-07T02:00",
-"who": "Test Event for PPT",
-"desc": "Street closed for the Test Event for PPT: street event.",
+"start": "2027-01-06T11:00",
+"end": "2027-01-06T13:00",
+"who": "49th Annual Three Kings Day Parade",
+"desc": "Street closed for the 49th Annual Three Kings Day Parade: parade.",
 "coords": [
 [
--73.999679,
-40.728431
+-73.948021,
+40.792989
 ],
 [
--74.000436,
-40.728803
+-73.948652,
+40.793254
+],
+[
+-73.948733,
+40.793287
+],
+[
+-73.949047,
+40.793419
+],
+[
+-73.949122,
+40.793451
+],
+[
+-73.94951,
+40.793614
+],
+[
+-73.951112,
+40.794293
+]
+]
+},
+{
+"id": "993653-2",
+"street": "E 106th St",
+"extent": "Park Ave to Third Ave",
+"kind": "closed",
+"both": true,
+"start": "2027-01-06T11:00",
+"end": "2027-01-06T13:00",
+"who": "49th Annual Three Kings Day Parade",
+"desc": "Street closed for the 49th Annual Three Kings Day Parade: parade.",
+"coords": [
+[
+-73.948021,
+40.792989
+],
+[
+-73.947903,
+40.792941
+],
+[
+-73.947757,
+40.792878
+],
+[
+-73.94628,
+40.792254
+],
+[
+-73.944677,
+40.791578
+]
+]
+},
+{
+"id": "993653-3",
+"street": "Third Ave",
+"extent": "E 106th St to E 116th St",
+"kind": "closed",
+"both": true,
+"start": "2027-01-06T11:00",
+"end": "2027-01-06T13:00",
+"who": "49th Annual Three Kings Day Parade",
+"desc": "Street closed for the 49th Annual Three Kings Day Parade: parade.",
+"coords": [
+[
+-73.944677,
+40.791578
+],
+[
+-73.944184,
+40.792253
+],
+[
+-73.943725,
+40.792882
+],
+[
+-73.943274,
+40.793496
+],
+[
+-73.942811,
+40.79414
+],
+[
+-73.942351,
+40.794764
+],
+[
+-73.941877,
+40.795414
+],
+[
+-73.941762,
+40.795571
+],
+[
+-73.941704,
+40.795651
+],
+[
+-73.941421,
+40.796037
+],
+[
+-73.941388,
+40.796082
+],
+[
+-73.941337,
+40.796153
+],
+[
+-73.941157,
+40.796398
+],
+[
+-73.941099,
+40.796477
+],
+[
+-73.941036,
+40.796563
+],
+[
+-73.940982,
+40.796638
+],
+[
+-73.94091,
+40.796735
+],
+[
+-73.940855,
+40.79681
+],
+[
+-73.940758,
+40.796943
+],
+[
+-73.940703,
+40.797019
+],
+[
+-73.94052,
+40.797269
+],
+[
+-73.940023,
+40.797955
+]
+]
+},
+{
+"id": "993653-4",
+"street": "E 116th St",
+"extent": "Third Ave to Park Ave",
+"kind": "closed",
+"both": true,
+"start": "2027-01-06T11:00",
+"end": "2027-01-06T13:00",
+"who": "49th Annual Three Kings Day Parade",
+"desc": "Street closed for the 49th Annual Three Kings Day Parade: parade.",
+"coords": [
+[
+-73.940023,
+40.797955
+],
+[
+-73.941621,
+40.798632
+],
+[
+-73.943102,
+40.799258
+]
+]
+},
+{
+"id": "993653-5",
+"street": "Park Ave",
+"extent": "E 115th St to E 116th St",
+"kind": "closed",
+"both": true,
+"start": "2027-01-06T11:00",
+"end": "2027-01-06T13:00",
+"who": "49th Annual Three Kings Day Parade",
+"desc": "Street closed for the 49th Annual Three Kings Day Parade: parade.",
+"coords": [
+[
+-73.943874,
+40.798678
+],
+[
+-73.943374,
+40.799374
+],
+[
+-73.943319,
+40.799449
+],
+[
+-73.943112,
+40.799732
+],
+[
+-73.94288,
+40.800048
+],
+[
+-73.942417,
+40.800677
+],
+[
+-73.941957,
+40.801304
+],
+[
+-73.941492,
+40.801931
+],
+[
+-73.941036,
+40.802559
+],
+[
+-73.940581,
+40.80319
+],
+[
+-73.940121,
+40.80382
+],
+[
+-73.939673,
+40.80445
+],
+[
+-73.939191,
+40.80513
+],
+[
+-73.938696,
+40.805799
+],
+[
+-73.938236,
+40.806423
+],
+[
+-73.937776,
+40.807043
+],
+[
+-73.937315,
+40.807664
+],
+[
+-73.937094,
+40.807963
+],
+[
+-73.936854,
+40.808286
+],
+[
+-73.936401,
+40.808922
+],
+[
+-73.935978,
+40.809482
+],
+[
+-73.935809,
+40.809506
+],
+[
+-73.935756,
+40.809386
+],
+[
+-73.936132,
+40.80881
+],
+[
+-73.936593,
+40.808177
+],
+[
+-73.936833,
+40.807851
+],
+[
+-73.937052,
+40.807553
+],
+[
+-73.937514,
+40.80693
+],
+[
+-73.937955,
+40.806304
+],
+[
+-73.938396,
+40.805676
+],
+[
+-73.938895,
+40.805004
+],
+[
+-73.939389,
+40.804331
+],
+[
+-73.939849,
+40.803704
+],
+[
+-73.940315,
+40.803079
+],
+[
+-73.940781,
+40.802453
+],
+[
+-73.94124,
+40.801825
+],
+[
+-73.941701,
+40.801195
+],
+[
+-73.942149,
+40.800564
+],
+[
+-73.942617,
+40.799936
+],
+[
+-73.94284,
+40.799624
+],
+[
+-73.943043,
+40.799341
+],
+[
+-73.943102,
+40.799258
+]
+]
+},
+{
+"id": "993653-6",
+"street": "E 115th St",
+"extent": "Park Ave to Madison Ave",
+"kind": "closed",
+"both": true,
+"start": "2027-01-06T11:00",
+"end": "2027-01-06T13:00",
+"who": "49th Annual Three Kings Day Parade",
+"desc": "Street closed for the 49th Annual Three Kings Day Parade: parade.",
+"coords": [
+[
+-73.943609,
+40.798569
+],
+[
+-73.943743,
+40.798623
+],
+[
+-73.943874,
+40.798678
+],
+[
+-73.944283,
+40.798848
+],
+[
+-73.944339,
+40.798871
+],
+[
+-73.94536,
+40.799295
 ]
 ]
 },
@@ -498,6 +845,77 @@
 [
 -74.000436,
 40.728803
+]
+]
+},
+{
+"id": "989731-1",
+"street": "E 82nd St",
+"extent": "1st Ave to York Ave",
+"kind": "closed",
+"both": true,
+"start": "2027-01-02T06:00",
+"end": "2027-01-02T18:00",
+"who": "82 Street Greenmarket Saturday",
+"desc": "Street closed for the 82 Street Greenmarket Saturday: farmers market.",
+"coords": [
+[
+-73.951263,
+40.7743
+],
+[
+-73.949822,
+40.773692
+],
+[
+-73.949011,
+40.77335
+]
+]
+},
+{
+"id": "989760-1",
+"street": "Carroll St",
+"extent": "Smith St to Court St",
+"kind": "closed",
+"both": true,
+"start": "2027-01-03T06:00",
+"end": "2027-01-03T18:00",
+"who": "Carroll Gardens Greenmarket Sunday",
+"desc": "Street closed for the Carroll Gardens Greenmarket Sunday: farmers market.",
+"coords": [
+[
+-73.994655,
+40.680548
+],
+[
+-73.99478,
+40.680583
+],
+[
+-73.996529,
+40.681068
+]
+]
+},
+{
+"id": "991320-1",
+"street": "Isham St",
+"extent": "Seaman Ave to Cooper St",
+"kind": "closed",
+"both": true,
+"start": "2027-01-02T06:00",
+"end": "2027-01-02T17:00",
+"who": "Inwood Greenmarket Saturday",
+"desc": "Street closed for the Inwood Greenmarket Saturday: farmers market.",
+"coords": [
+[
+-73.920898,
+40.869885
+],
+[
+-73.920321,
+40.869008
 ]
 ]
 }
