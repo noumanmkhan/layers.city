@@ -1,5 +1,5 @@
 {
-"fetched": "2026-12-24",
+"fetched": "2026-12-25",
 "source": "https://data.cityofnewyork.us/resource/tvpp-9vvx.json",
 "permits": [
 {
@@ -103,8 +103,8 @@
 "extent": "Thompson St to Sullivan St",
 "kind": "closed",
 "both": true,
-"start": "2027-01-07T00:30",
-"end": "2027-01-07T02:00",
+"start": "2027-01-09T00:30",
+"end": "2027-01-09T02:00",
 "who": "Test Event for PPT",
 "desc": "Street closed for the Test Event for PPT: street event.",
 "coords": [
@@ -389,23 +389,48 @@
 ]
 },
 {
-"id": "981128-1",
-"street": "Bleecker St",
-"extent": "Thompson St to Sullivan St",
+"id": "989731-1",
+"street": "E 82nd St",
+"extent": "1st Ave to York Ave",
 "kind": "closed",
 "both": true,
-"start": "2027-01-02T00:30",
-"end": "2027-01-02T02:00",
-"who": "Test Event for PPT",
-"desc": "Street closed for the Test Event for PPT: street event.",
+"start": "2027-01-02T06:00",
+"end": "2027-01-02T18:00",
+"who": "82 Street Greenmarket Saturday",
+"desc": "Street closed for the 82 Street Greenmarket Saturday: farmers market.",
 "coords": [
 [
--73.999679,
-40.728431
+-73.951263,
+40.7743
 ],
 [
--74.000436,
-40.728803
+-73.949822,
+40.773692
+],
+[
+-73.949011,
+40.77335
+]
+]
+},
+{
+"id": "991320-1",
+"street": "Isham St",
+"extent": "Seaman Ave to Cooper St",
+"kind": "closed",
+"both": true,
+"start": "2027-01-09T06:00",
+"end": "2027-01-09T17:00",
+"who": "Inwood Greenmarket Saturday",
+"desc": "Street closed for the Inwood Greenmarket Saturday: farmers market.",
+"coords": [
+[
+-73.920898,
+40.869885
+],
+[
+-73.920321,
+40.869008
 ]
 ]
 },
@@ -606,6 +631,14 @@
 [
 -73.943102,
 40.799258
+],
+[
+-73.943235,
+40.799315
+],
+[
+-73.943374,
+40.799374
 ]
 ]
 },
@@ -621,168 +654,8 @@
 "desc": "Street closed for the 49th Annual Three Kings Day Parade: parade.",
 "coords": [
 [
--73.943874,
-40.798678
-],
-[
--73.943374,
-40.799374
-],
-[
--73.943319,
-40.799449
-],
-[
--73.943112,
-40.799732
-],
-[
--73.94288,
-40.800048
-],
-[
--73.942417,
-40.800677
-],
-[
--73.941957,
-40.801304
-],
-[
--73.941492,
-40.801931
-],
-[
--73.941036,
-40.802559
-],
-[
--73.940581,
-40.80319
-],
-[
--73.940121,
-40.80382
-],
-[
--73.939673,
-40.80445
-],
-[
--73.939191,
-40.80513
-],
-[
--73.938696,
-40.805799
-],
-[
--73.938236,
-40.806423
-],
-[
--73.937776,
-40.807043
-],
-[
--73.937315,
-40.807664
-],
-[
--73.937094,
-40.807963
-],
-[
--73.936854,
-40.808286
-],
-[
--73.936401,
-40.808922
-],
-[
--73.935978,
-40.809482
-],
-[
--73.935809,
-40.809506
-],
-[
--73.935756,
-40.809386
-],
-[
--73.936132,
-40.80881
-],
-[
--73.936593,
-40.808177
-],
-[
--73.936833,
-40.807851
-],
-[
--73.937052,
-40.807553
-],
-[
--73.937514,
-40.80693
-],
-[
--73.937955,
-40.806304
-],
-[
--73.938396,
-40.805676
-],
-[
--73.938895,
-40.805004
-],
-[
--73.939389,
-40.804331
-],
-[
--73.939849,
-40.803704
-],
-[
--73.940315,
-40.803079
-],
-[
--73.940781,
-40.802453
-],
-[
--73.94124,
-40.801825
-],
-[
--73.941701,
-40.801195
-],
-[
--73.942149,
-40.800564
-],
-[
--73.942617,
-40.799936
-],
-[
--73.94284,
-40.799624
-],
-[
--73.943043,
-40.799341
+-73.943609,
+40.798569
 ],
 [
 -73.943102,
@@ -828,34 +701,13 @@
 ]
 },
 {
-"id": "981128-1",
-"street": "Bleecker St",
-"extent": "Thompson St to Sullivan St",
-"kind": "closed",
-"both": true,
-"start": "2027-01-05T00:30",
-"end": "2027-01-05T02:00",
-"who": "Test Event for PPT",
-"desc": "Street closed for the Test Event for PPT: street event.",
-"coords": [
-[
--73.999679,
-40.728431
-],
-[
--74.000436,
-40.728803
-]
-]
-},
-{
 "id": "989731-1",
 "street": "E 82nd St",
 "extent": "1st Ave to York Ave",
 "kind": "closed",
 "both": true,
-"start": "2027-01-02T06:00",
-"end": "2027-01-02T18:00",
+"start": "2027-01-09T06:00",
+"end": "2027-01-09T18:00",
 "who": "82 Street Greenmarket Saturday",
 "desc": "Street closed for the 82 Street Greenmarket Saturday: farmers market.",
 "coords": [
@@ -916,6 +768,69 @@
 [
 -73.920321,
 40.869008
+]
+]
+},
+{
+"id": "981128-1",
+"street": "Bleecker St",
+"extent": "Thompson St to Sullivan St",
+"kind": "closed",
+"both": true,
+"start": "2027-01-07T00:30",
+"end": "2027-01-07T02:00",
+"who": "Test Event for PPT",
+"desc": "Street closed for the Test Event for PPT: street event.",
+"coords": [
+[
+-73.999679,
+40.728431
+],
+[
+-74.000436,
+40.728803
+]
+]
+},
+{
+"id": "981128-1",
+"street": "Bleecker St",
+"extent": "Thompson St to Sullivan St",
+"kind": "closed",
+"both": true,
+"start": "2027-01-02T00:30",
+"end": "2027-01-02T02:00",
+"who": "Test Event for PPT",
+"desc": "Street closed for the Test Event for PPT: street event.",
+"coords": [
+[
+-73.999679,
+40.728431
+],
+[
+-74.000436,
+40.728803
+]
+]
+},
+{
+"id": "981128-1",
+"street": "Bleecker St",
+"extent": "Thompson St to Sullivan St",
+"kind": "closed",
+"both": true,
+"start": "2027-01-05T00:30",
+"end": "2027-01-05T02:00",
+"who": "Test Event for PPT",
+"desc": "Street closed for the Test Event for PPT: street event.",
+"coords": [
+[
+-73.999679,
+40.728431
+],
+[
+-74.000436,
+40.728803
 ]
 ]
 }
