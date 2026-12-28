@@ -1,7 +1,79 @@
 {
-"fetched": "2026-12-27T06:05",
+"fetched": "2026-12-28T07:57",
 "source": "https://secure.toronto.ca/opendata/cart/road_restrictions/v3?format=json",
 "permits": [
+{
+"id": "Tor-RD042026-1593-1",
+"street": "Logan Ave",
+"extent": "Logan Ave 40 m North of Ln N Dundas W Logan to 56 m North of C N R",
+"kind": "narrowed",
+"both": false,
+"start": "2026-12-14T07:00",
+"end": "2026-12-31T17:00",
+"hours": "07:00\u201317:00",
+"days": "weekdays",
+"who": "Dufferin Construction Company",
+"desc": "stripping the false deck of the new railway bridge requires a flagging operation, road restoration, street ligthing works",
+"roadClass": "Local Road",
+"coords": [
+[
+-79.34406,
+43.66437
+],
+[
+-79.34409,
+43.66444
+],
+[
+-79.3443,
+43.66495
+],
+[
+-79.3443,
+43.66495
+],
+[
+-79.3445,
+43.66544
+]
+]
+},
+{
+"id": "Tor-RD042026-1593-2",
+"street": "Logan Ave",
+"extent": "Logan Ave at Ln N Dundas W Logan to 66 m North of C N R",
+"kind": "narrowed",
+"both": false,
+"start": "2026-12-14T07:00",
+"end": "2026-12-31T17:00",
+"hours": "07:00\u201317:00",
+"days": "weekdays",
+"who": "Dufferin Construction Company",
+"desc": "stripping the false deck of the new railway bridge requires a flagging operation, road restoration, street ligthing works",
+"roadClass": "Local Road",
+"coords": [
+[
+-79.34391,
+43.66403
+],
+[
+-79.34409,
+43.66444
+],
+[
+-79.3443,
+43.66495
+],
+[
+-79.3443,
+43.66495
+],
+[
+-79.34453,
+43.66552
+]
+]
+},
 {
 "id": "Tor-RD042026-1257-1",
 "street": "Galloway Rd",
@@ -91,38 +163,6 @@
 ]
 },
 {
-"id": "Tor-RD042026-885-1",
-"street": "Danforth Ave",
-"extent": "Danforth Ave 34 m East of Ln E Pape S Danforth to Pape Ave",
-"kind": "narrowed",
-"both": true,
-"start": "2026-07-01T00:00",
-"end": "2026-12-31T23:59",
-"hours": "24h",
-"days": "daily",
-"who": "GREEN INFRASTRUCTURE PARTNERS INC.",
-"desc": "This is a very short duration closure for taking reading of instruments at the road.",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.34396,
-43.67913
-],
-[
--79.34437,
-43.67905
-],
-[
--79.34437,
-43.67905
-],
-[
--79.34484,
-43.67895
-]
-]
-},
-{
 "id": "Tor-RD042026-885-2",
 "street": "Pape Ave",
 "extent": "Pape Ave from Danforth Ave to Gertrude Pl",
@@ -167,26 +207,34 @@
 ]
 },
 {
-"id": "Tor-RDAR2024-3900-2",
-"street": "Queen St W",
-"extent": "Queen St W from Cameron St to Spadina Ave",
+"id": "Tor-RD042026-885-1",
+"street": "Danforth Ave",
+"extent": "Danforth Ave 34 m East of Ln E Pape S Danforth to Pape Ave",
 "kind": "narrowed",
-"both": false,
-"start": "2026-01-01T09:00",
-"end": "2027-07-31T16:00",
-"hours": "09:00\u201316:00",
+"both": true,
+"start": "2026-07-01T00:00",
+"end": "2026-12-31T23:59",
+"hours": "24h",
 "days": "daily",
-"who": "Ontario Transit Group",
-"desc": "Extension/reissue of previously submitted RoDARS (using old method) with new permit for the EB curb lane closure during working, non-peak hours adjacent to OTG's Queen-Spadina Station South Shaft location. Closure utilized Monday - Friday, sometimes Sat. for piling activities/station works.",
+"who": "GREEN INFRASTRUCTURE PARTNERS INC.",
+"desc": "This is a very short duration closure for taking reading of instruments at the road.",
 "roadClass": "Major Arterial Road",
 "coords": [
 [
--79.39741,
-43.64854
+-79.34396,
+43.67913
 ],
 [
--79.39638,
-43.64877
+-79.34437,
+43.67905
+],
+[
+-79.34437,
+43.67905
+],
+[
+-79.34484,
+43.67895
 ]
 ]
 },
@@ -211,6 +259,30 @@
 ]
 },
 {
+"id": "Tor-RDAR2024-3900-2",
+"street": "Queen St W",
+"extent": "Queen St W from Cameron St to Spadina Ave",
+"kind": "narrowed",
+"both": false,
+"start": "2026-01-01T09:00",
+"end": "2027-07-31T16:00",
+"hours": "09:00\u201316:00",
+"days": "daily",
+"who": "Ontario Transit Group",
+"desc": "Extension/reissue of previously submitted RoDARS (using old method) with new permit for the EB curb lane closure during working, non-peak hours adjacent to OTG's Queen-Spadina Station South Shaft location. Closure utilized Monday - Friday, sometimes Sat. for piling activities/station works.",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.39741,
+43.64854
+],
+[
+-79.39638,
+43.64877
+]
+]
+},
+{
 "id": "Tor-RD042026-1441",
 "street": "Eglinton Ave W",
 "extent": "Eglinton Ave W 19 m West of Islington Ave to 155 m West of Islington Ave",
@@ -231,78 +303,6 @@
 [
 -79.54086,
 43.67943
-]
-]
-},
-{
-"id": "Tor-RD042026-1593-2",
-"street": "Logan Ave",
-"extent": "Logan Ave at Ln N Dundas W Logan to 66 m North of C N R",
-"kind": "narrowed",
-"both": false,
-"start": "2026-12-14T07:00",
-"end": "2026-12-31T17:00",
-"hours": "07:00\u201317:00",
-"days": "weekdays",
-"who": "Dufferin Construction Company",
-"desc": "stripping the false deck of the new railway bridge requires a flagging operation, road restoration, street ligthing works",
-"roadClass": "Local Road",
-"coords": [
-[
--79.34391,
-43.66403
-],
-[
--79.34409,
-43.66444
-],
-[
--79.3443,
-43.66495
-],
-[
--79.3443,
-43.66495
-],
-[
--79.34453,
-43.66552
-]
-]
-},
-{
-"id": "Tor-RD042026-1593-1",
-"street": "Logan Ave",
-"extent": "Logan Ave 40 m North of Ln N Dundas W Logan to 56 m North of C N R",
-"kind": "narrowed",
-"both": false,
-"start": "2026-12-14T07:00",
-"end": "2026-12-31T17:00",
-"hours": "07:00\u201317:00",
-"days": "weekdays",
-"who": "Dufferin Construction Company",
-"desc": "stripping the false deck of the new railway bridge requires a flagging operation, road restoration, street ligthing works",
-"roadClass": "Local Road",
-"coords": [
-[
--79.34406,
-43.66437
-],
-[
--79.34409,
-43.66444
-],
-[
--79.3443,
-43.66495
-],
-[
--79.3443,
-43.66495
-],
-[
--79.3445,
-43.66544
 ]
 ]
 },
@@ -783,30 +783,6 @@
 ]
 },
 {
-"id": "Tor-RD042026-1614-2",
-"street": "Don Mills Rd",
-"extent": "Don Mills Rd 28 m North of Eglinton Ave E to 16 m South of Kyle Lowry Rd",
-"kind": "narrowed",
-"both": false,
-"start": "2027-01-01T00:00",
-"end": "2027-06-30T23:59",
-"hours": "24h",
-"days": "daily",
-"who": "Trillium Guideway Partners",
-"desc": "Ontario Line Elevated Guideway and Stations",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.33894,
-43.72074
-],
-[
--79.33919,
-43.72164
-]
-]
-},
-{
 "id": "Tor-RD042026-1614-1",
 "street": "Eglinton Ave E",
 "extent": "Eglinton Ave E 15 m Northeast of Don Mills Rd to 53 m Northeast of Don Mills Rd",
@@ -827,6 +803,30 @@
 [
 -79.33827,
 43.72069
+]
+]
+},
+{
+"id": "Tor-RD042026-1614-2",
+"street": "Don Mills Rd",
+"extent": "Don Mills Rd 28 m North of Eglinton Ave E to 16 m South of Kyle Lowry Rd",
+"kind": "narrowed",
+"both": false,
+"start": "2027-01-01T00:00",
+"end": "2027-06-30T23:59",
+"hours": "24h",
+"days": "daily",
+"who": "Trillium Guideway Partners",
+"desc": "Ontario Line Elevated Guideway and Stations",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.33894,
+43.72074
+],
+[
+-79.33919,
+43.72164
 ]
 ]
 },
@@ -987,30 +987,6 @@
 ]
 },
 {
-"id": "Tor-RD042026-311-2",
-"street": "Eglinton Ave E",
-"extent": "Eglinton Ave E 4 m West of Holly St to 10 m East of Cowbell Lane",
-"kind": "narrowed",
-"both": true,
-"start": "2026-08-28T00:00",
-"end": "2027-02-26T23:59",
-"hours": "24h",
-"days": "daily",
-"who": "Powerline Plus LTD.",
-"desc": "Civil / Underground Electrical",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.39685,
-43.70705
-],
-[
--79.39736,
-43.70695
-]
-]
-},
-{
 "id": "Tor-RD042026-311-1",
 "street": "Eglinton Ave E",
 "extent": "Eglinton Ave E 19 m East of Holly St to 55 m East of Holly St",
@@ -1031,6 +1007,30 @@
 [
 -79.39614,
 43.70719
+]
+]
+},
+{
+"id": "Tor-RD042026-311-2",
+"street": "Eglinton Ave E",
+"extent": "Eglinton Ave E 4 m West of Holly St to 10 m East of Cowbell Lane",
+"kind": "narrowed",
+"both": true,
+"start": "2026-08-28T00:00",
+"end": "2027-02-26T23:59",
+"hours": "24h",
+"days": "daily",
+"who": "Powerline Plus LTD.",
+"desc": "Civil / Underground Electrical",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.39685,
+43.70705
+],
+[
+-79.39736,
+43.70695
 ]
 ]
 },
@@ -1127,30 +1127,6 @@
 ]
 },
 {
-"id": "Tor-RD042026-1514-2",
-"street": "Eglinton Ave E",
-"extent": "Eglinton Ave E 11 m Northeast of Don Mills Rd to 27 m Northeast of Don Mills Rd",
-"kind": "narrowed",
-"both": false,
-"start": "2026-12-01T04:00",
-"end": "2027-01-16T23:59",
-"hours": "24h",
-"days": "daily",
-"who": "Trillium Guideway Partners",
-"desc": "Ontario Line Elevated Guideway and Stations: The scope of work for the contract includes: three kilometres of an elevated guideway; five elevated stations (Riverside-Leslieville, Gerrard, Thorncliffe Park, Flemington Park, Science Centre); and two emergency egress buildings. Additionally, there are interfaces with the Maintenance and Storage Facility; Eglinton Crosstown LRT Line 5; and other sections/contracts of the Ontario Line project.",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.33875,
-43.72054
-],
-[
--79.33857,
-43.7206
-]
-]
-},
-{
 "id": "Tor-RD042026-1514-1",
 "street": "Eglinton Ave E",
 "extent": "Eglinton Ave E 62 m Northeast of Mike Palmateer Rd to 69 m Southwest of Don Mills Rd",
@@ -1171,6 +1147,30 @@
 [
 -79.33967,
 43.72026
+]
+]
+},
+{
+"id": "Tor-RD042026-1514-2",
+"street": "Eglinton Ave E",
+"extent": "Eglinton Ave E 11 m Northeast of Don Mills Rd to 27 m Northeast of Don Mills Rd",
+"kind": "narrowed",
+"both": false,
+"start": "2026-12-01T04:00",
+"end": "2027-01-16T23:59",
+"hours": "24h",
+"days": "daily",
+"who": "Trillium Guideway Partners",
+"desc": "Ontario Line Elevated Guideway and Stations: The scope of work for the contract includes: three kilometres of an elevated guideway; five elevated stations (Riverside-Leslieville, Gerrard, Thorncliffe Park, Flemington Park, Science Centre); and two emergency egress buildings. Additionally, there are interfaces with the Maintenance and Storage Facility; Eglinton Crosstown LRT Line 5; and other sections/contracts of the Ontario Line project.",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.33875,
+43.72054
+],
+[
+-79.33857,
+43.7206
 ]
 ]
 },
@@ -1351,6 +1351,38 @@
 ]
 },
 {
+"id": "Tor-RD042026-1457-1",
+"street": "Queen St E",
+"extent": "Queen St E 10 m West of C N R to 7 m West of Mc Gee St",
+"kind": "narrowed",
+"both": false,
+"start": "2026-11-03T00:00",
+"end": "2027-03-15T23:59",
+"hours": "24h",
+"days": "daily",
+"who": "Trillium Guideway Partners",
+"desc": "Ontario Line Elevated Guideway and Stations: The scope of work for the contract includes: three kilometres of an elevated guideway; five elevated stations (Riverside-Leslieville, Gerrard, Thorncliffe Park, Flemington Park, Science Centre); and two emergency egress buildings. Additionally, there are interfaces with the Maintenance and Storage Facility; Eglinton Crosstown LRT Line 5; and other sections/contracts of the Ontario Line project.",
+"roadClass": "Minor Arterial Road",
+"coords": [
+[
+-79.34592,
+43.65976
+],
+[
+-79.3458,
+43.65979
+],
+[
+-79.3458,
+43.65979
+],
+[
+-79.34551,
+43.65985
+]
+]
+},
+{
 "id": "Tor-RD042026-1457-2",
 "street": "De Grassi St",
 "extent": "De Grassi St 6 m North of Bruce Mackey Park Trl to 14 m North of Queen St E",
@@ -1403,38 +1435,6 @@
 [
 -79.34611,
 43.65984
-]
-]
-},
-{
-"id": "Tor-RD042026-1457-1",
-"street": "Queen St E",
-"extent": "Queen St E 10 m West of C N R to 7 m West of Mc Gee St",
-"kind": "narrowed",
-"both": false,
-"start": "2026-11-03T00:00",
-"end": "2027-03-15T23:59",
-"hours": "24h",
-"days": "daily",
-"who": "Trillium Guideway Partners",
-"desc": "Ontario Line Elevated Guideway and Stations: The scope of work for the contract includes: three kilometres of an elevated guideway; five elevated stations (Riverside-Leslieville, Gerrard, Thorncliffe Park, Flemington Park, Science Centre); and two emergency egress buildings. Additionally, there are interfaces with the Maintenance and Storage Facility; Eglinton Crosstown LRT Line 5; and other sections/contracts of the Ontario Line project.",
-"roadClass": "Minor Arterial Road",
-"coords": [
-[
--79.34592,
-43.65976
-],
-[
--79.3458,
-43.65979
-],
-[
--79.3458,
-43.65979
-],
-[
--79.34551,
-43.65985
 ]
 ]
 },
