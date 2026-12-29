@@ -3,136 +3,136 @@
   resource Development Applications 26779 rows so far
   application types: {'OZ': 11776, 'SA': 10381, 'CD': 2707, 'SB': 1240, 'PL': 675}
   type/status, submitted in the window:
-    ('CD', 'Closed') 64
-    ('CD', 'Draft Plan Approved') 94
+    ('CD', 'Closed') 61
+    ('CD', 'Draft Plan Approved') 93
     ('CD', 'Under Review ') 24
     ('OZ', 'Appeal Dismissed') 3
-    ('OZ', 'Appeal Received') 43
+    ('OZ', 'Appeal Received') 35
     ('OZ', 'Application Received') 22
-    ('OZ', 'Closed') 450
-    ('OZ', 'Council Approved') 52
-    ('OZ', 'OMB Appeal') 123
+    ('OZ', 'Closed') 433
+    ('OZ', 'Council Approved') 49
+    ('OZ', 'OMB Appeal') 103
     ('OZ', 'OMB Approved') 10
     ('OZ', 'Under Review') 1
-    ('OZ', 'Under Review ') 357
+    ('OZ', 'Under Review ') 352
     ('PL', 'Approved') 3
-    ('PL', 'Closed') 29
+    ('PL', 'Closed') 27
     ('PL', 'Under Review ') 7
     ('SA', 'Application Received') 53
-    ('SA', 'Closed') 74
+    ('SA', 'Closed') 71
     ('SA', 'Final Approval Completed') 7
-    ('SA', 'NOAC Issued') 69
-    ('SA', 'OMB Appeal') 10
+    ('SA', 'NOAC Issued') 64
+    ('SA', 'OMB Appeal') 5
     ('SA', 'Under Review') 4
-    ('SA', 'Under Review ') 425
+    ('SA', 'Under Review ') 409
     ('SB', 'Application Received') 1
-    ('SB', 'Under Review ') 51
+    ('SB', 'Under Review ') 50
   type/status, submitted before it:
-    ('CD', 'Closed') 2162
-    ('CD', 'Draft Plan Approved') 114
+    ('CD', 'Closed') 2165
+    ('CD', 'Draft Plan Approved') 115
     ('CD', 'Final Approval Completed') 13
     ('CD', 'Under Review ') 229
-    ('OZ', 'Appeal Received') 268
-    ('OZ', 'Closed') 8870
-    ('OZ', 'Council Approved') 278
+    ('OZ', 'Appeal Received') 276
+    ('OZ', 'Closed') 8887
+    ('OZ', 'Council Approved') 281
     ('OZ', 'Inactive') 26
-    ('OZ', 'OMB Appeal') 368
+    ('OZ', 'OMB Appeal') 388
     ('OZ', 'OMB Approved') 629
     ('OZ', 'Under Review') 15
-    ('OZ', 'Under Review ') 258
+    ('OZ', 'Under Review ') 263
     ('PL', 'Approved') 13
-    ('PL', 'Closed') 608
+    ('PL', 'Closed') 610
     ('PL', 'Under Review ') 15
     ('SA', 'Appeal Received') 82
-    ('SA', 'Closed') 7363
+    ('SA', 'Closed') 7366
     ('SA', 'Final Approval Completed') 75
     ('SA', 'Inactive') 164
-    ('SA', 'NOAC Issued') 631
-    ('SA', 'OMB Appeal') 114
+    ('SA', 'NOAC Issued') 636
+    ('SA', 'OMB Appeal') 119
     ('SA', 'OMB Approved') 20
     ('SA', 'Refused') 14
     ('SA', 'Under Review') 14
-    ('SA', 'Under Review ') 1256
+    ('SA', 'Under Review ') 1272
     ('SB', 'Appeal Received') 22
     ('SB', 'Closed') 689
     ('SB', 'Draft Plan Approved') 56
     ('SB', 'Inactive') 9
     ('SB', 'OMB Appeal') 31
     ('SB', 'OMB Approved') 20
-    ('SB', 'Under Review ') 350
-  kept 5218 of 26779
-  first row both projections: 22 172304 STE 14 SA {2952: [-79.348961, 43.655114], 2019: [-79.348957, 43.657049]}
-  wrote devapps 5218 rows, 3916 KB
+    ('SB', 'Under Review ') 351
+  kept 5184 of 26779
+  first row both projections: 18 254620 STE 20 SA {2952: [-79.396247, 43.666659], 2019: [-79.396243, 43.668594]}
+  wrote devapps 5184 rows, 3893 KB
 == permits ckan_permits
-  got https://ckan0.cf.opendata.inter.prod-toronto.ca/datastore/dump/6d0229af-bc54-46de-9c2b-26759b01dd05 60 MB
-  resource building-permits-active-permits 185477 rows so far
-  got https://ckan0.cf.opendata.inter.prod-toronto.ca/datastore/dump/a96c0ba4-3026-402b-b09d-5b1268b8f810 149 MB
-  resource Cleared Building Permits since 2017 466576 rows so far
+  got https://ckan0.cf.opendata.inter.prod-toronto.ca/datastore/dump/6d0229af-bc54-46de-9c2b-26759b01dd05 58 MB
+  resource building-permits-active-permits 178654 rows so far
+  got https://ckan0.cf.opendata.inter.prod-toronto.ca/datastore/dump/a96c0ba4-3026-402b-b09d-5b1268b8f810 152 MB
+  resource Cleared Building Permits since 2017 475579 rows so far
   permit type / work (top 60):
-    ('Plumbing(PS)', 'Building Permit Related(PS)') 122048
-    ('Mechanical(MS)', 'Building Permit Related(MS)') 113826
-    ('Building Additions/Alterations', 'Interior Alterations') 56726
-    ('Small Residential Projects', 'Multiple Projects') 47027
-    ('Drain and Site Service', 'Building Permit Related (DR)') 39118
-    ('New Houses', 'New Building') 34356
-    ('Drain and Site Service', 'Back Water Valve (Sewer only)') 24719
-    ('Small Residential Projects', 'Interior Alterations') 22512
-    ('Demolition Folder (DM)', 'Demolition') 14933
-    ('Designated Structures', 'Sign Building Permit Related') 12362
-    ('Small Residential Projects', 'Addition(s) ') 11944
-    ('Plumbing(PS)', ' Backflow Prevention Devices (Water only)') 8669
-    ('Building Additions/Alterations', 'Other(BA)') 7623
-    ('Small Residential Projects', 'Garage') 7472
-    ('Small Residential Projects', 'Party Wall Admin Permits') 7380
-    ('Small Residential Projects', 'Other(SR)') 7260
-    ('Building Additions/Alterations', 'Multiple Projects') 5654
-    ('Small Residential Projects', 'Deck') 5533
-    ('New Building', 'New Building') 4783
-    ('Fire/Security Upgrade', 'Electromagnetic Locks') 4416
-    ('Small Residential Projects', 'Second Suite (New)') 4279
-    ('Small Residential Projects', 'Porch') 4043
-    ('Plumbing(PS)', 'Other(PS)') 3818
-    ('Small Residential Projects', 'Underpinning') 3784
-    ('Fire/Security Upgrade', 'Fire Alarm') 3694
-    ('Small Residential Projects', 'New Laneway / Rear Yard Suite') 3331
-    ('Building Additions/Alterations', 'Garage Repair/Reconstruction') 2965
-    ('Small Residential Projects', 'Accessory Building(s)') 2829
-    ('Drain and Site Service', 'Inside and Outside Drains') 2633
-    ('Conditional Permit', 'New Building') 2578
-    ('Fire/Security Upgrade', 'Building Permit Related(FS)') 2556
-    ('Building Additions/Alterations', 'Addition(s) ') 2491
-    ('AS Alternative Solution', 'Alternative Solution') 2486
-    ('Fire/Security Upgrade', 'Sprinklers') 2447
+    ('Plumbing(PS)', 'Building Permit Related(PS)') 122434
+    ('Mechanical(MS)', 'Building Permit Related(MS)') 114209
+    ('Building Additions/Alterations', 'Interior Alterations') 56946
+    ('Small Residential Projects', 'Multiple Projects') 47162
+    ('Drain and Site Service', 'Building Permit Related (DR)') 39277
+    ('New Houses', 'New Building') 34436
+    ('Drain and Site Service', 'Back Water Valve (Sewer only)') 24837
+    ('Small Residential Projects', 'Interior Alterations') 22585
+    ('Demolition Folder (DM)', 'Demolition') 14993
+    ('Designated Structures', 'Sign Building Permit Related') 12430
+    ('Small Residential Projects', 'Addition(s) ') 11977
+    ('Plumbing(PS)', ' Backflow Prevention Devices (Water only)') 8676
+    ('Building Additions/Alterations', 'Other(BA)') 7654
+    ('Small Residential Projects', 'Garage') 7492
+    ('Small Residential Projects', 'Party Wall Admin Permits') 7392
+    ('Small Residential Projects', 'Other(SR)') 7267
+    ('Building Additions/Alterations', 'Multiple Projects') 5670
+    ('Small Residential Projects', 'Deck') 5559
+    ('New Building', 'New Building') 4804
+    ('Fire/Security Upgrade', 'Electromagnetic Locks') 4433
+    ('Small Residential Projects', 'Second Suite (New)') 4311
+    ('Small Residential Projects', 'Porch') 4048
+    ('Plumbing(PS)', 'Other(PS)') 3823
+    ('Small Residential Projects', 'Underpinning') 3792
+    ('Fire/Security Upgrade', 'Fire Alarm') 3700
+    ('Small Residential Projects', 'New Laneway / Rear Yard Suite') 3380
+    ('Building Additions/Alterations', 'Garage Repair/Reconstruction') 2968
+    ('Small Residential Projects', 'Accessory Building(s)') 2840
+    ('Drain and Site Service', 'Inside and Outside Drains') 2645
+    ('Conditional Permit', 'New Building') 2580
+    ('Fire/Security Upgrade', 'Building Permit Related(FS)') 2560
+    ('Building Additions/Alterations', 'Addition(s) ') 2499
+    ('AS Alternative Solution', 'Alternative Solution') 2497
+    ('Fire/Security Upgrade', 'Sprinklers') 2466
     ('Residential Building Permit', 'New Building') 2190
     ('Small Residential Projects', 'Pool Fence Enclosure') 2051
-    ('Drain and Site Service', 'Site Service') 1906
-    ('Small Residential Projects', 'Walk-Out Stair') 1837
-    ('Building Additions/Alterations', 'Balcony/Guard Repairs') 1624
-    ('Mechanical(MS)', 'Other(MS)') 1599
-    ('Small Residential Projects', 'Fire Damage') 1514
+    ('Drain and Site Service', 'Site Service') 1916
+    ('Small Residential Projects', 'Walk-Out Stair') 1839
+    ('Building Additions/Alterations', 'Balcony/Guard Repairs') 1626
+    ('Mechanical(MS)', 'Other(MS)') 1606
+    ('Small Residential Projects', 'Fire Damage') 1526
     ('Small Residential Projects', 'Unknown') 1506
     ('Temporary Structures', 'Certified Tents') 1323
-    ('Temporary Structures', 'Temporary Structures') 1276
-    ('Partial Permit', 'Partial Permit - Structural Framing') 1228
-    ('Plumbing(PS)', ' Fixtures/Roof Drains: SFD') 1201
-    ('Mechanical(MS)', 'Special Ventilation System') 1098
-    ('Plumbing(PS)', 'Piping: Other Buildings') 1096
-    ('Small Residential Projects', 'Finishing Basements') 1021
+    ('Temporary Structures', 'Temporary Structures') 1277
+    ('Partial Permit', 'Partial Permit - Structural Framing') 1231
+    ('Plumbing(PS)', ' Fixtures/Roof Drains: SFD') 1202
+    ('Mechanical(MS)', 'Special Ventilation System') 1099
+    ('Plumbing(PS)', 'Piping: Other Buildings') 1097
+    ('Small Residential Projects', 'Finishing Basements') 1024
     ('New Houses', 'New Building - Lead') 1018
     ('Plumbing(PS)', ' Fixtures/Roof Drains: Other ') 1010
-    ('Building Additions/Alterations', 'Re-Roofing/Re-Cladding') 976
-    ('Partial Permit', 'Partial Permit - Foundation') 959
-    ('Small Residential Projects', 'Carport') 866
+    ('Building Additions/Alterations', 'Re-Roofing/Re-Cladding') 980
+    ('Partial Permit', 'Partial Permit - Foundation') 963
+    ('Small Residential Projects', 'Carport') 867
     ('Plumbing(PS)', 'Unknown') 851
-    ('Temporary Structures', 'Other Temporary Tents') 811
-    ('Partial Permit', 'Partial Permit - Shoring') 784
-    ('Mechanical(MS)', 'Alter: Boiler/Furnace/AC Replacement') 752
-    ('Small Residential Projects', 'Canopy') 750
+    ('Temporary Structures', 'Other Temporary Tents') 813
+    ('Partial Permit', 'Partial Permit - Shoring') 788
+    ('Mechanical(MS)', 'Alter: Boiler/Furnace/AC Replacement') 756
+    ('Small Residential Projects', 'Canopy') 752
     ('Residential Building Permit', 'Alteration to Existing Building') 747
-  selected 3892 · by status {'Closed': 1137, 'Inspection': 1031, 'Revision Issued': 478, 'Permit Issued': 349, 'Under Review ': 243, "Examiner's Notice Sent": 177, 'Closed - Dormant': 157, 'Cancelled': 115, 'Response Received': 59, 'Revocation Pending': 23, 'Work Not Started': 23, 'Application Acceptable': 21, 'Refusal Notice': 17, 'Issuance Pending': 15, 'Not Started': 14, 'Pending Cancellation': 12, 'Application On Hold': 7, 'Ready for Issuance': 7, 'Application Received': 3, 'Abandoned': 1, 'Extension Granted': 1, 'Application Withdrawn': 1, 'Notice Sent': 1}
+  selected 3907 · by status {'Closed': 1147, 'Inspection': 942, 'Revision Issued': 473, 'Permit Issued': 342, 'Closed - Dormant': 248, 'Under Review ': 239, "Examiner's Notice Sent": 178, 'Cancelled': 118, 'Response Received': 55, 'Application Acceptable': 30, 'Work Not Started': 26, 'Revocation Pending': 23, 'Refusal Notice': 18, 'Pending Cancellation': 16, 'Not Started': 15, 'Application On Hold': 13, 'Issuance Pending': 12, 'Ready for Issuance': 5, 'Application Received': 3, 'Abandoned': 1, 'Extension Granted': 1, 'Application Withdrawn': 1, 'Notice Sent': 1}
   got https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/abedd8bc-e3dd-4d45-8e69-79165a76e4fa/resource/64d4e54b-738f-4cd9 174 MB
-  address points: 524891
-  placed: {'geo_id': 3094, 'address': 471, 'none': 327}
-  wrote permits 3565 rows, 2435 KB
-toronto: 5942 items → 2839 sites · 1367 KB
-  by kind/stage: {('siteplan', 'proposed'): 723, ('demolition', 'finished'): 488, ('rezoning', 'proposed'): 409, ('building', 'building'): 307, ('building', 'finished'): 289, ('building', 'proposed'): 155, ('subdivision', 'proposed'): 132, ('demolition', 'approved'): 121, ('demolition', 'building'): 71, ('building', 'approved'): 47, ('siteplan', 'approved'): 44, ('demolition', 'proposed'): 29, ('rezoning', 'approved'): 24}
+  address points: 524862
+  placed: {'geo_id': 3113, 'address': 469, 'none': 325}
+  wrote permits 3582 rows, 2449 KB
+toronto: 5925 items → 2834 sites · 1367 KB
+  by kind/stage: {('siteplan', 'proposed'): 716, ('demolition', 'finished'): 496, ('rezoning', 'proposed'): 418, ('building', 'building'): 303, ('building', 'finished'): 291, ('building', 'proposed'): 154, ('subdivision', 'proposed'): 125, ('demolition', 'approved'): 122, ('demolition', 'building'): 69, ('building', 'approved'): 46, ('siteplan', 'approved'): 40, ('demolition', 'proposed'): 32, ('rezoning', 'approved'): 22}
