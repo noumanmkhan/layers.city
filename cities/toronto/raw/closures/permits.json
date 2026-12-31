@@ -1,7 +1,143 @@
 {
-"fetched": "2026-12-30T06:47",
+"fetched": "2026-12-31T07:10",
 "source": "https://secure.toronto.ca/opendata/cart/road_restrictions/v3?format=json",
 "permits": [
+{
+"id": "Tor-RD042026-1593-1",
+"street": "Logan Ave",
+"extent": "Logan Ave 40 m North of Ln N Dundas W Logan to 56 m North of C N R",
+"kind": "narrowed",
+"both": false,
+"start": "2026-12-14T07:00",
+"end": "2026-12-31T17:00",
+"hours": "07:00\u201317:00",
+"days": "weekdays",
+"who": "Dufferin Construction Company",
+"desc": "stripping the false deck of the new railway bridge requires a flagging operation, road restoration, street ligthing works",
+"roadClass": "Local Road",
+"coords": [
+[
+-79.34406,
+43.66437
+],
+[
+-79.34409,
+43.66444
+],
+[
+-79.3443,
+43.66495
+],
+[
+-79.3443,
+43.66495
+],
+[
+-79.3445,
+43.66544
+]
+]
+},
+{
+"id": "Tor-RD042026-1593-2",
+"street": "Logan Ave",
+"extent": "Logan Ave at Ln N Dundas W Logan to 66 m North of C N R",
+"kind": "narrowed",
+"both": false,
+"start": "2026-12-14T07:00",
+"end": "2026-12-31T17:00",
+"hours": "07:00\u201317:00",
+"days": "weekdays",
+"who": "Dufferin Construction Company",
+"desc": "stripping the false deck of the new railway bridge requires a flagging operation, road restoration, street ligthing works",
+"roadClass": "Local Road",
+"coords": [
+[
+-79.34391,
+43.66403
+],
+[
+-79.34409,
+43.66444
+],
+[
+-79.3443,
+43.66495
+],
+[
+-79.3443,
+43.66495
+],
+[
+-79.34453,
+43.66552
+]
+]
+},
+{
+"id": "Tor-RD042026-1257-1",
+"street": "Galloway Rd",
+"extent": "Galloway Rd from Waldock St to Dearham Wood",
+"kind": "narrowed",
+"both": false,
+"start": "2026-11-02T21:00",
+"end": "2027-01-29T05:00",
+"hours": "21:00\u201305:00",
+"days": "daily",
+"who": "ONxpress Civils Contractor GP",
+"desc": "The proposed work involves borehole drilling to support Phase II of the Environmental Site Assessment (ESA). Please note that only one traffic control setup and location will be occupied at any given time, with drilling limited to one borehole per location. We can confirm that work will be completed in multiple stages as shown in the attached TCPs. Also, I have attached the proposed boreholes drilling schedule for your easy reference.",
+"roadClass": "Local Road",
+"coords": [
+[
+-79.19304,
+43.75817
+],
+[
+-79.19292,
+43.75787
+],
+[
+-79.19292,
+43.75787
+],
+[
+-79.19235,
+43.75655
+],
+[
+-79.19235,
+43.75655
+],
+[
+-79.19216,
+43.7561
+],
+[
+-79.19216,
+43.7561
+],
+[
+-79.19177,
+43.7552
+],
+[
+-79.19177,
+43.7552
+],
+[
+-79.19163,
+43.75488
+],
+[
+-79.19163,
+43.75488
+],
+[
+-79.19073,
+43.75279
+]
+]
+},
 {
 "id": "Tor-RD042026-1257-4",
 "street": "Westlake Rd",
@@ -83,70 +219,6 @@
 ]
 },
 {
-"id": "Tor-RD042026-1257-1",
-"street": "Galloway Rd",
-"extent": "Galloway Rd from Waldock St to Dearham Wood",
-"kind": "narrowed",
-"both": false,
-"start": "2026-11-02T21:00",
-"end": "2027-01-29T05:00",
-"hours": "21:00\u201305:00",
-"days": "daily",
-"who": "ONxpress Civils Contractor GP",
-"desc": "The proposed work involves borehole drilling to support Phase II of the Environmental Site Assessment (ESA). Please note that only one traffic control setup and location will be occupied at any given time, with drilling limited to one borehole per location. We can confirm that work will be completed in multiple stages as shown in the attached TCPs. Also, I have attached the proposed boreholes drilling schedule for your easy reference.",
-"roadClass": "Local Road",
-"coords": [
-[
--79.19304,
-43.75817
-],
-[
--79.19292,
-43.75787
-],
-[
--79.19292,
-43.75787
-],
-[
--79.19235,
-43.75655
-],
-[
--79.19235,
-43.75655
-],
-[
--79.19216,
-43.7561
-],
-[
--79.19216,
-43.7561
-],
-[
--79.19177,
-43.7552
-],
-[
--79.19177,
-43.7552
-],
-[
--79.19163,
-43.75488
-],
-[
--79.19163,
-43.75488
-],
-[
--79.19073,
-43.75279
-]
-]
-},
-{
 "id": "Tor-RD042026-885-3",
 "street": "Gertrude Pl",
 "extent": "Gertrude Pl at Pape Ave to 25 m West of Muriel Ave",
@@ -167,6 +239,38 @@
 [
 -79.3449,
 43.68054
+]
+]
+},
+{
+"id": "Tor-RD042026-885-1",
+"street": "Danforth Ave",
+"extent": "Danforth Ave 34 m East of Ln E Pape S Danforth to Pape Ave",
+"kind": "narrowed",
+"both": true,
+"start": "2026-07-01T00:00",
+"end": "2026-12-31T23:59",
+"hours": "24h",
+"days": "daily",
+"who": "GREEN INFRASTRUCTURE PARTNERS INC.",
+"desc": "This is a very short duration closure for taking reading of instruments at the road.",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.34396,
+43.67913
+],
+[
+-79.34437,
+43.67905
+],
+[
+-79.34437,
+43.67905
+],
+[
+-79.34484,
+43.67895
 ]
 ]
 },
@@ -211,110 +315,6 @@
 [
 -79.34543,
 43.68044
-]
-]
-},
-{
-"id": "Tor-RD042026-885-1",
-"street": "Danforth Ave",
-"extent": "Danforth Ave 34 m East of Ln E Pape S Danforth to Pape Ave",
-"kind": "narrowed",
-"both": true,
-"start": "2026-07-01T00:00",
-"end": "2026-12-31T23:59",
-"hours": "24h",
-"days": "daily",
-"who": "GREEN INFRASTRUCTURE PARTNERS INC.",
-"desc": "This is a very short duration closure for taking reading of instruments at the road.",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.34396,
-43.67913
-],
-[
--79.34437,
-43.67905
-],
-[
--79.34437,
-43.67905
-],
-[
--79.34484,
-43.67895
-]
-]
-},
-{
-"id": "Tor-RD042026-1593-1",
-"street": "Logan Ave",
-"extent": "Logan Ave 40 m North of Ln N Dundas W Logan to 56 m North of C N R",
-"kind": "narrowed",
-"both": false,
-"start": "2026-12-14T07:00",
-"end": "2026-12-31T17:00",
-"hours": "07:00\u201317:00",
-"days": "weekdays",
-"who": "Dufferin Construction Company",
-"desc": "stripping the false deck of the new railway bridge requires a flagging operation, road restoration, street ligthing works",
-"roadClass": "Local Road",
-"coords": [
-[
--79.34406,
-43.66437
-],
-[
--79.34409,
-43.66444
-],
-[
--79.3443,
-43.66495
-],
-[
--79.3443,
-43.66495
-],
-[
--79.3445,
-43.66544
-]
-]
-},
-{
-"id": "Tor-RD042026-1593-2",
-"street": "Logan Ave",
-"extent": "Logan Ave at Ln N Dundas W Logan to 66 m North of C N R",
-"kind": "narrowed",
-"both": false,
-"start": "2026-12-14T07:00",
-"end": "2026-12-31T17:00",
-"hours": "07:00\u201317:00",
-"days": "weekdays",
-"who": "Dufferin Construction Company",
-"desc": "stripping the false deck of the new railway bridge requires a flagging operation, road restoration, street ligthing works",
-"roadClass": "Local Road",
-"coords": [
-[
--79.34391,
-43.66403
-],
-[
--79.34409,
-43.66444
-],
-[
--79.3443,
-43.66495
-],
-[
--79.3443,
-43.66495
-],
-[
--79.34453,
-43.66552
 ]
 ]
 },
@@ -671,30 +671,6 @@
 ]
 },
 {
-"id": "Tor-RD042026-1620-3",
-"street": "Gertrude Pl",
-"extent": "Gertrude Pl at Pape Ave to 25 m West of Muriel Ave",
-"kind": "narrowed",
-"both": true,
-"start": "2027-01-01T00:00",
-"end": "2027-06-30T23:59",
-"hours": "24h",
-"days": "daily",
-"who": "GREEN INFRASTRUCTURE PARTNERS INC.",
-"desc": "This is a very short duration closure for taking reading of instruments at the road.",
-"roadClass": "Local Road",
-"coords": [
-[
--79.34543,
-43.68044
-],
-[
--79.3449,
-43.68054
-]
-]
-},
-{
 "id": "Tor-RD042026-1620-1",
 "street": "Danforth Ave",
 "extent": "Danforth Ave 34 m East of Ln E Pape S Danforth to Pape Ave",
@@ -723,6 +699,30 @@
 [
 -79.34484,
 43.67895
+]
+]
+},
+{
+"id": "Tor-RD042026-1620-3",
+"street": "Gertrude Pl",
+"extent": "Gertrude Pl at Pape Ave to 25 m West of Muriel Ave",
+"kind": "narrowed",
+"both": true,
+"start": "2027-01-01T00:00",
+"end": "2027-06-30T23:59",
+"hours": "24h",
+"days": "daily",
+"who": "GREEN INFRASTRUCTURE PARTNERS INC.",
+"desc": "This is a very short duration closure for taking reading of instruments at the road.",
+"roadClass": "Local Road",
+"coords": [
+[
+-79.34543,
+43.68044
+],
+[
+-79.3449,
+43.68054
 ]
 ]
 },
@@ -899,30 +899,6 @@
 ]
 },
 {
-"id": "Tor-RD042026-1614-2",
-"street": "Don Mills Rd",
-"extent": "Don Mills Rd 28 m North of Eglinton Ave E to 16 m South of Kyle Lowry Rd",
-"kind": "narrowed",
-"both": false,
-"start": "2027-01-01T00:00",
-"end": "2027-06-30T23:59",
-"hours": "24h",
-"days": "daily",
-"who": "Trillium Guideway Partners",
-"desc": "Ontario Line Elevated Guideway and Stations",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.33894,
-43.72074
-],
-[
--79.33919,
-43.72164
-]
-]
-},
-{
 "id": "Tor-RD042026-1614-1",
 "street": "Eglinton Ave E",
 "extent": "Eglinton Ave E 15 m Northeast of Don Mills Rd to 53 m Northeast of Don Mills Rd",
@@ -943,6 +919,30 @@
 [
 -79.33827,
 43.72069
+]
+]
+},
+{
+"id": "Tor-RD042026-1614-2",
+"street": "Don Mills Rd",
+"extent": "Don Mills Rd 28 m North of Eglinton Ave E to 16 m South of Kyle Lowry Rd",
+"kind": "narrowed",
+"both": false,
+"start": "2027-01-01T00:00",
+"end": "2027-06-30T23:59",
+"hours": "24h",
+"days": "daily",
+"who": "Trillium Guideway Partners",
+"desc": "Ontario Line Elevated Guideway and Stations",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.33894,
+43.72074
+],
+[
+-79.33919,
+43.72164
 ]
 ]
 },
@@ -1975,30 +1975,6 @@
 ]
 },
 {
-"id": "Tor-RD042026-758-2",
-"street": "Eglinton Ave W",
-"extent": "Eglinton Ave W at Scarlett Rd to 68 m West of Scarlett Rd",
-"kind": "narrowed",
-"both": false,
-"start": "2026-06-03T05:00",
-"end": "2026-12-31T18:00",
-"hours": "24h",
-"days": "daily",
-"who": "Aecon Infrastructure Management Inc",
-"desc": "Traffic staging for the Northwest corner of Scarlett and Eglinton - stage 2.",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.51146,
-43.68396
-],
-[
--79.51228,
-43.68381
-]
-]
-},
-{
 "id": "Tor-RD042026-758-3",
 "street": "Eglinton Ave W",
 "extent": "Eglinton Ave W 68 m West of Scarlett Rd to Scarlett Rd",
@@ -2023,66 +1999,26 @@
 ]
 },
 {
-"id": "Tor-RD042026-1199",
-"street": "Beth Nealson Dr",
-"extent": "Beth Nealson Dr 14 m North of Thorncliffe Park Dr to 32 m South of Wicksteed Ave",
-"kind": "closed",
-"both": true,
-"start": "2026-09-02T00:00",
-"end": "2026-12-31T00:00",
+"id": "Tor-RD042026-758-2",
+"street": "Eglinton Ave W",
+"extent": "Eglinton Ave W at Scarlett Rd to 68 m West of Scarlett Rd",
+"kind": "narrowed",
+"both": false,
+"start": "2026-06-03T05:00",
+"end": "2026-12-31T18:00",
 "hours": "24h",
 "days": "daily",
-"who": "Leaside Vallley Builders",
-"desc": "Full Road Closure of Beth Nealson Drive required for the following activities Re alignment and Regrading and Lowering of Beth Nealson Drive Installation of new watermain, storm and Sanitary sewers Installation of THEST Hydro chamber and ductbanks Installation of Bridge abutments and with and Road Retaining walls Installation of Bridge",
-"roadClass": "Local Road",
+"who": "Aecon Infrastructure Management Inc",
+"desc": "Traffic staging for the Northwest corner of Scarlett and Eglinton - stage 2.",
+"roadClass": "Major Arterial Road",
 "coords": [
 [
--79.34453,
-43.70942
+-79.51146,
+43.68396
 ],
 [
--79.34458,
-43.70947
-],
-[
--79.34467,
-43.70953
-],
-[
--79.34482,
-43.70964
-],
-[
--79.34491,
-43.7097
-],
-[
--79.34497,
-43.70975
-],
-[
--79.34501,
-43.70979
-],
-[
--79.34503,
-43.70982
-],
-[
--79.34503,
-43.70982
-],
-[
--79.34508,
-43.70988
-],
-[
--79.34511,
-43.70994
-],
-[
--79.34638,
-43.71312
+-79.51228,
+43.68381
 ]
 ]
 },
