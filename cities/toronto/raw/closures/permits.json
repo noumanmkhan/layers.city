@@ -1,67 +1,7 @@
 {
-"fetched": "2027-01-01T07:40",
+"fetched": "2027-01-02T06:21",
 "source": "https://secure.toronto.ca/opendata/cart/road_restrictions/v3?format=json",
 "permits": [
-{
-"id": "Tor-RD042026-1578",
-"street": "Dupont St",
-"extent": "Dupont St at Campbell Ave to 74 m East of C N R",
-"kind": "closed",
-"both": true,
-"start": "2027-01-01T07:00",
-"end": "2027-02-28T20:00",
-"hours": "24h",
-"days": "daily",
-"who": "Graham Construction and Engineering LP",
-"desc": "Excavation, duct bank installation, chamber installation, backfilling and sidewalk new works/reinstatement.",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.45003,
-43.66599
-],
-[
--79.44865,
-43.66627
-],
-[
--79.44862,
-43.66627
-],
-[
--79.44862,
-43.66627
-],
-[
--79.44773,
-43.66646
-]
-]
-},
-{
-"id": "Tor-RD042026-1257-4",
-"street": "Westlake Rd",
-"extent": "Westlake Rd at Galloway Rd to 71 m West of Galloway Rd",
-"kind": "narrowed",
-"both": false,
-"start": "2026-11-10T21:00",
-"end": "2027-01-29T05:00",
-"hours": "21:00\u201305:00",
-"days": "daily",
-"who": "ONxpress Civils Contractor GP",
-"desc": "The proposed work involves borehole drilling to support Phase II of the Environmental Site Assessment (ESA). Please note that only one traffic control setup and location will be occupied at any given time, with drilling limited to one borehole per location. We can confirm that work will be completed in multiple stages as shown in the attached TCPs. Also, I have attached the proposed boreholes drilling schedule for your easy reference.",
-"roadClass": "Local Road",
-"coords": [
-[
--79.19177,
-43.7552
-],
-[
--79.19261,
-43.755
-]
-]
-},
 {
 "id": "Tor-RD042026-1257-2",
 "street": "Galloway Rd",
@@ -183,6 +123,314 @@
 ]
 },
 {
+"id": "Tor-RD042026-1257-4",
+"street": "Westlake Rd",
+"extent": "Westlake Rd at Galloway Rd to 71 m West of Galloway Rd",
+"kind": "narrowed",
+"both": false,
+"start": "2026-11-10T21:00",
+"end": "2027-01-29T05:00",
+"hours": "21:00\u201305:00",
+"days": "daily",
+"who": "ONxpress Civils Contractor GP",
+"desc": "The proposed work involves borehole drilling to support Phase II of the Environmental Site Assessment (ESA). Please note that only one traffic control setup and location will be occupied at any given time, with drilling limited to one borehole per location. We can confirm that work will be completed in multiple stages as shown in the attached TCPs. Also, I have attached the proposed boreholes drilling schedule for your easy reference.",
+"roadClass": "Local Road",
+"coords": [
+[
+-79.19177,
+43.7552
+],
+[
+-79.19261,
+43.755
+]
+]
+},
+{
+"id": "Tor-RD042026-1620-3",
+"street": "Gertrude Pl",
+"extent": "Gertrude Pl at Pape Ave to 25 m West of Muriel Ave",
+"kind": "narrowed",
+"both": true,
+"start": "2027-01-01T00:00",
+"end": "2027-06-30T23:59",
+"hours": "24h",
+"days": "daily",
+"who": "GREEN INFRASTRUCTURE PARTNERS INC.",
+"desc": "This is a very short duration closure for taking reading of instruments at the road.",
+"roadClass": "Local Road",
+"coords": [
+[
+-79.34543,
+43.68044
+],
+[
+-79.3449,
+43.68054
+]
+]
+},
+{
+"id": "Tor-RD042026-1620-2",
+"street": "Pape Ave",
+"extent": "Pape Ave from Danforth Ave to Gertrude Pl",
+"kind": "narrowed",
+"both": true,
+"start": "2027-01-01T00:00",
+"end": "2027-06-30T23:59",
+"hours": "24h",
+"days": "daily",
+"who": "GREEN INFRASTRUCTURE PARTNERS INC.",
+"desc": "This is a very short duration closure for taking reading of instruments at the road.",
+"roadClass": "Minor Arterial Road",
+"coords": [
+[
+-79.34484,
+43.67895
+],
+[
+-79.34502,
+43.67937
+],
+[
+-79.34503,
+43.67938
+],
+[
+-79.34503,
+43.67938
+],
+[
+-79.34516,
+43.67968
+],
+[
+-79.34516,
+43.67968
+],
+[
+-79.34543,
+43.68044
+]
+]
+},
+{
+"id": "Tor-RD042026-1620-1",
+"street": "Danforth Ave",
+"extent": "Danforth Ave 34 m East of Ln E Pape S Danforth to Pape Ave",
+"kind": "narrowed",
+"both": true,
+"start": "2027-01-01T00:00",
+"end": "2027-06-30T23:59",
+"hours": "24h",
+"days": "daily",
+"who": "GREEN INFRASTRUCTURE PARTNERS INC.",
+"desc": "This is a very short duration closure for taking reading of instruments at the road.",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.34396,
+43.67913
+],
+[
+-79.34437,
+43.67905
+],
+[
+-79.34437,
+43.67905
+],
+[
+-79.34484,
+43.67895
+]
+]
+},
+{
+"id": "Tor-RDAR2024-3900-2",
+"street": "Queen St W",
+"extent": "Queen St W from Cameron St to Spadina Ave",
+"kind": "narrowed",
+"both": false,
+"start": "2026-01-01T09:00",
+"end": "2027-07-31T16:00",
+"hours": "09:00\u201316:00",
+"days": "daily",
+"who": "Ontario Transit Group",
+"desc": "Extension/reissue of previously submitted RoDARS (using old method) with new permit for the EB curb lane closure during working, non-peak hours adjacent to OTG's Queen-Spadina Station South Shaft location. Closure utilized Monday - Friday, sometimes Sat. for piling activities/station works.",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.39741,
+43.64854
+],
+[
+-79.39638,
+43.64877
+]
+]
+},
+{
+"id": "Tor-RDAR2024-3900-1",
+"street": "Ln S Queen W Spadina",
+"extent": "Ln S Queen W Spadina 19m West of Spadina Ave",
+"kind": "narrowed",
+"both": false,
+"start": "2026-01-01T09:00",
+"end": "2027-07-31T16:00",
+"hours": "09:00\u201316:00",
+"days": "daily",
+"who": "Ontario Transit Group",
+"desc": "Extension/reissue of previously submitted RoDARS (using old method) with new permit for the EB curb lane closure during working, non-peak hours adjacent to OTG's Queen-Spadina Station South Shaft location. Closure utilized Monday - Friday, sometimes Sat. for piling activities/station works.",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.39661,
+43.64828
+]
+]
+},
+{
+"id": "Tor-RD042026-1578",
+"street": "Dupont St",
+"extent": "Dupont St at Campbell Ave to 74 m East of C N R",
+"kind": "closed",
+"both": true,
+"start": "2027-01-01T07:00",
+"end": "2027-02-28T20:00",
+"hours": "24h",
+"days": "daily",
+"who": "Graham Construction and Engineering LP",
+"desc": "Excavation, duct bank installation, chamber installation, backfilling and sidewalk new works/reinstatement.",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.45003,
+43.66599
+],
+[
+-79.44865,
+43.66627
+],
+[
+-79.44862,
+43.66627
+],
+[
+-79.44862,
+43.66627
+],
+[
+-79.44773,
+43.66646
+]
+]
+},
+{
+"id": "Tor-RD042026-1624",
+"street": "Gertrude Pl",
+"extent": "Gertrude Pl 8 m West of Muriel Ave to 9 m West of end of road",
+"kind": "narrowed",
+"both": false,
+"start": "2027-01-01T00:00",
+"end": "2027-06-30T23:59",
+"hours": "24h",
+"days": "daily",
+"who": "GREEN INFRASTRUCTURE PARTNERS INC.",
+"desc": "Traffic control at Gertrude gate and restoration works after jet grouting works are done.",
+"roadClass": "Local Road",
+"coords": [
+[
+-79.3447,
+43.68058
+],
+[
+-79.34461,
+43.6806
+],
+[
+-79.34461,
+43.6806
+],
+[
+-79.34433,
+43.68065
+]
+]
+},
+{
+"id": "Tor-RD042026-1614-2",
+"street": "Don Mills Rd",
+"extent": "Don Mills Rd 28 m North of Eglinton Ave E to 16 m South of Kyle Lowry Rd",
+"kind": "narrowed",
+"both": false,
+"start": "2027-01-01T00:00",
+"end": "2027-06-30T23:59",
+"hours": "24h",
+"days": "daily",
+"who": "Trillium Guideway Partners",
+"desc": "Ontario Line Elevated Guideway and Stations",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.33894,
+43.72074
+],
+[
+-79.33919,
+43.72164
+]
+]
+},
+{
+"id": "Tor-RD042026-1614-1",
+"street": "Eglinton Ave E",
+"extent": "Eglinton Ave E 15 m Northeast of Don Mills Rd to 53 m Northeast of Don Mills Rd",
+"kind": "narrowed",
+"both": false,
+"start": "2027-01-01T00:00",
+"end": "2027-06-30T23:59",
+"hours": "24h",
+"days": "daily",
+"who": "Trillium Guideway Partners",
+"desc": "Ontario Line Elevated Guideway and Stations",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.3387,
+43.72055
+],
+[
+-79.33827,
+43.72069
+]
+]
+},
+{
+"id": "Tor-RD042026-1623",
+"street": "Danforth Ave",
+"extent": "Danforth Ave 7 m East of Ln E Pape S Danforth to 15 m West of Eaton Ave",
+"kind": "narrowed",
+"both": false,
+"start": "2027-01-01T00:00",
+"end": "2027-06-30T23:59",
+"hours": "24h",
+"days": "daily",
+"who": "GREEN INFRASTRUCTURE PARTNERS INC.",
+"desc": "Traffic layout after jet grouting works at Danforth",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.34428,
+43.67907
+],
+[
+-79.34326,
+43.67927
+]
+]
+},
+{
 "id": "Tor-RD042026-1630",
 "street": "Stewart St",
 "extent": "Stewart St at Bathurst St to 47 m East of Bathurst St",
@@ -231,110 +479,6 @@
 ]
 },
 {
-"id": "Tor-RD042026-1614-1",
-"street": "Eglinton Ave E",
-"extent": "Eglinton Ave E 15 m Northeast of Don Mills Rd to 53 m Northeast of Don Mills Rd",
-"kind": "narrowed",
-"both": false,
-"start": "2027-01-01T00:00",
-"end": "2027-06-30T23:59",
-"hours": "24h",
-"days": "daily",
-"who": "Trillium Guideway Partners",
-"desc": "Ontario Line Elevated Guideway and Stations",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.3387,
-43.72055
-],
-[
--79.33827,
-43.72069
-]
-]
-},
-{
-"id": "Tor-RD042026-1614-2",
-"street": "Don Mills Rd",
-"extent": "Don Mills Rd 28 m North of Eglinton Ave E to 16 m South of Kyle Lowry Rd",
-"kind": "narrowed",
-"both": false,
-"start": "2027-01-01T00:00",
-"end": "2027-06-30T23:59",
-"hours": "24h",
-"days": "daily",
-"who": "Trillium Guideway Partners",
-"desc": "Ontario Line Elevated Guideway and Stations",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.33894,
-43.72074
-],
-[
--79.33919,
-43.72164
-]
-]
-},
-{
-"id": "Tor-RD042026-1624",
-"street": "Gertrude Pl",
-"extent": "Gertrude Pl 8 m West of Muriel Ave to 9 m West of end of road",
-"kind": "narrowed",
-"both": false,
-"start": "2027-01-01T00:00",
-"end": "2027-06-30T23:59",
-"hours": "24h",
-"days": "daily",
-"who": "GREEN INFRASTRUCTURE PARTNERS INC.",
-"desc": "Traffic control at Gertrude gate and restoration works after jet grouting works are done.",
-"roadClass": "Local Road",
-"coords": [
-[
--79.3447,
-43.68058
-],
-[
--79.34461,
-43.6806
-],
-[
--79.34461,
-43.6806
-],
-[
--79.34433,
-43.68065
-]
-]
-},
-{
-"id": "Tor-RD042026-1623",
-"street": "Danforth Ave",
-"extent": "Danforth Ave 7 m East of Ln E Pape S Danforth to 15 m West of Eaton Ave",
-"kind": "narrowed",
-"both": false,
-"start": "2027-01-01T00:00",
-"end": "2027-06-30T23:59",
-"hours": "24h",
-"days": "daily",
-"who": "GREEN INFRASTRUCTURE PARTNERS INC.",
-"desc": "Traffic layout after jet grouting works at Danforth",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.34428,
-43.67907
-],
-[
--79.34326,
-43.67927
-]
-]
-},
-{
 "id": "Tor-RD042026-1622",
 "street": "Lipton Ave",
 "extent": "Lipton Ave 50 m East of Pape Ave to 17 m West of end of road",
@@ -355,106 +499,6 @@
 [
 -79.34416,
 43.67989
-]
-]
-},
-{
-"id": "Tor-RD042026-1620-3",
-"street": "Gertrude Pl",
-"extent": "Gertrude Pl at Pape Ave to 25 m West of Muriel Ave",
-"kind": "narrowed",
-"both": true,
-"start": "2027-01-01T00:00",
-"end": "2027-06-30T23:59",
-"hours": "24h",
-"days": "daily",
-"who": "GREEN INFRASTRUCTURE PARTNERS INC.",
-"desc": "This is a very short duration closure for taking reading of instruments at the road.",
-"roadClass": "Local Road",
-"coords": [
-[
--79.34543,
-43.68044
-],
-[
--79.3449,
-43.68054
-]
-]
-},
-{
-"id": "Tor-RD042026-1620-1",
-"street": "Danforth Ave",
-"extent": "Danforth Ave 34 m East of Ln E Pape S Danforth to Pape Ave",
-"kind": "narrowed",
-"both": true,
-"start": "2027-01-01T00:00",
-"end": "2027-06-30T23:59",
-"hours": "24h",
-"days": "daily",
-"who": "GREEN INFRASTRUCTURE PARTNERS INC.",
-"desc": "This is a very short duration closure for taking reading of instruments at the road.",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.34396,
-43.67913
-],
-[
--79.34437,
-43.67905
-],
-[
--79.34437,
-43.67905
-],
-[
--79.34484,
-43.67895
-]
-]
-},
-{
-"id": "Tor-RD042026-1620-2",
-"street": "Pape Ave",
-"extent": "Pape Ave from Danforth Ave to Gertrude Pl",
-"kind": "narrowed",
-"both": true,
-"start": "2027-01-01T00:00",
-"end": "2027-06-30T23:59",
-"hours": "24h",
-"days": "daily",
-"who": "GREEN INFRASTRUCTURE PARTNERS INC.",
-"desc": "This is a very short duration closure for taking reading of instruments at the road.",
-"roadClass": "Minor Arterial Road",
-"coords": [
-[
--79.34484,
-43.67895
-],
-[
--79.34502,
-43.67937
-],
-[
--79.34503,
-43.67938
-],
-[
--79.34503,
-43.67938
-],
-[
--79.34516,
-43.67968
-],
-[
--79.34516,
-43.67968
-],
-[
--79.34543,
-43.68044
 ]
 ]
 },
@@ -511,50 +555,6 @@
 [
 -79.25963,
 43.79158
-]
-]
-},
-{
-"id": "Tor-RDAR2024-3900-1",
-"street": "Ln S Queen W Spadina",
-"extent": "Ln S Queen W Spadina 19m West of Spadina Ave",
-"kind": "narrowed",
-"both": false,
-"start": "2026-01-01T09:00",
-"end": "2027-07-31T16:00",
-"hours": "09:00\u201316:00",
-"days": "daily",
-"who": "Ontario Transit Group",
-"desc": "Extension/reissue of previously submitted RoDARS (using old method) with new permit for the EB curb lane closure during working, non-peak hours adjacent to OTG's Queen-Spadina Station South Shaft location. Closure utilized Monday - Friday, sometimes Sat. for piling activities/station works.",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.39661,
-43.64828
-]
-]
-},
-{
-"id": "Tor-RDAR2024-3900-2",
-"street": "Queen St W",
-"extent": "Queen St W from Cameron St to Spadina Ave",
-"kind": "narrowed",
-"both": false,
-"start": "2026-01-01T09:00",
-"end": "2027-07-31T16:00",
-"hours": "09:00\u201316:00",
-"days": "daily",
-"who": "Ontario Transit Group",
-"desc": "Extension/reissue of previously submitted RoDARS (using old method) with new permit for the EB curb lane closure during working, non-peak hours adjacent to OTG's Queen-Spadina Station South Shaft location. Closure utilized Monday - Friday, sometimes Sat. for piling activities/station works.",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.39741,
-43.64854
-],
-[
--79.39638,
-43.64877
 ]
 ]
 },
@@ -715,26 +715,6 @@
 ]
 },
 {
-"id": "Tor-RDAR2024-6525-2",
-"street": "Queen St W",
-"extent": "Queen St W 43m West of Yonge St",
-"kind": "closed",
-"both": true,
-"start": "2026-01-01T00:00",
-"end": "2027-06-30T23:59",
-"hours": "24h",
-"days": "daily",
-"who": "Ontario Transit Group",
-"desc": "Extension of Queen Station Site Staging RoDARS. Southbound curb lane closed through/adjacent to Queen St. E. and Victoria St. intersection. Queen St. fully closed between Victoria St. and Bay St. Permit extension requested but not yet issued.",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.37977,
-43.65233
-]
-]
-},
-{
 "id": "Tor-RDAR2024-6525-1",
 "street": "James St",
 "extent": "James St 23m North of Queen St W",
@@ -750,6 +730,26 @@
 "coords": [
 [
 -79.38083,
+43.65233
+]
+]
+},
+{
+"id": "Tor-RDAR2024-6525-2",
+"street": "Queen St W",
+"extent": "Queen St W 43m West of Yonge St",
+"kind": "closed",
+"both": true,
+"start": "2026-01-01T00:00",
+"end": "2027-06-30T23:59",
+"hours": "24h",
+"days": "daily",
+"who": "Ontario Transit Group",
+"desc": "Extension of Queen Station Site Staging RoDARS. Southbound curb lane closed through/adjacent to Queen St. E. and Victoria St. intersection. Queen St. fully closed between Victoria St. and Bay St. Permit extension requested but not yet issued.",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.37977,
 43.65233
 ]
 ]
@@ -975,30 +975,6 @@
 ]
 },
 {
-"id": "Tor-RD042026-311-2",
-"street": "Eglinton Ave E",
-"extent": "Eglinton Ave E 4 m West of Holly St to 10 m East of Cowbell Lane",
-"kind": "narrowed",
-"both": true,
-"start": "2026-08-28T00:00",
-"end": "2027-02-26T23:59",
-"hours": "24h",
-"days": "daily",
-"who": "Powerline Plus LTD.",
-"desc": "Civil / Underground Electrical",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.39685,
-43.70705
-],
-[
--79.39736,
-43.70695
-]
-]
-},
-{
 "id": "Tor-RD042026-311-1",
 "street": "Eglinton Ave E",
 "extent": "Eglinton Ave E 19 m East of Holly St to 55 m East of Holly St",
@@ -1019,6 +995,30 @@
 [
 -79.39614,
 43.70719
+]
+]
+},
+{
+"id": "Tor-RD042026-311-2",
+"street": "Eglinton Ave E",
+"extent": "Eglinton Ave E 4 m West of Holly St to 10 m East of Cowbell Lane",
+"kind": "narrowed",
+"both": true,
+"start": "2026-08-28T00:00",
+"end": "2027-02-26T23:59",
+"hours": "24h",
+"days": "daily",
+"who": "Powerline Plus LTD.",
+"desc": "Civil / Underground Electrical",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.39685,
+43.70705
+],
+[
+-79.39736,
+43.70695
 ]
 ]
 },
@@ -1063,30 +1063,6 @@
 ]
 },
 {
-"id": "Tor-RD042026-1514-2",
-"street": "Eglinton Ave E",
-"extent": "Eglinton Ave E 11 m Northeast of Don Mills Rd to 27 m Northeast of Don Mills Rd",
-"kind": "narrowed",
-"both": false,
-"start": "2026-12-01T04:00",
-"end": "2027-01-16T23:59",
-"hours": "24h",
-"days": "daily",
-"who": "Trillium Guideway Partners",
-"desc": "Ontario Line Elevated Guideway and Stations: The scope of work for the contract includes: three kilometres of an elevated guideway; five elevated stations (Riverside-Leslieville, Gerrard, Thorncliffe Park, Flemington Park, Science Centre); and two emergency egress buildings. Additionally, there are interfaces with the Maintenance and Storage Facility; Eglinton Crosstown LRT Line 5; and other sections/contracts of the Ontario Line project.",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.33875,
-43.72054
-],
-[
--79.33857,
-43.7206
-]
-]
-},
-{
 "id": "Tor-RD042026-1514-1",
 "street": "Eglinton Ave E",
 "extent": "Eglinton Ave E 62 m Northeast of Mike Palmateer Rd to 69 m Southwest of Don Mills Rd",
@@ -1107,6 +1083,30 @@
 [
 -79.33967,
 43.72026
+]
+]
+},
+{
+"id": "Tor-RD042026-1514-2",
+"street": "Eglinton Ave E",
+"extent": "Eglinton Ave E 11 m Northeast of Don Mills Rd to 27 m Northeast of Don Mills Rd",
+"kind": "narrowed",
+"both": false,
+"start": "2026-12-01T04:00",
+"end": "2027-01-16T23:59",
+"hours": "24h",
+"days": "daily",
+"who": "Trillium Guideway Partners",
+"desc": "Ontario Line Elevated Guideway and Stations: The scope of work for the contract includes: three kilometres of an elevated guideway; five elevated stations (Riverside-Leslieville, Gerrard, Thorncliffe Park, Flemington Park, Science Centre); and two emergency egress buildings. Additionally, there are interfaces with the Maintenance and Storage Facility; Eglinton Crosstown LRT Line 5; and other sections/contracts of the Ontario Line project.",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.33875,
+43.72054
+],
+[
+-79.33857,
+43.7206
 ]
 ]
 },
@@ -1183,30 +1183,6 @@
 ]
 },
 {
-"id": "Tor-RD042026-1502-1",
-"street": "Kipling Ave",
-"extent": "Kipling Ave 25 m South of Dryden Way to Eglinton Ave W",
-"kind": "narrowed",
-"both": false,
-"start": "2026-11-23T09:00",
-"end": "2027-01-08T16:00",
-"hours": "24h",
-"days": "daily",
-"who": "West End Connectors",
-"desc": "https://www.metrolinx.com/en/projects-and-programs/eglinton-crosstown-west-extension",
-"roadClass": "Major Arterial Road",
-"coords": [
-[
--79.55103,
-43.67749
-],
-[
--79.55089,
-43.67718
-]
-]
-},
-{
 "id": "Tor-RD042026-1502-2",
 "street": "Eglinton Ave W",
 "extent": "Eglinton Ave W at Kipling Ave to 64 m West of Kipling Ave",
@@ -1227,6 +1203,30 @@
 [
 -79.55165,
 43.677
+]
+]
+},
+{
+"id": "Tor-RD042026-1502-1",
+"street": "Kipling Ave",
+"extent": "Kipling Ave 25 m South of Dryden Way to Eglinton Ave W",
+"kind": "narrowed",
+"both": false,
+"start": "2026-11-23T09:00",
+"end": "2027-01-08T16:00",
+"hours": "24h",
+"days": "daily",
+"who": "West End Connectors",
+"desc": "https://www.metrolinx.com/en/projects-and-programs/eglinton-crosstown-west-extension",
+"roadClass": "Major Arterial Road",
+"coords": [
+[
+-79.55103,
+43.67749
+],
+[
+-79.55089,
+43.67718
 ]
 ]
 },
